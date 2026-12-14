@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<autopilotfilemapping:AutoPilotFileMapping xmlns:autopilotfilemapping="www.autoesl.com/autopilotfilemapping">
+  <source>
+    <originFiles name="sobel.h" path="C:\Users\workstation-uni\Desktop\EMS\Lab_02\sobel_naive\hls\sobel\sobel.h"/>
+    <originFiles name="sobel.cpp" path="C:\Users\workstation-uni\Desktop\EMS\Lab_02\sobel_naive\hls\sobel\sobel.cpp"/>
+  </source>
+  <testbench>
+    <originFiles name="sobel_tb.cpp" path="C:\Users\workstation-uni\Desktop\EMS\Lab_02\sobel_naive\hls\sobel\sobel_tb.cpp"/>
+    <originFiles name="lenna.pgm" path="C:\Users\workstation-uni\Desktop\EMS\Lab_02\sobel_naive\hls\sobel\lenna.pgm"/>
+    <originFiles name="golden.pgm" path="C:\Users\workstation-uni\Desktop\EMS\Lab_02\sobel_naive\hls\sobel\golden.pgm"/>
+  </testbench>
+</autopilotfilemapping:AutoPilotFileMapping>
