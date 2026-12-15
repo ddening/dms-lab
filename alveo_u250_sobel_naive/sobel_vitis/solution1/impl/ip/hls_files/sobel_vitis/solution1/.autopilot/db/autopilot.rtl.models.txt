@@ -1,0 +1,17 @@
+sobel_image_in_RAM_AUTO_1R1W
+sobel_image_out_RAM_AUTO_1R1W
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel_regslice_both
+sobel
