@@ -37,7 +37,7 @@ end;
 architecture behav of sobel is 
     attribute CORE_GENERATION_INFO : STRING;
     attribute CORE_GENERATION_INFO of behav : architecture is
-    "sobel_sobel,hls_ip_2022_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xc7z020-clg400-1,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=7.121375,HLS_SYN_LAT=2362371,HLS_SYN_TPT=none,HLS_SYN_MEM=256,HLS_SYN_DSP=0,HLS_SYN_FF=394,HLS_SYN_LUT=952,HLS_VERSION=2022_2}";
+    "sobel_sobel,hls_ip_2022_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xc7z020-clg400-1,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=7.121375,HLS_SYN_LAT=2362371,HLS_SYN_TPT=none,HLS_SYN_MEM=256,HLS_SYN_DSP=0,HLS_SYN_FF=397,HLS_SYN_LUT=952,HLS_VERSION=2022_2}";
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
     constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (14 downto 0) := "000000000000001";
@@ -85,7 +85,13 @@ architecture behav of sobel is
     constant ap_const_lv8_FF : STD_LOGIC_VECTOR (7 downto 0) := "11111111";
     constant ap_const_lv10_1FF : STD_LOGIC_VECTOR (9 downto 0) := "0111111111";
 
-    signal ap_rst_n_inv : STD_LOGIC;
+attribute shreg_extract : string;
+    signal ap_rst_reg_2 : STD_LOGIC := '1';
+attribute shreg_extract of ap_rst_reg_2 : signal is "no";
+    signal ap_rst_reg_1 : STD_LOGIC := '1';
+attribute shreg_extract of ap_rst_reg_1 : signal is "no";
+    signal ap_rst_n_inv : STD_LOGIC := '1';
+attribute shreg_extract of ap_rst_n_inv : signal is "no";
     signal stream_in_TDATA_blk_n : STD_LOGIC;
     signal ap_CS_fsm : STD_LOGIC_VECTOR (14 downto 0) := "000000000000001";
     attribute fsm_encoding : string;
@@ -639,6 +645,27 @@ begin
     end process;
 
 
+    ap_rst_n_inv_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            ap_rst_n_inv <= ap_rst_reg_1;
+        end if;
+    end process;
+
+    ap_rst_reg_1_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+            ap_rst_reg_1 <= ap_rst_reg_2;
+        end if;
+    end process;
+
+    ap_rst_reg_2_assign_proc : process (ap_clk)
+    begin
+        if (ap_clk'event and ap_clk = '1') then
+                        ap_rst_reg_2 <= not(ap_rst_n);
+        end if;
+    end process;
+
     storemerge_reg_301_assign_proc : process (ap_clk)
     begin
         if (ap_clk'event and ap_clk = '1') then
@@ -1055,12 +1082,6 @@ begin
         else 
             ap_phi_mux_storemerge_phi_fu_305_p4 <= storemerge_reg_301;
         end if; 
-    end process;
-
-
-    ap_rst_n_inv_assign_proc : process(ap_rst_n)
-    begin
-                ap_rst_n_inv <= not(ap_rst_n);
     end process;
 
     cmp166_fu_877_p2 <= "1" when (y_2_fu_138 = ap_const_lv10_1FF) else "0";

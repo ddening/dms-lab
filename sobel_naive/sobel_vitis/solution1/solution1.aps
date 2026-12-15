@@ -8,11 +8,14 @@
     <synthesis askAgain="true"/>
     <config>
         <config_compile complex-mul-dsp="0" pipeline_loops="0"/>
-        <config_export format="ip_catalog" output="C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/ip" rtl="verilog"/>
+        <config_export format="xo" output="C:/Users/workstation-uni/Desktop/dms-lab/sobel_naive/kernel" rtl="verilog"/>
+        <config_interface m_axi_latency="64" m_axi_alignment_byte_size="64" m_axi_max_widen_bitwidth="512" default_interface="kernel"/>
+        <config_rtl register_reset_num="3"/>
     </config>
     <UIConfigurations>
         <UIAutosynConf hideTrivialOp="true" isBasedOnBoard="false" isSolutionDirty="false" isStopAskAgain="false" showDetailDesignViewer="false">
             <Platform>xilinx/zynq/zynq</Platform>
+            <Platform>xilinx/zynq/zynq_fpv6</Platform>
             <customLibs/>
         </UIAutosynConf>
         <UIIPPackagerConf AskAgain="true" DescriptionButton="false" LibraryButton="false" RTLLanguage="verilog" UseNetList="none" VendorButton="false" VersionButton="false" evaluateRTL="false" setup="false">
@@ -41,8 +44,8 @@
             </RTLs>
         </UIAutoSimConf>
     </UIConfigurations>
-    <ExportDesign askAgain="true" evaluate="false" flow="false" flowChoice="syn" formatName="ip_catalog" output="C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/ip" rtl="verilog" rtlButton="true" rtlCombo="verilog">
-        <Format formatName="ip_catalog" description="" vendor="" library="" ipname="sobel" version="" display_name="" taxonomy=""/>
+    <ExportDesign askAgain="true" evaluate="false" flow="false" flowChoice="syn" formatName="xo" output="C:/Users/workstation-uni/Desktop/dms-lab/sobel_naive/kernel" rtl="verilog" rtlButton="true" rtlCombo="verilog">
+        <Format formatName="ip_catalog"/>
         <Format formatName="sysgen"/>
         <Format formatName="sysgen_ise"/>
         <Format formatName="syn_dcp"/>
@@ -62,7 +65,7 @@
     <project>
         <value string="sobel_vitis"/>
     </project>
-    <flowTarget value="vivado"/>
+    <flowTarget value="vitis"/>
     <targetInfo>
         <TargetInfo value="xc7z020:-clg400:-1"/>
     </targetInfo>

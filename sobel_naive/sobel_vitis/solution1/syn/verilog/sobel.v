@@ -7,7 +7,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="sobel_sobel,hls_ip_2022_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xc7z020-clg400-1,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=7.121375,HLS_SYN_LAT=2362371,HLS_SYN_TPT=none,HLS_SYN_MEM=256,HLS_SYN_DSP=0,HLS_SYN_FF=394,HLS_SYN_LUT=952,HLS_VERSION=2022_2}" *)
+(* CORE_GENERATION_INFO="sobel_sobel,hls_ip_2022_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xc7z020-clg400-1,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=7.121375,HLS_SYN_LAT=2362371,HLS_SYN_TPT=none,HLS_SYN_MEM=256,HLS_SYN_DSP=0,HLS_SYN_FF=397,HLS_SYN_LUT=952,HLS_VERSION=2022_2}" *)
 
 module sobel (
         ap_clk,
@@ -69,7 +69,9 @@ output  [0:0] stream_out_TLAST;
 output  [0:0] stream_out_TID;
 output  [0:0] stream_out_TDEST;
 
- reg    ap_rst_n_inv;
+(* shreg_extract = "no" *) reg    ap_rst_reg_2;
+(* shreg_extract = "no" *) reg    ap_rst_reg_1;
+(* shreg_extract = "no" *) reg    ap_rst_n_inv;
 reg    stream_in_TDATA_blk_n;
 (* fsm_encoding = "none" *) reg   [14:0] ap_CS_fsm;
 wire    ap_CS_fsm_state3;
@@ -312,6 +314,9 @@ wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
+#0 ap_rst_reg_2 = 1'b1;
+#0 ap_rst_reg_1 = 1'b1;
+#0 ap_rst_n_inv = 1'b1;
 #0 ap_CS_fsm = 15'd1;
 end
 
@@ -548,6 +553,18 @@ always @ (posedge ap_clk) begin
     end else begin
         ap_CS_fsm <= ap_NS_fsm;
     end
+end
+
+always @ (posedge ap_clk) begin
+    ap_rst_n_inv <= ap_rst_reg_1;
+end
+
+always @ (posedge ap_clk) begin
+    ap_rst_reg_1 <= ap_rst_reg_2;
+end
+
+always @ (posedge ap_clk) begin
+    ap_rst_reg_2 <= ~ap_rst_n;
 end
 
 always @ (posedge ap_clk) begin
@@ -1068,10 +1085,6 @@ assign ap_CS_fsm_state9 = ap_CS_fsm[32'd8];
 
 always @ (*) begin
     ap_block_state3 = ((stream_in_TVALID_int_regslice == 1'b0) & (icmp_ln40_fu_379_p2 == 1'd0));
-end
-
-always @ (*) begin
-    ap_rst_n_inv = ~ap_rst_n;
 end
 
 assign cmp166_fu_877_p2 = ((y_2_fu_138 == 10'd511) ? 1'b1 : 1'b0);

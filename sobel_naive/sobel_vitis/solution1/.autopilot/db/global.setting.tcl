@@ -17,9 +17,9 @@ set HasDSPModule 0
 set ResetLevelFlag 0
 set ResetStyle control
 set ResetSyncFlag 1
-set ResetRegisterFlag 0
+set ResetRegisterFlag 1
 set ResetVariableFlag 0
-set ResetRegisterNum 0
+set ResetRegisterNum 3
 set FsmEncStyle onehot
 set MaxFanout 0
 set RtlPrefix {}
@@ -44,8 +44,8 @@ set SCTraceOption all
 set TargetInfo xc7z020:-clg400:-1
 set SourceFiles {sc {} c ../../hls/sobel/sobel.cpp}
 set SourceFlags {sc {} c {{}}}
-set DirectiveFile C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vitis/solution1/solution1.directive
-set TBFiles {verilog {../../hls/sobel/golden.pgm ../../hls/sobel/lenna.pgm ../../hls/sobel/sobel_tb.cpp} bc {../../hls/sobel/golden.pgm ../../hls/sobel/lenna.pgm ../../hls/sobel/sobel_tb.cpp} vhdl {../../hls/sobel/golden.pgm ../../hls/sobel/lenna.pgm ../../hls/sobel/sobel_tb.cpp} sc {../../hls/sobel/golden.pgm ../../hls/sobel/lenna.pgm ../../hls/sobel/sobel_tb.cpp} cas {../../hls/sobel/golden.pgm ../../hls/sobel/lenna.pgm ../../hls/sobel/sobel_tb.cpp} c {}}
+set DirectiveFile C:/Users/workstation-uni/Desktop/dms-lab/sobel_naive/sobel_vitis/solution1/solution1.directive
+set TBFiles {verilog {../../hls/sobel/sobel_tb.cpp ../../hls/sobel/lenna.pgm ../../hls/sobel/golden.pgm} bc {../../hls/sobel/sobel_tb.cpp ../../hls/sobel/lenna.pgm ../../hls/sobel/golden.pgm} vhdl {../../hls/sobel/sobel_tb.cpp ../../hls/sobel/lenna.pgm ../../hls/sobel/golden.pgm} sc {../../hls/sobel/sobel_tb.cpp ../../hls/sobel/lenna.pgm ../../hls/sobel/golden.pgm} cas {../../hls/sobel/sobel_tb.cpp ../../hls/sobel/lenna.pgm ../../hls/sobel/golden.pgm} c {}}
 set SpecLanguage C
 set TVInFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}
 set TVOutFiles {bc {} c {} sc {} cas {} vhdl {} verilog {}}

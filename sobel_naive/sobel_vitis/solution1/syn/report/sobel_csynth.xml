@@ -11,7 +11,7 @@
 <TopModelName>sobel</TopModelName>
 <TargetClockPeriod>10.00</TargetClockPeriod>
 <ClockUncertainty>2.70</ClockUncertainty>
-<FlowTarget>vivado</FlowTarget>
+<FlowTarget>vitis</FlowTarget>
 </UserAssignments>
 
 <PerformanceEstimates>
@@ -122,7 +122,7 @@
 <AreaEstimates>
 <Resources>
 <BRAM_18K>256</BRAM_18K>
-<FF>394</FF>
+<FF>397</FF>
 <LUT>952</LUT>
 <URAM>0</URAM>
 <DSP>0</DSP>

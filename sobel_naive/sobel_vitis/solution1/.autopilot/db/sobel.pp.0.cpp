@@ -6432,11 +6432,11 @@ __attribute__((sdx_kernel("sobel", 0))) void sobel(
 
 
 __attribute__((sdx_kernel("sobel", 0))) void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
-#line 19 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vitis/solution1/csynth.tcl"
+#line 19 "C:/Users/workstation-uni/Desktop/dms-lab/sobel_naive/sobel_vitis/solution1/csynth.tcl"
 #pragma HLSDIRECTIVE TOP name=sobel
 # 18 "hls/sobel/sobel.cpp"
 
-#line 6 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vitis/solution1/directives.tcl"
+#line 6 "C:/Users/workstation-uni/Desktop/dms-lab/sobel_naive/sobel_vitis/solution1/directives.tcl"
 #pragma HLSDIRECTIVE TOP name=sobel
 # 18 "hls/sobel/sobel.cpp"
 

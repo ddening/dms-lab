@@ -1,6 +1,6 @@
 <dict>
   <key>main-file</key>
-  <string>C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vitis/solution1/.autopilot/db/sobel.pp.0.cpp</string>
+  <string>C:/Users/workstation-uni/Desktop/dms-lab/sobel_naive/sobel_vitis/solution1/.autopilot/db/sobel.pp.0.cpp</string>
   <key>diagnostics</key>
   <array>
     <dict>
@@ -599,7 +599,7 @@
       <key>level</key>
       <string>warning</string>
       <key>filename</key>
-      <string>C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vitis/solution1/csynth.tcl</string>
+      <string>C:/Users/workstation-uni/Desktop/dms-lab/sobel_naive/sobel_vitis/solution1/csynth.tcl</string>
       <key>line</key>
       <integer>19</integer>
       <key>column</key>
@@ -615,7 +615,7 @@
       <key>level</key>
       <string>warning</string>
       <key>filename</key>
-      <string>C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vitis/solution1/directives.tcl</string>
+      <string>C:/Users/workstation-uni/Desktop/dms-lab/sobel_naive/sobel_vitis/solution1/directives.tcl</string>
       <key>line</key>
       <integer>6</integer>
       <key>column</key>
