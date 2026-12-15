@@ -1,0 +1,36 @@
+<xilinx:hls_fe_msgs>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="/home/ddening1/sobel/run_hls.tcl:15:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaContext="directive" ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=sobel" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="sobel.cpp:11:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=image_in offset=slave bundle=gmem0" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="sobel.cpp:12:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="m_axi port=image_out offset=slave bundle=gmem1" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="sobel.cpp:14:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=image_in bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="sobel.cpp:15:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=image_out bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="sobel.cpp:16:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="s_axilite port=return bundle=control" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="sobel.cpp:19:16" msg_body="array_partition dim=1 type=cyclic factor=3 variable=local_in 1 sobel sobel.cpp:19:16 local_in">
+        <args PragmaFunction="sobel" PragmaIsAuto="1" PragmaOptions="dim=1 type=cyclic factor=3 variable=local_in" PragmaType="array_partition" VarName="local_in" varLoc="sobel.cpp:19:16"/>
+    </msg>
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-270" msg_severity="INFO" msg_loc="sobel.cpp:19:16" msg_body="Inferring pragma 'array_partition type=cyclic factor=3 dim=1' for array 'local_in' due to pipeline pragma">
+        <args Dim="1" Factor="3" Mode="cyclic" Name="local_in" PragmaType="array_partition"/>
+    </msg>
+    <msg msg_groups="AUTOMATION_VERBOSE_PASSED" msg_id="214-335" msg_severity="INFO" msg_loc="sobel.cpp:19:16" msg_body="array_partition dim=2 type=cyclic factor=3 variable=local_in 1 sobel sobel.cpp:19:16 local_in">
+        <args PragmaFunction="sobel" PragmaIsAuto="1" PragmaOptions="dim=2 type=cyclic factor=3 variable=local_in" PragmaType="array_partition" VarName="local_in" varLoc="sobel.cpp:19:16"/>
+    </msg>
+    <msg msg_groups="AUTOMATION PRAGMA_MISC" msg_id="214-270" msg_severity="INFO" msg_loc="sobel.cpp:19:16" msg_body="Inferring pragma 'array_partition type=cyclic factor=3 dim=2' for array 'local_in' due to pipeline pragma">
+        <args Dim="2" Factor="3" Mode="cyclic" Name="local_in" PragmaType="array_partition"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="sobel.cpp:19:16" msg_body="Applying array_partition to 'local_in': Cyclic partitioning with factor 3 on dimension 1. Cyclic partitioning with factor 3 on dimension 2.">
+        <args Dim="islist 1 2" Factor="islist 3 3" Mode="islist Cyclic Cyclic" UOName="local_in"/>
+    </msg>
+</xilinx:hls_fe_msgs>
+
