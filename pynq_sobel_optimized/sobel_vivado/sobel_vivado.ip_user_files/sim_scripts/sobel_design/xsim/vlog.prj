@@ -1,0 +1,12 @@
+verilog xil_defaultlib --include "C:/Xilinx/Vivado/2022.2/data/xilinx_vip/include" --include "../../../../sobel_vivado.gen/sources_1/bd/sobel_design/ipshared/ec67/hdl" --include "../../../../sobel_vivado.gen/sources_1/bd/sobel_design/ipshared/ee60/hdl" \
+"../../../bd/sobel_design/ip/sobel_design_processing_system7_0_0/sim/sobel_design_processing_system7_0_0.v" \
+"../../../bd/sobel_design/ip/sobel_design_xbar_0/sim/sobel_design_xbar_0.v" \
+"../../../bd/sobel_design/ip/sobel_design_xbar_1/sim/sobel_design_xbar_1.v" \
+"../../../bd/sobel_design/ip/sobel_design_auto_pc_0/sim/sobel_design_auto_pc_0.v" \
+"../../../bd/sobel_design/ip/sobel_design_auto_us_0/sim/sobel_design_auto_us_0.v" \
+"../../../bd/sobel_design/ip/sobel_design_auto_us_1/sim/sobel_design_auto_us_1.v" \
+"../../../bd/sobel_design/ip/sobel_design_auto_pc_1/sim/sobel_design_auto_pc_1.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+nosort

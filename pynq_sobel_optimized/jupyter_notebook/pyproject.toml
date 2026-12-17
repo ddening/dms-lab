@@ -1,0 +1,34 @@
+[project]
+name = "sobel"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Dimitri Dening", email = "44156662+ddening@users.noreply.github.com" }
+]
+requires-python = ">=3.12, <3.13"
+dependencies = [
+    "matplotlib>=3.11.2",
+    "numpy<2.0",
+    "opencv-python>=4.11.0.86",
+    "pynq>=4.0.0",
+    "pynqmetadata",
+]
+
+[project.scripts]
+sobel = "sobel:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+pynqmetadata = { git = "https://github.com/Xilinx/PYNQ-Metadata.git" }
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+]
