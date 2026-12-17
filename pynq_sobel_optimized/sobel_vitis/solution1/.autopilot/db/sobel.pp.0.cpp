@@ -6594,14 +6594,27 @@ extern "C" {
 
 
 
+void write_to_axi_stream(hls::stream<data_t> &stream_out, unsigned char _data, int is_last){
+ data_t tmp;
+ tmp.data = _data;
+ tmp.keep = 1;
+ tmp.strb = 1;
+ tmp.user = 0;
+ tmp.id = 0;
+ tmp.dest = 0;
+ tmp.last = is_last;
+
+ stream_out.write(tmp);
+}
+
 __attribute__((sdx_kernel("sobel", 0))) void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 #line 21 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vitis/solution1/csynth.tcl"
 #pragma HLSDIRECTIVE TOP name=sobel
-# 19 "hls/sobel/sobel.cpp"
+# 32 "hls/sobel/sobel.cpp"
 
 #line 6 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vitis/solution1/directives.tcl"
 #pragma HLSDIRECTIVE TOP name=sobel
-# 19 "hls/sobel/sobel.cpp"
+# 32 "hls/sobel/sobel.cpp"
 
 
 
@@ -6610,29 +6623,28 @@ __attribute__((sdx_kernel("sobel", 0))) void sobel(hls::stream<data_t> &stream_i
 #pragma HLS INTERFACE ap_ctrl_none port=return
 
 
- unsigned char image_out[512][512];
  unsigned char linebuffer[3][512];
-# 41 "hls/sobel/sobel.cpp"
+# 53 "hls/sobel/sobel.cpp"
  data_t tmp;
- VITIS_LOOP_42_1: for(int i = 0; i < 3; i++){
-  VITIS_LOOP_43_2: for (int x = 0; x < 512; x++){
+ VITIS_LOOP_54_1: for(int i = 0; i < 3; i++){
+  VITIS_LOOP_55_2: for (int x = 0; x < 512; x++){
    tmp = stream_in.read();
    linebuffer[i][x] = (unsigned char)tmp.data;
   }
  }
 
 
- VITIS_LOOP_50_3: for (int x = 0; x < 512; x++) {
-  image_out[0][x] = 0;
+ VITIS_LOOP_62_3: for (int x = 0; x < 512; x++) {
+  write_to_axi_stream(stream_out, 0, 0);
  }
 
 
- VITIS_LOOP_55_4: for(int y = 1; y < 512 - 1; y++) {
+ VITIS_LOOP_67_4: for(int y = 1; y < 512 - 1; y++) {
 
 
-  VITIS_LOOP_58_5: for (int x = 0; x < 512; x++){
+  VITIS_LOOP_70_5: for (int x = 0; x < 512; x++){
    if (x == 0 || x == 512 - 1) {
-    image_out[y][x] = 0;
+    write_to_axi_stream(stream_out, 0, 0);
    }
    else {
     int gx =
@@ -6651,7 +6663,7 @@ __attribute__((sdx_kernel("sobel", 0))) void sobel(hls::stream<data_t> &stream_i
      g = 255;
     }
 
-    image_out[y][x] = (unsigned char) g;
+    write_to_axi_stream(stream_out, (unsigned char) g, 0);
    }
   }
 
@@ -6660,7 +6672,7 @@ __attribute__((sdx_kernel("sobel", 0))) void sobel(hls::stream<data_t> &stream_i
    memcpy(linebuffer[0], linebuffer[1], sizeof(linebuffer[0]));
    memcpy(linebuffer[1], linebuffer[2], sizeof(linebuffer[1]));
 
-   VITIS_LOOP_88_6: for (int x = 0; x < 512; x++){
+   VITIS_LOOP_100_6: for (int x = 0; x < 512; x++){
     tmp = stream_in.read();
     linebuffer[2][x] = (unsigned char)tmp.data;
    }
@@ -6668,30 +6680,7 @@ __attribute__((sdx_kernel("sobel", 0))) void sobel(hls::stream<data_t> &stream_i
  }
 
 
- VITIS_LOOP_96_7: for (int x = 0; x < 512; x++) {
-  image_out[512 - 1][x] = 0;
- }
-
-
- VITIS_LOOP_101_8: for (int y = 0; y < 512; y++) {
-  VITIS_LOOP_102_9: for (int x = 0; x < 512; x++) {
-
-
-
-
-
-   data_t tmp;
-   tmp.data = image_out[y][x];
-   tmp.keep = 1;
-   tmp.strb = 1;
-   tmp.user = 0;
-   tmp.id = 0;
-   tmp.dest = 0;
-
-
-   tmp.last = (y == 512 - 1 && x == 512 - 1);
-
-   stream_out.write(tmp);
-  }
+ VITIS_LOOP_108_7: for (int x = 0; x < 512; x++) {
+  write_to_axi_stream(stream_out, 0, x == 512 - 1);
  }
 }

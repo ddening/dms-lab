@@ -163,36 +163,6 @@ Args:
 --- !Passed
 Pass:            inline
 Name:            AlwaysInline
-DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_int_base.h', 
-                   Line: 208, Column: 68 }
-Function:        _ZN11ap_int_baseILi1ELb0EEC2Eb
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          _ZN8ssdm_intILi1ELb0EEC2EDq1_j
-    DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_common.h', 
-                       Line: 523, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'ap_int_base<1, false>::ap_int_base(bool)'
-    DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_int_base.h', 
-                       Line: 208, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            inline
-Name:            AlwaysInline
-Function:        _ZN7ap_uintILi1EEC2Eb
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'ap_int_base<1, false>::ap_int_base(bool)'
-    DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_int_base.h', 
-                       Line: 208, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'ap_uint<1>::ap_uint(bool)'
-  - String:          ''''
-...
---- !Passed
-Pass:            inline
-Name:            AlwaysInline
 DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_axi_sdata.h', 
                    Line: 258, Column: 51 }
 Function:        _ZN3hls6streamINS_4axisI7ap_uintILi8EELm1ELm1ELm1EEELi0EE5writeERKS4_
@@ -295,52 +265,22 @@ Args:
 --- !Passed
 Pass:            inline
 Name:            AlwaysInline
-DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 44, Column: 20 }
-Function:        _Z5sobelRN3hls6streamINS_4axisI7ap_uintILi8EELm1ELm1ELm1EEELi0EEES6_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>::read()'
-    DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_axi_sdata.h', 
-                       Line: 244, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'sobel(hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&, hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&)'
-    DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 19, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            inline
-Name:            AlwaysInline
-DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 119, Column: 15 }
-Function:        _Z5sobelRN3hls6streamINS_4axisI7ap_uintILi8EELm1ELm1ELm1EEELi0EEES6_
+DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 29, Column: 13 }
+Function:        _Z19write_to_axi_streamRN3hls6streamINS_4axisI7ap_uintILi8EELm1ELm1ELm1EEELi0EEEhi
 Args:            
   - String:          'Inlining function '''
   - Callee:          'hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>::write(hls::axis<ap_uint<8>, 1ul, 1ul, 1ul> const&)'
     DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_axi_sdata.h', 
                        Line: 255, Column: 0 }
   - String:          ''' into '''
-  - Caller:          'sobel(hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&, hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&)'
+  - Caller:          'write_to_axi_stream(hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&, unsigned char, int)'
     DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 19, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            inline
 Name:            AlwaysInline
-DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 90, Column: 39 }
-Function:        _Z5sobelRN3hls6streamINS_4axisI7ap_uintILi8EELm1ELm1ELm1EEELi0EEES6_
-Args:            
-  - String:          'Inlining function '''
-  - Callee:          'ap_int_base<8, false>::operator unsigned long long() const'
-    DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_int_base.h', 
-                       Line: 541, Column: 0 }
-  - String:          ''' into '''
-  - Caller:          'sobel(hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&, hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&)'
-    DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 19, Column: 0 }
-  - String:          ''''
-...
---- !Passed
-Pass:            inline
-Name:            AlwaysInline
-DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 89, Column: 21 }
+DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 56, Column: 20 }
 Function:        _Z5sobelRN3hls6streamINS_4axisI7ap_uintILi8EELm1ELm1ELm1EEELi0EEES6_
 Args:            
   - String:          'Inlining function '''
@@ -349,13 +289,13 @@ Args:
                        Line: 244, Column: 0 }
   - String:          ''' into '''
   - Caller:          'sobel(hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&, hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&)'
-    DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 19, Column: 0 }
+    DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 32, Column: 0 }
   - String:          ''''
 ...
 --- !Passed
 Pass:            inline
 Name:            AlwaysInline
-DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 45, Column: 38 }
+DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 57, Column: 38 }
 Function:        _Z5sobelRN3hls6streamINS_4axisI7ap_uintILi8EELm1ELm1ELm1EEELi0EEES6_
 Args:            
   - String:          'Inlining function '''
@@ -364,6 +304,36 @@ Args:
                        Line: 541, Column: 0 }
   - String:          ''' into '''
   - Caller:          'sobel(hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&, hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&)'
-    DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 19, Column: 0 }
+    DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 32, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 102, Column: 39 }
+Function:        _Z5sobelRN3hls6streamINS_4axisI7ap_uintILi8EELm1ELm1ELm1EEELi0EEES6_
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'ap_int_base<8, false>::operator unsigned long long() const'
+    DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_int_base.h', 
+                       Line: 541, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'sobel(hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&, hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&)'
+    DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 32, Column: 0 }
+  - String:          ''''
+...
+--- !Passed
+Pass:            inline
+Name:            AlwaysInline
+DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 101, Column: 21 }
+Function:        _Z5sobelRN3hls6streamINS_4axisI7ap_uintILi8EELm1ELm1ELm1EEELi0EEES6_
+Args:            
+  - String:          'Inlining function '''
+  - Callee:          'hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>::read()'
+    DebugLoc:        { File: 'C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_axi_sdata.h', 
+                       Line: 244, Column: 0 }
+  - String:          ''' into '''
+  - Caller:          'sobel(hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&, hls::stream<hls::axis<ap_uint<8>, 1ul, 1ul, 1ul>, 0>&)'
+    DebugLoc:        { File: hls/sobel/sobel.cpp, Line: 32, Column: 0 }
   - String:          ''''
 ...

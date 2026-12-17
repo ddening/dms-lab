@@ -12,29 +12,41 @@
 #include "sobel.h"
 #include <string.h>
 
-#define OPT_PIPELINE 	 0 // = 0 best
-#define OPT_PARTITION	 0 // = 1 best
-#define OPT_BIND_STORAGE 0 // = 0 best
+#define OPT_PIPELINE 	 0
+#define OPT_PARTITION	 0
+#define OPT_BIND_STORAGE 0
+
+void write_to_axi_stream(hls::stream<data_t> &stream_out, unsigned char _data, int is_last){
+	data_t tmp;
+	tmp.data = _data;
+	tmp.keep = 1;
+	tmp.strb = 1;
+	tmp.user = 0;
+	tmp.id = 0;
+	tmp.dest = 0;
+	tmp.last = is_last;
+
+	stream_out.write(tmp);
+}
 
 void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 
 	// Hardware interface
-#pragma HLS INTERFACE axis port=stream_in
-#pragma HLS INTERFACE axis port=stream_out
-#pragma HLS INTERFACE ap_ctrl_none port=return
+	#pragma HLS INTERFACE axis port=stream_in
+	#pragma HLS INTERFACE axis port=stream_out
+	#pragma HLS INTERFACE ap_ctrl_none port=return
 
 	// Image buffers
-	unsigned char image_out[IMG_HEIGHT][IMG_WIDTH];
 	unsigned char linebuffer[3][IMG_WIDTH];
 
-#if OPT_BIND_STORAGE
-    #pragma HLS BIND_STORAGE variable=image_in type=ram_1p impl=bram
-#endif
+	#if OPT_BIND_STORAGE
+		#pragma HLS BIND_STORAGE variable=image_in type=ram_1p impl=bram
+	#endif
 
-#if OPT_PARTITION
-	#pragma HLS ARRAY_PARTITION variable=image_in cyclic factor=3 dim=1
-    #pragma HLS ARRAY_PARTITION variable=image_in cyclic factor=3 dim=2
-#endif
+	#if OPT_PARTITION
+		#pragma HLS ARRAY_PARTITION variable=image_in cyclic factor=3 dim=1
+		#pragma HLS ARRAY_PARTITION variable=image_in cyclic factor=3 dim=2
+	#endif
 
 
 	// Read data into linebuffer (Init)
@@ -48,7 +60,7 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 
 	// Set top row (border) to 0
 	for (int x = 0; x < IMG_WIDTH; x++) {
-		image_out[0][x] = 0;
+		write_to_axi_stream(stream_out, 0, 0);
 	}
 
 
@@ -57,7 +69,7 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 		// Apply 3x3 Sobel filter on linebuffer row
 		for (int x = 0; x < IMG_WIDTH; x++){
 			if (x == 0 || x == IMG_WIDTH - 1) {
-				image_out[y][x] = 0;
+				write_to_axi_stream(stream_out, 0, 0);
 			}
 			else {
 				int gx =
@@ -76,7 +88,7 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 					g = 255;
 				}
 
-				image_out[y][x] = (unsigned char) g;
+				write_to_axi_stream(stream_out, (unsigned char) g, 0);
 			}
 		}
 
@@ -94,29 +106,6 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 
 	// Set bottom row (border) to 0
 	for (int x = 0; x < IMG_WIDTH; x++) {
-		image_out[IMG_HEIGHT - 1][x] = 0;
-	}
-
-	// Write image to AXI stream
-	for (int y = 0; y < IMG_HEIGHT; y++) {
-		for (int x = 0; x < IMG_WIDTH; x++) {
-
-			#if OPT_PIPELINE
-				#pragma HLS PIPELINE II=1
-			#endif
-
-			data_t tmp;
-			tmp.data = image_out[y][x];
-			tmp.keep = 1;
-			tmp.strb = 1;
-			tmp.user = 0;
-			tmp.id = 0;
-			tmp.dest = 0;
-
-			// Tell DMA infra that current stream packet has ended
-			tmp.last = (y == IMG_HEIGHT - 1 && x == IMG_WIDTH - 1);
-
-			stream_out.write(tmp);
-		}
+		write_to_axi_stream(stream_out, 0, x ==  IMG_WIDTH - 1);
 	}
 }
