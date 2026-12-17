@@ -12,11 +12,14 @@
 #include "sobel.h"
 #include <string.h>
 
-#define OPT_PIPELINE 	 0
-#define OPT_PARTITION	 0
-#define OPT_BIND_STORAGE 0
+#define OPT_PIPELINE       1
+#define OPT_PARTITION      1
+#define OPT_BIND_STORAGE   0
 
 void write_to_axi_stream(hls::stream<data_t> &stream_out, unsigned char _data, int is_last){
+
+	#pragma HLS INLINE
+
 	data_t tmp;
 	tmp.data = _data;
 	tmp.keep = 1;
@@ -39,13 +42,13 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 	// Image buffers
 	unsigned char linebuffer[3][IMG_WIDTH];
 
-	#if OPT_BIND_STORAGE
-		#pragma HLS BIND_STORAGE variable=image_in type=ram_1p impl=bram
+	#if OPT_PARTITION
+		#pragma HLS ARRAY_PARTITION variable=linebuffer complete dim=1
+		#pragma HLS ARRAY_PARTITION variable=linebuffer cyclic factor=3 dim=2
 	#endif
 
-	#if OPT_PARTITION
-		#pragma HLS ARRAY_PARTITION variable=image_in cyclic factor=3 dim=1
-		#pragma HLS ARRAY_PARTITION variable=image_in cyclic factor=3 dim=2
+	#if OPT_BIND_STORAGE
+		#pragma HLS BIND_STORAGE variable=linebuffer type=ram_1p impl=lutram
 	#endif
 
 
@@ -53,6 +56,11 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 	data_t tmp;
 	for(int i = 0; i < 3; i++){
 		for (int x = 0; x < IMG_WIDTH; x++){
+
+			#if OPT_PIPELINE
+				#pragma HLS PIPELINE II=1
+			#endif
+
 			tmp = stream_in.read();
 			linebuffer[i][x] = (unsigned char)tmp.data;
 		}
@@ -60,6 +68,11 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 
 	// Set top row (border) to 0
 	for (int x = 0; x < IMG_WIDTH; x++) {
+
+		#if OPT_PIPELINE
+			#pragma HLS PIPELINE II=1
+		#endif
+
 		write_to_axi_stream(stream_out, 0, 0);
 	}
 
@@ -68,6 +81,11 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 
 		// Apply 3x3 Sobel filter on linebuffer row
 		for (int x = 0; x < IMG_WIDTH; x++){
+
+		#if OPT_PIPELINE
+			#pragma HLS PIPELINE II=1
+		#endif
+
 			if (x == 0 || x == IMG_WIDTH - 1) {
 				write_to_axi_stream(stream_out, 0, 0);
 			}
@@ -98,6 +116,11 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 			memcpy(linebuffer[1], linebuffer[2], sizeof(linebuffer[1]));
 
 			for (int x = 0; x < IMG_WIDTH; x++){
+
+				#if OPT_PIPELINE
+					#pragma HLS PIPELINE II=1
+				#endif
+
 				tmp = stream_in.read();
 				linebuffer[2][x] = (unsigned char)tmp.data;
 			}
@@ -106,6 +129,11 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 
 	// Set bottom row (border) to 0
 	for (int x = 0; x < IMG_WIDTH; x++) {
+
+		#if OPT_PIPELINE
+			#pragma HLS PIPELINE II=1
+		#endif
+
 		write_to_axi_stream(stream_out, 0, x ==  IMG_WIDTH - 1);
 	}
 }
