@@ -1,9 +1,9 @@
-# 1 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.cpp"
+# 1 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.cpp"
 # 1 "<built-in>"
 # 1 "<command-line>"
-# 1 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.cpp"
-# 12 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.cpp"
-# 1 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.h" 1
+# 1 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.cpp"
+# 12 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.cpp"
+# 1 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.h" 1
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/include/hls_stream.h" 1
 # 23 "C:/Xilinx/Vitis_HLS/2022.2/include/hls_stream.h"
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/include/c++/6.2.0/queue" 1 3
@@ -54032,7 +54032,7 @@ public:
 };
 
 }
-# 2 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.h" 2
+# 2 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.h" 2
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/include/ap_axi_sdata.h" 1
 # 41 "C:/Xilinx/Vitis_HLS/2022.2/include/ap_axi_sdata.h"
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/include/c++/6.2.0/climits" 1 3
@@ -78435,8 +78435,8 @@ template <std::size_t WData> struct qdma_axis<WData, 0, 0, 0> {
     return *this;
   }
 };
-# 3 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.h" 2
-# 18 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.h"
+# 3 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.h" 2
+# 18 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.h"
 typedef ap_axiu<8, 1, 1, 1> data_t;
 
 
@@ -78444,11 +78444,28 @@ void sobel(
   hls::stream<data_t>& stream_in,
   hls::stream<data_t>& stream_out
 );
-# 13 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.cpp" 2
+# 13 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.cpp" 2
 
 
 
 
+
+
+void write_to_axi_stream(hls::stream<data_t> &stream_out, unsigned char _data, int is_last){
+
+#pragma HLS INLINE
+
+ data_t tmp;
+ tmp.data = _data;
+ tmp.keep = 1;
+ tmp.strb = 1;
+ tmp.user = 0;
+ tmp.id = 0;
+ tmp.dest = 0;
+ tmp.last = is_last;
+
+ stream_out.write(tmp);
+}
 
 void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 
@@ -78458,43 +78475,52 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
 #pragma HLS INTERFACE ap_ctrl_none port=return
 
 
- unsigned char image_in[512][512];
- unsigned char image_out[512][512];
-
-
-#pragma HLS BIND_STORAGE variable=image_in type=ram_1p impl=bram
-# 39 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.cpp"
- for (int y = 0; y < 512; y++) {
-  for (int x = 0; x < 512; x++) {
+ unsigned char linebuffer[3][512];
+# 56 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.cpp"
+ data_t tmp;
+ for(int i = 0; i < 3; i++){
+  for (int x = 0; x < 512; x++){
 
 
 
 
 
-   data_t tmp = stream_in.read();
-   image_in[y][x] = (unsigned char)tmp.data;
+   tmp = stream_in.read();
+   linebuffer[i][x] = (unsigned char)tmp.data;
   }
  }
 
 
- for (int y = 0; y < 512; y++) {
-  for (int x = 0; x < 512; x++) {
+ for (int x = 0; x < 512; x++) {
 
 
 
 
 
+  write_to_axi_stream(stream_out, 0, 0);
+ }
 
-   if (x == 0 || x == 512 - 1 || y == 0 || y == 512 - 1) {
-    image_out[y][x] = 0;
-   } else {
-    int gx = image_in[y - 1][x - 1] + 2 * image_in[y][x - 1]
-      + image_in[y + 1][x - 1] - image_in[y - 1][x + 1]
-      - 2 * image_in[y][x + 1] - image_in[y + 1][x + 1];
 
-    int gy = image_in[y - 1][x - 1] + 2 * image_in[y - 1][x]
-      + +image_in[y - 1][x + 1] - image_in[y + 1][x - 1]
-      - 2 * image_in[y + 1][x] - image_in[y + 1][x + 1];
+ for(int y = 1; y < 512 - 1; y++) {
+
+
+  for (int x = 0; x < 512; x++){
+
+
+
+
+
+   if (x == 0 || x == 512 - 1) {
+    write_to_axi_stream(stream_out, 0, 0);
+   }
+   else {
+    int gx =
+      linebuffer[0][x-1] + 2*linebuffer[1][x-1] + linebuffer[2][x-1]
+        -linebuffer[0][x+1] - 2*linebuffer[1][x+1] - linebuffer[2][x+1];
+
+    int gy =
+      linebuffer[0][x-1] + 2*linebuffer[0][x] + linebuffer[0][x+1]
+           -linebuffer[2][x-1] - 2*linebuffer[2][x] - linebuffer[2][x+1];
 
     int abs_gx = (gx < 0) ? -gx : gx;
     int abs_gy = (gy < 0) ? -gy : gy;
@@ -78504,31 +78530,34 @@ void sobel(hls::stream<data_t> &stream_in, hls::stream<data_t> &stream_out) {
      g = 255;
     }
 
-    image_out[y][x] = (unsigned char) g;
+    write_to_axi_stream(stream_out, (unsigned char) g, 0);
+   }
+  }
+
+  if (y < 512 - 2) {
+
+   memcpy(linebuffer[0], linebuffer[1], sizeof(linebuffer[0]));
+   memcpy(linebuffer[1], linebuffer[2], sizeof(linebuffer[1]));
+
+   for (int x = 0; x < 512; x++){
+
+
+
+
+
+    tmp = stream_in.read();
+    linebuffer[2][x] = (unsigned char)tmp.data;
    }
   }
  }
 
 
- for (int y = 0; y < 512; y++) {
-  for (int x = 0; x < 512; x++) {
+ for (int x = 0; x < 512; x++) {
 
 
 
 
 
-   data_t tmp;
-   tmp.data = image_out[y][x];
-   tmp.keep = 1;
-   tmp.strb = 1;
-   tmp.user = 0;
-   tmp.id = 0;
-   tmp.dest = 0;
-
-
-   tmp.last = (y == 512 - 1 && x == 512 - 1);
-
-   stream_out.write(tmp);
-  }
+  write_to_axi_stream(stream_out, 0, x == 512 - 1);
  }
 }

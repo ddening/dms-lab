@@ -12,7 +12,8 @@
   <warningLogs>
     <logs>
       <synLog>
-        <logs message="WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low." projectName="sobel_vitis" solutionName="solution1" date="2026-12-17T21:08:42.709+0100" type="Warning"/>
+        <logs message="WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low." projectName="sobel_vitis" solutionName="solution1" date="2026-12-17T21:38:35.170+0100" type="Warning"/>
+        <logs message="WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_80_4' (hls/sobel/sobel.cpp:80:27) in function 'sobel' more than one sub loop.&#xD;&#xA;Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2022.2;t=hls+guidance;d=200-960.html" projectName="sobel_vitis" solutionName="solution1" date="2026-12-17T21:38:31.989+0100" type="Warning"/>
       </synLog>
       <simLog/>
       <mgLog/>

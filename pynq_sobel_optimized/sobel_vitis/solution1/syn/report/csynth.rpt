@@ -4,7 +4,7 @@
 == Synthesis Summary Report of 'sobel'
 ================================================================
 + General Information: 
-    * Date:           Thu Dec 17 21:08:43 2026
+    * Date:           Thu Dec 17 21:38:35 2026
     * Version:        2022.2 (Build 3670227 on Oct 13 2022)
     * Project:        sobel_vitis
     * Solution:       solution1 (Vitis Kernel Flow Target)
@@ -15,22 +15,25 @@
 + Performance & Resource Estimates: 
     
     PS: '+' for module; 'o' for loop; '*' for dataflow
-    +-------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+----+-----------+----------+-----+
-    |         Modules         | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |         |    |           |          |     |
-    |         & Loops         | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|  BRAM   | DSP|     FF    |    LUT   | URAM|
-    +-------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+----+-----------+----------+-----+
-    |+ sobel                  |     -|  0.29|  3401729|  3.402e+07|         -|  3401730|     -|        no|  1 (~0%)|   -|  274 (~0%)|  923 (1%)|    -|
-    | o VITIS_LOOP_54_1       |     -|  7.30|     1542|  1.542e+04|       514|        -|     3|        no|        -|   -|          -|         -|    -|
-    |  o VITIS_LOOP_55_2      |     -|  7.30|      512|  5.120e+03|         1|        -|   512|        no|        -|   -|          -|         -|    -|
-    | o VITIS_LOOP_62_3       |     -|  7.30|     1536|  1.536e+04|         3|        -|   512|        no|        -|   -|          -|         -|    -|
-    |  + write_to_axi_stream  |     -|  7.30|        1|     10.000|         -|        1|     -|        no|        -|   -|    2 (~0%)|  25 (~0%)|    -|
-    | o VITIS_LOOP_67_4       |     -|  7.30|  3397110|  3.397e+07|      6661|        -|   510|        no|        -|   -|          -|         -|    -|
-    |  o VITIS_LOOP_70_5      |     -|  7.30|     4096|  4.096e+04|         8|        -|   512|        no|        -|   -|          -|         -|    -|
-    |  o VITIS_LOOP_67_4.2    |     -|  7.30|     1024|  1.024e+04|         2|        -|   512|        no|        -|   -|          -|         -|    -|
-    |  o VITIS_LOOP_67_4.3    |     -|  7.30|     1024|  1.024e+04|         2|        -|   512|        no|        -|   -|          -|         -|    -|
-    |  o VITIS_LOOP_100_6     |     -|  7.30|      512|  5.120e+03|         1|        -|   512|        no|        -|   -|          -|         -|    -|
-    | o VITIS_LOOP_108_7      |     -|  7.30|     1536|  1.536e+04|         3|        -|   512|        no|        -|   -|          -|         -|    -|
-    +-------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+----+-----------+----------+-----+
+    +---------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+-----------+-----------+-----+
+    |                      Modules                      | Issue|      | Latency |  Latency  | Iteration|         | Trip |          |         |         |           |           |     |
+    |                      & Loops                      | Type | Slack| (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|  BRAM   |   DSP   |     FF    |    LUT    | URAM|
+    +---------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+-----------+-----------+-----+
+    |+ sobel                                            |     -|  0.32|  2101237|  2.101e+07|         -|  2101238|     -|        no|  15 (5%)|  11 (5%)|  2056 (1%)|  3134 (5%)|    -|
+    | + sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2  |     -|  0.95|     1550|  1.550e+04|         -|     1550|     -|        no|        -|  1 (~0%)|  543 (~0%)|  446 (~0%)|    -|
+    |  o VITIS_LOOP_57_1_VITIS_LOOP_58_2                |     -|  7.30|     1548|  1.548e+04|        14|        1|  1536|       yes|        -|        -|          -|          -|    -|
+    | + sobel_Pipeline_VITIS_LOOP_70_3                  |     -|  3.94|      514|  5.140e+03|         -|      514|     -|        no|        -|        -|   13 (~0%)|   73 (~0%)|    -|
+    |  o VITIS_LOOP_70_3                                |     -|  7.30|      512|  5.120e+03|         2|        1|   512|       yes|        -|        -|          -|          -|    -|
+    | + sobel_Pipeline_VITIS_LOOP_131_7                 |     -|  3.94|      514|  5.140e+03|         -|      514|     -|        no|        -|        -|   14 (~0%)|   84 (~0%)|    -|
+    |  o VITIS_LOOP_131_7                               |     -|  7.30|      512|  5.120e+03|         2|        1|   512|       yes|        -|        -|          -|          -|    -|
+    | o VITIS_LOOP_80_4                                 |     -|  7.30|  2098650|  2.099e+07|      4115|        -|   510|        no|        -|        -|          -|          -|    -|
+    |  + sobel_Pipeline_VITIS_LOOP_83_5                 |     -|  0.32|      523|  5.230e+03|         -|      523|     -|        no|        -|  10 (4%)|  1198 (1%)|  1015 (1%)|    -|
+    |   o VITIS_LOOP_83_5                               |     -|  7.30|      521|  5.210e+03|        11|        1|   512|       yes|        -|        -|          -|          -|    -|
+    |  + sobel_Pipeline_VITIS_LOOP_118_6                |     -|  1.52|      514|  5.140e+03|         -|      514|     -|        no|        -|        -|   43 (~0%)|  145 (~0%)|    -|
+    |   o VITIS_LOOP_118_6                              |     -|  7.30|      512|  5.120e+03|         1|        1|   512|       yes|        -|        -|          -|          -|    -|
+    |  o VITIS_LOOP_80_4.1                              |     -|  7.30|     1536|  1.536e+04|         3|        -|   512|        no|        -|        -|          -|          -|    -|
+    |  o VITIS_LOOP_80_4.2                              |     -|  7.30|     1536|  1.536e+04|         3|        -|   512|        no|        -|        -|          -|          -|    -|
+    +---------------------------------------------------+------+------+---------+-----------+----------+---------+------+----------+---------+---------+-----------+-----------+-----+
 
 
 ================================================================
@@ -77,57 +80,85 @@
 ================================================================
 == Bind Op Report
 ================================================================
-+------------------------+-----+--------+------------+-----+--------+---------+
-| Name                   | DSP | Pragma | Variable   | Op  | Impl   | Latency |
-+------------------------+-----+--------+------------+-----+--------+---------+
-| + sobel                | 0   |        |            |     |        |         |
-|   add_ln54_fu_395_p2   | -   |        | add_ln54   | add | fabric | 0       |
-|   add_ln57_fu_410_p2   | -   |        | add_ln57   | add | fabric | 0       |
-|   add_ln55_fu_426_p2   | -   |        | add_ln55   | add | fabric | 0       |
-|   x_7_fu_445_p2        | -   |        | x_7        | add | fabric | 0       |
-|   add_ln70_fu_499_p2   | -   |        | add_ln70   | add | fabric | 0       |
-|   add_ln76_fu_527_p2   | -   |        | add_ln76   | add | fabric | 0       |
-|   add_ln76_3_fu_538_p2 | -   |        | add_ln76_3 | add | fabric | 0       |
-|   add_ln77_fu_594_p2   | -   |        | add_ln77   | add | fabric | 0       |
-|   add_ln76_1_fu_617_p2 | -   |        | add_ln76_1 | add | fabric | 0       |
-|   add_ln76_2_fu_627_p2 | -   |        | add_ln76_2 | add | fabric | 0       |
-|   sub_ln77_fu_670_p2   | -   |        | sub_ln77   | sub | fabric | 0       |
-|   sub_ln80_fu_633_p2   | -   |        | sub_ln80   | sub | fabric | 0       |
-|   sub_ln83_fu_758_p2   | -   |        | sub_ln83   | sub | fabric | 0       |
-|   sub_ln84_fu_773_p2   | -   |        | sub_ln84   | sub | fabric | 0       |
-|   g_fu_796_p2          | -   |        | g          | add | fabric | 0       |
-|   add_ln91_fu_818_p2   | -   |        | add_ln91   | add | fabric | 0       |
-|   empty_26_fu_842_p2   | -   |        | empty_26   | add | fabric | 0       |
-|   empty_28_fu_859_p2   | -   |        | empty_28   | add | fabric | 0       |
-|   empty_29_fu_882_p2   | -   |        | empty_29   | add | fabric | 0       |
-|   empty_31_fu_899_p2   | -   |        | empty_31   | add | fabric | 0       |
-|   add_ln100_fu_924_p2  | -   |        | add_ln100  | add | fabric | 0       |
-|   y_3_fu_930_p2        | -   |        | y_3        | add | fabric | 0       |
-|   x_9_fu_949_p2        | -   |        | x_9        | add | fabric | 0       |
-+------------------------+-----+--------+------------+-----+--------+---------+
++---------------------------------------------------+-----+--------+-------------+-----+--------+---------+
+| Name                                              | DSP | Pragma | Variable    | Op  | Impl   | Latency |
++---------------------------------------------------+-----+--------+-------------+-----+--------+---------+
+| + sobel                                           | 11  |        |             |     |        |         |
+|   empty_36_fu_479_p2                              | -   |        | empty_36    | add | fabric | 0       |
+|   next_mul20_fu_485_p2                            | -   |        | next_mul20  | add | fabric | 0       |
+|   next_urem22_fu_527_p2                           | -   |        | next_urem22 | add | fabric | 0       |
+|   empty_40_fu_553_p2                              | -   |        | empty_40    | add | fabric | 0       |
+|   next_mul25_fu_559_p2                            | -   |        | next_mul25  | add | fabric | 0       |
+|   next_urem27_fu_601_p2                           | -   |        | next_urem27 | add | fabric | 0       |
+|   y_3_fu_621_p2                                   | -   |        | y_3         | add | fabric | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2 | 1   |        |             |     |        |         |
+|    add_ln57_fu_263_p2                             | -   |        | add_ln57    | add | fabric | 0       |
+|    add_ln57_1_fu_289_p2                           | -   |        | add_ln57_1  | add | fabric | 0       |
+|    mul_mul_10ns_11ns_21_4_1_U2                    | 1   |        | mul_ln65    | mul | dsp48  | 3       |
+|    add_ln58_fu_317_p2                             | -   |        | add_ln58    | add | fabric | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_70_3                 | 0   |        |             |     |        |         |
+|    x_3_fu_106_p2                                  | -   |        | x_3         | add | fabric | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_83_5                 | 10  |        |             |     |        |         |
+|    add_ln83_fu_493_p2                             | -   |        | add_ln83    | add | fabric | 0       |
+|    next_mul_fu_506_p2                             | -   |        | next_mul    | add | fabric | 0       |
+|    add_ln94_fu_530_p2                             | -   |        | add_ln94    | add | fabric | 0       |
+|    mul_64ns_66ns_129_5_1_U28                      | 9   |        | mul_ln94    | mul | auto   | 4       |
+|    mul_mul_10ns_11ns_21_4_1_U37                   | 1   |        | mul_ln95    | mul | dsp48  | 3       |
+|    add_ln94_1_fu_770_p2                           | -   |        | add_ln94_1  | add | fabric | 0       |
+|    add_ln94_2_fu_780_p2                           | -   |        | add_ln94_2  | add | fabric | 0       |
+|    sub_ln95_fu_828_p2                             | -   |        | sub_ln95    | sub | fabric | 0       |
+|    sub_ln98_fu_786_p2                             | -   |        | sub_ln98    | sub | fabric | 0       |
+|    sub_ln101_fu_899_p2                            | -   |        | sub_ln101   | sub | fabric | 0       |
+|    sub_ln102_fu_914_p2                            | -   |        | sub_ln102   | sub | fabric | 0       |
+|    g_fu_937_p2                                    | -   |        | g           | add | fabric | 0       |
+|    add_ln109_fu_959_p2                            | -   |        | add_ln109   | add | fabric | 0       |
+|    add_ln83_1_fu_617_p2                           | -   |        | add_ln83_1  | add | fabric | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_131_7                | 0   |        |             |     |        |         |
+|    x_4_fu_107_p2                                  | -   |        | x_4         | add | fabric | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_118_6                | 0   |        |             |     |        |         |
+|    add_ln118_fu_170_p2                            | -   |        | add_ln118   | add | fabric | 0       |
+|    add_ln125_fu_186_p2                            | -   |        | add_ln125   | add | fabric | 0       |
+|    add_ln118_1_fu_213_p2                          | -   |        | add_ln118_1 | add | fabric | 0       |
++---------------------------------------------------+-----+--------+-------------+-----+--------+---------+
 
 
 ================================================================
 == Bind Storage Report
 ================================================================
-+----------------+------+------+--------+------------+---------+------+---------+
-| Name           | BRAM | URAM | Pragma | Variable   | Storage | Impl | Latency |
-+----------------+------+------+--------+------------+---------+------+---------+
-| + sobel        | 1    | 0    |        |            |         |      |         |
-|   linebuffer_U | 1    | -    |        | linebuffer | ram_t2p | auto | 1       |
-+----------------+------+------+--------+------------+---------+------+---------+
++------------------+------+------+--------+--------------+---------+------+---------+
+| Name             | BRAM | URAM | Pragma | Variable     | Storage | Impl | Latency |
++------------------+------+------+--------+--------------+---------+------+---------+
+| + sobel          | 15   | 0    |        |              |         |      |         |
+|   linebuffer_U   | 2    | -    |        | linebuffer   | rom_np  | auto | 1       |
+|   linebuffer_1_U | 2    | -    |        | linebuffer_1 | rom_np  | auto | 1       |
+|   linebuffer_2_U | 2    | -    |        | linebuffer_2 | rom_np  | auto | 1       |
+|   linebuffer_3_U | 1    | -    |        | linebuffer_3 | ram_s2p | auto | 1       |
+|   linebuffer_4_U | 1    | -    |        | linebuffer_4 | ram_s2p | auto | 1       |
+|   linebuffer_5_U | 1    | -    |        | linebuffer_5 | ram_s2p | auto | 1       |
+|   linebuffer_6_U | 2    | -    |        | linebuffer_6 | rom_np  | auto | 1       |
+|   linebuffer_7_U | 2    | -    |        | linebuffer_7 | rom_np  | auto | 1       |
+|   linebuffer_8_U | 2    | -    |        | linebuffer_8 | rom_np  | auto | 1       |
++------------------+------+------+--------+--------------+---------+------+---------+
 
 
 ================================================================
 == Pragma Report
 ================================================================
 * Valid Pragma Syntax
-+-----------+--------------------------+---------------------------------------------+
-| Type      | Options                  | Location                                    |
-+-----------+--------------------------+---------------------------------------------+
-| interface | axis port=stream_in      | hls/sobel/sobel.cpp:35 in sobel, stream_in  |
-| interface | axis port=stream_out     | hls/sobel/sobel.cpp:36 in sobel, stream_out |
-| interface | ap_ctrl_none port=return | hls/sobel/sobel.cpp:37 in sobel, return     |
-+-----------+--------------------------+---------------------------------------------+
++-----------------+-------------------------------------------+-----------------------------------------------+
+| Type            | Options                                   | Location                                      |
++-----------------+-------------------------------------------+-----------------------------------------------+
+| inline          |                                           | hls/sobel/sobel.cpp:21 in write_to_axi_stream |
+| interface       | axis port=stream_in                       | hls/sobel/sobel.cpp:38 in sobel, stream_in    |
+| interface       | axis port=stream_out                      | hls/sobel/sobel.cpp:39 in sobel, stream_out   |
+| interface       | ap_ctrl_none port=return                  | hls/sobel/sobel.cpp:40 in sobel, return       |
+| array_partition | variable=linebuffer complete dim=1        | hls/sobel/sobel.cpp:46 in sobel, linebuffer   |
+| array_partition | variable=linebuffer cyclic factor=3 dim=2 | hls/sobel/sobel.cpp:47 in sobel, linebuffer   |
+| pipeline        | II=1                                      | hls/sobel/sobel.cpp:61 in sobel               |
+| pipeline        | II=1                                      | hls/sobel/sobel.cpp:73 in sobel               |
+| pipeline        | II=1                                      | hls/sobel/sobel.cpp:86 in sobel               |
+| pipeline        | II=1                                      | hls/sobel/sobel.cpp:121 in sobel              |
+| pipeline        | II=1                                      | hls/sobel/sobel.cpp:134 in sobel              |
++-----------------+-------------------------------------------+-----------------------------------------------+
 
 

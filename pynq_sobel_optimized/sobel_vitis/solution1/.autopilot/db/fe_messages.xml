@@ -110,20 +110,44 @@
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_axi_sdata.h:379:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="write_nb" ARG_PragmaIsValid="1" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:21:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="write_to_axi_stream" ARG_PragmaIsValid="1" ARG_PragmaType="inline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vitis/solution1/csynth.tcl:21:9" msg_body="HLS pragma dump">
         <args ARG_PragmaContext="directive" ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=sobel" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
     <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vitis/solution1/directives.tcl:6:9" msg_body="HLS pragma dump">
         <args ARG_PragmaContext="directive" ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="name=sobel" ARG_PragmaType="top" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:35:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:38:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="axis port=stream_in" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:36:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:39:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="axis port=stream_out" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
-    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:37:9" msg_body="HLS pragma dump">
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:40:9" msg_body="HLS pragma dump">
         <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="ap_ctrl_none port=return" ARG_PragmaType="interface" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:46:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=linebuffer complete dim=1" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:47:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="variable=linebuffer cyclic factor=3 dim=2" ARG_PragmaType="array_partition" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:61:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:73:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:86:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:121:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
+    </msg>
+    <msg msg_groups="PRAGMA_VERBOSE_DUMP" msg_id="207-5471" msg_severity="WARNING" msg_loc="hls/sobel/sobel.cpp:134:9" msg_body="HLS pragma dump">
+        <args ARG_PragmaFunction="sobel" ARG_PragmaIsValid="1" ARG_PragmaOptions="II=1" ARG_PragmaType="pipeline" ClangWarningOption="dump-hls-pragmas"/>
     </msg>
     <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_axi_sdata.h:247:50" msg_body="Inlining function 'hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;::get_user_ptr()' into 'hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::read()'">
         <args Callee="hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;::get_user_ptr()" Caller="hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::read()"/>
@@ -167,20 +191,35 @@
     <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="C:/Xilinx/Vitis_HLS/2022.2/common/technology/autopilot\ap_axi_sdata.h:259:24" msg_body="Inlining function 'hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;::get_id_ptr()' into 'hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::write(hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt; const&amp;)'">
         <args Callee="hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;::get_id_ptr()" Caller="hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::write(hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt; const&amp;)"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:29:13" msg_body="Inlining function 'hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::write(hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt; const&amp;)' into 'write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)'">
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:32:13" msg_body="Inlining function 'hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::write(hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt; const&amp;)' into 'write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)'">
         <args Callee="hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::write(hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt; const&amp;)" Caller="write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:56:20" msg_body="Inlining function 'hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::read()' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:64:18" msg_body="Inlining function 'hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::read()' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
         <args Callee="hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::read()" Caller="sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:57:38" msg_body="Inlining function 'ap_int_base&lt;8, false&gt;::operator unsigned long long() const' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:137:2" msg_body="Inlining function 'write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
+        <args Callee="write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)" Caller="sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)"/>
+    </msg>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:125:39" msg_body="Inlining function 'ap_int_base&lt;8, false&gt;::operator unsigned long long() const' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
         <args Callee="ap_int_base&lt;8, false&gt;::operator unsigned long long() const" Caller="sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)"/>
     </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:102:39" msg_body="Inlining function 'ap_int_base&lt;8, false&gt;::operator unsigned long long() const' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
-        <args Callee="ap_int_base&lt;8, false&gt;::operator unsigned long long() const" Caller="sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)"/>
-    </msg>
-    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:101:21" msg_body="Inlining function 'hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::read()' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:124:18" msg_body="Inlining function 'hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::read()' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
         <args Callee="hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;::read()" Caller="sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)"/>
+    </msg>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:109:5" msg_body="Inlining function 'write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
+        <args Callee="write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)" Caller="sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)"/>
+    </msg>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:90:5" msg_body="Inlining function 'write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
+        <args Callee="write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)" Caller="sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)"/>
+    </msg>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:76:2" msg_body="Inlining function 'write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
+        <args Callee="write_to_axi_stream(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, unsigned char, int)" Caller="sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)"/>
+    </msg>
+    <msg msg_groups="CODE_UNSUPPORTED" msg_id="214-131" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:65:38" msg_body="Inlining function 'ap_int_base&lt;8, false&gt;::operator unsigned long long() const' into 'sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)'">
+        <args Callee="ap_int_base&lt;8, false&gt;::operator unsigned long long() const" Caller="sobel(hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;, hls::stream&lt;hls::axis&lt;ap_uint&lt;8&gt;, 1ul, 1ul, 1ul&gt;, 0&gt;&amp;)"/>
+    </msg>
+    <msg msg_groups="PRAGMA_MISC" msg_id="214-248" msg_severity="INFO" msg_loc="hls/sobel/sobel.cpp:43:16" msg_body="Applying array_partition to 'linebuffer': Complete partitioning on dimension 1. Cyclic partitioning with factor 3 on dimension 2.">
+        <args Dim="islist 1 2" Factor="3" Mode="islist Complete Cyclic" UOName="linebuffer"/>
     </msg>
 </xilinx:hls_fe_msgs>
 

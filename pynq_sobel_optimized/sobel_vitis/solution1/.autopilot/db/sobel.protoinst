@@ -3,7 +3,47 @@
 	"modules": {
 		"sobel": {
 			"proto_instances": {
-				"grp_write_to_axi_stream_fu_341/grp_write_to_axi_stream_fu_341_activity": {
+				"grp_sobel_Pipeline_VITIS_LOOP_118_6_fu_433/grp_sobel_Pipeline_VITIS_LOOP_118_6_fu_433_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_sobel_Pipeline_VITIS_LOOP_131_7_fu_415/grp_sobel_Pipeline_VITIS_LOOP_131_7_fu_415_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2_fu_343/grp_sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2_fu_343_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_sobel_Pipeline_VITIS_LOOP_70_3_fu_370/grp_sobel_Pipeline_VITIS_LOOP_70_3_fu_370_activity": {
+					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
+					"ports": {
+						"AP_CLK": { "actual": "ap_clk"},
+						"AP_DONE": { "actual": "ap_done"},
+						"AP_READY": { "actual": "ap_ready"},
+						"AP_RESET": { "actual": "ap_rst"},
+						"AP_START": { "actual": "ap_start"}
+					}
+				},
+				"grp_sobel_Pipeline_VITIS_LOOP_83_5_fu_388/grp_sobel_Pipeline_VITIS_LOOP_83_5_fu_388_activity": {
 					"interface": "xilinx.com:interface:internal_hls_dataflow:1.0",
 					"ports": {
 						"AP_CLK": { "actual": "ap_clk"},

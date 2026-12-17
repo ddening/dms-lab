@@ -45,8 +45,8 @@ entity apatb_sobel_top is
        AUTOTB_TVOUT_stream_out_V_dest_V_out_wrapc : STRING := "../tv/rtldatafile/rtl.sobel.autotvout_stream_out_V_dest_V.dat";
       AUTOTB_LAT_RESULT_FILE    : STRING  := "sobel.result.lat.rb";
       AUTOTB_PER_RESULT_TRANS_FILE    : STRING  := "sobel.performance.result.transaction.xml";
-      AUTOTB_II    : INTEGER :=2621458;
-      AUTOTB_LATENCY     : INTEGER :=2621457;
+      AUTOTB_II    : INTEGER :=3139585;
+      AUTOTB_LATENCY     : INTEGER :=3139584;
       LENGTH_stream_in_V_data_V     : INTEGER := 262144;
       LENGTH_stream_in_V_dest_V     : INTEGER := 262144;
       LENGTH_stream_in_V_id_V     : INTEGER := 262144;
@@ -776,7 +776,7 @@ gen_reset_proc : process
 begin
     rst <= '0';
     wait for 100 ns;
-    for i in 1 to (3+0) loop
+    for i in 1 to (3+3) loop
         wait until AESL_clock'event and AESL_clock = '1';
     end loop;
     rst <= '1';
@@ -1155,7 +1155,7 @@ begin
               reported_stuck <= '0';
           elsif (reported_stuck = '0' and reported_stuck_cnt < 4) then
               if ( AESL_mLatCnterIn_addr > AESL_mLatCnterOut_addr ) then
-                  -- if ( AESL_clk_counter - AESL_mLatCnterIn(AESL_mLatCnterOut_addr) > 10000 and AESL_clk_counter - AESL_mLatCnterIn(AESL_mLatCnterOut_addr) > 10 * 2621457 ) then
+                  -- if ( AESL_clk_counter - AESL_mLatCnterIn(AESL_mLatCnterOut_addr) > 10000 and AESL_clk_counter - AESL_mLatCnterIn(AESL_mLatCnterOut_addr) > 10 * 3139584 ) then
                   if ( AESL_clk_counter - AESL_mLatCnterIn(AESL_mLatCnterOut_addr) > 10000 and AESL_clk_counter - AESL_mLatCnterIn(AESL_mLatCnterOut_addr) > 10000000 ) then
                       report "WARNING: The latency is much larger than expected. Simulation may be stuck.";
                       reported_stuck <= '1';

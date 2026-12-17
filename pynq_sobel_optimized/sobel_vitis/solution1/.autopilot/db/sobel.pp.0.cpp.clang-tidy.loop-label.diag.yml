@@ -47,66 +47,66 @@ Diagnostics:
         Length:          0
         ReplacementText: 'VITIS_LOOP_1245_1: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_54_1:  '
-    FileOffset:      54
+    Message:         'Added loop label VITIS_LOOP_57_1:  '
+    FileOffset:      57
     FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\hls\sobel\sobel.cpp'
     Replacements:    
       - FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\sobel_vitis\solution1\.autopilot\db\sobel.pp.0.cpp'
-        Offset:          900559
+        Offset:          900696
         Length:          0
-        ReplacementText: 'VITIS_LOOP_54_1: '
+        ReplacementText: 'VITIS_LOOP_57_1: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_55_2:  '
-    FileOffset:      55
+    Message:         'Added loop label VITIS_LOOP_58_2:  '
+    FileOffset:      58
     FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\hls\sobel\sobel.cpp'
     Replacements:    
       - FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\sobel_vitis\solution1\.autopilot\db\sobel.pp.0.cpp'
-        Offset:          900589
+        Offset:          900726
         Length:          0
-        ReplacementText: 'VITIS_LOOP_55_2: '
+        ReplacementText: 'VITIS_LOOP_58_2: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_62_3:  '
-    FileOffset:      62
-    FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\hls\sobel\sobel.cpp'
-    Replacements:    
-      - FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\sobel_vitis\solution1\.autopilot\db\sobel.pp.0.cpp'
-        Offset:          900704
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_62_3: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_67_4:  '
-    FileOffset:      67
-    FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\hls\sobel\sobel.cpp'
-    Replacements:    
-      - FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\sobel_vitis\solution1\.autopilot\db\sobel.pp.0.cpp'
-        Offset:          900783
-        Length:          0
-        ReplacementText: 'VITIS_LOOP_67_4: '
-  - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_70_5:  '
+    Message:         'Added loop label VITIS_LOOP_70_3:  '
     FileOffset:      70
     FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\hls\sobel\sobel.cpp'
     Replacements:    
       - FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\sobel_vitis\solution1\.autopilot\db\sobel.pp.0.cpp'
-        Offset:          900822
+        Offset:          900869
         Length:          0
-        ReplacementText: 'VITIS_LOOP_70_5: '
+        ReplacementText: 'VITIS_LOOP_70_3: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_100_6:  '
-    FileOffset:      100
+    Message:         'Added loop label VITIS_LOOP_80_4:  '
+    FileOffset:      80
     FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\hls\sobel\sobel.cpp'
     Replacements:    
       - FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\sobel_vitis\solution1\.autopilot\db\sobel.pp.0.cpp'
-        Offset:          901624
+        Offset:          900977
         Length:          0
-        ReplacementText: 'VITIS_LOOP_100_6: '
+        ReplacementText: 'VITIS_LOOP_80_4: '
   - DiagnosticName:  xilinx-label-all-loops
-    Message:         'Added loop label VITIS_LOOP_108_7:  '
-    FileOffset:      108
+    Message:         'Added loop label VITIS_LOOP_83_5:  '
+    FileOffset:      83
     FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\hls\sobel\sobel.cpp'
     Replacements:    
       - FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\sobel_vitis\solution1\.autopilot\db\sobel.pp.0.cpp'
-        Offset:          901746
+        Offset:          901016
         Length:          0
-        ReplacementText: 'VITIS_LOOP_108_7: '
+        ReplacementText: 'VITIS_LOOP_83_5: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_118_6:  '
+    FileOffset:      118
+    FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\hls\sobel\sobel.cpp'
+    Replacements:    
+      - FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\sobel_vitis\solution1\.autopilot\db\sobel.pp.0.cpp'
+        Offset:          901846
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_118_6: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_131_7:  '
+    FileOffset:      131
+    FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\hls\sobel\sobel.cpp'
+    Replacements:    
+      - FilePath:        'C:\Users\workstation-uni\Desktop\dms-lab\pynq_sobel_optimized\sobel_vitis\solution1\.autopilot\db\sobel.pp.0.cpp'
+        Offset:          901995
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_131_7: '
 ...

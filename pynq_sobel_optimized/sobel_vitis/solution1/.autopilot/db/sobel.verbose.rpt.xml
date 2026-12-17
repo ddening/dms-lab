@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'sobel'" level="0">
-<item name = "Date">Thu Dec 17 21:08:43 2026
+<item name = "Date">Thu Dec 17 21:38:35 2026
 </item>
 <item name = "Version">2022.2 (Build 3670227 on Oct 13 2022)</item>
 <item name = "Project">sobel_vitis</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">10.00 ns, 7.011 ns, 2.70 ns</column>
+<column name="ap_clk">10.00 ns, 6.978 ns, 2.70 ns</column>
 </table>
 </item>
 </section>
@@ -24,27 +24,25 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">1050629, 3401729, 10.506 ms, 34.017 ms, 1050630, 3401730, no</column>
+<column name="">271357, 2101237, 2.714 ms, 21.012 ms, 271358, 2101238, no</column>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="0">
 <keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
-<column name="grp_write_to_axi_stream_fu_341">write_to_axi_stream, 1, 1, 10.000 ns, 10.000 ns, 1, 1, no</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2_fu_343">sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2, 1550, 1550, 15.500 us, 15.500 us, 1550, 1550, no</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_70_3_fu_370">sobel_Pipeline_VITIS_LOOP_70_3, 514, 514, 5.140 us, 5.140 us, 514, 514, no</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_83_5_fu_388">sobel_Pipeline_VITIS_LOOP_83_5, 523, 523, 5.230 us, 5.230 us, 523, 523, no</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_131_7_fu_415">sobel_Pipeline_VITIS_LOOP_131_7, 514, 514, 5.140 us, 5.140 us, 514, 514, no</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_118_6_fu_433">sobel_Pipeline_VITIS_LOOP_118_6, 514, 514, 5.140 us, 5.140 us, 514, 514, no</column>
 </table>
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- VITIS_LOOP_54_1">1542, 1542, 514, -, -, 3, no</column>
-<column name=" + VITIS_LOOP_55_2">512, 512, 1, -, -, 512, no</column>
-<column name="- VITIS_LOOP_62_3">1536, 1536, 3, -, -, 512, no</column>
-<column name="- VITIS_LOOP_67_4">1046010, 3397110, 2051 ~ 6661, -, -, 510, no</column>
-<column name=" + VITIS_LOOP_70_5">2048, 4096, 4 ~ 8, -, -, 512, no</column>
-<column name=" + VITIS_LOOP_67_4.2">1024, 1024, 2, -, -, 512, no</column>
-<column name=" + VITIS_LOOP_67_4.3">1024, 1024, 2, -, -, 512, no</column>
-<column name=" + VITIS_LOOP_100_6">512, 512, 1, -, -, 512, no</column>
-<column name="- VITIS_LOOP_108_7">1536, 1536, 3, -, -, 512, no</column>
+<column name="- VITIS_LOOP_80_4">268770, 2098650, 527 ~ 4115, -, -, 510, no</column>
+<column name=" + VITIS_LOOP_80_4.1">1536, 1536, 3, -, -, 512, no</column>
+<column name=" + VITIS_LOOP_80_4.2">1536, 1536, 3, -, -, 512, no</column>
 </table>
 </item>
 </section>
@@ -57,21 +55,27 @@
 <item name = "Summary"><table name="" hasTotal="1">
 <keys size="6">Name, BRAM_18K, DSP, FF, LUT, URAM</keys>
 <column name="DSP">-, -, -, -, -</column>
-<column name="Expression">-, -, 0, 560, -</column>
+<column name="Expression">-, -, 0, 214, -</column>
 <column name="FIFO">-, -, -, -, -</column>
-<column name="Instance">-, -, 2, 25, -</column>
-<column name="Memory">1, -, 0, 0, 0</column>
-<column name="Multiplexer">-, -, -, 338, -</column>
-<column name="Register">-, -, 272, -, -</column>
+<column name="Instance">-, 11, 1811, 1791, -</column>
+<column name="Memory">15, -, 0, 0, 0</column>
+<column name="Multiplexer">-, -, -, 1129, -</column>
+<column name="Register">-, -, 245, -, -</column>
 <specialColumn name="Available">280, 220, 106400, 53200, 0</specialColumn>
-<specialColumn name="Utilization (%)">~0, 0, ~0, 1, 0</specialColumn>
+<specialColumn name="Utilization (%)">5, 5, 1, 5, 0</specialColumn>
 </table>
 </item>
 <item name = "Detail">
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="grp_write_to_axi_stream_fu_341">write_to_axi_stream, 0, 0, 2, 25, 0</column>
+<column name="mux_32_8_1_1_U73">mux_32_8_1_1, 0, 0, 0, 14, 0</column>
+<column name="mux_32_8_1_1_U74">mux_32_8_1_1, 0, 0, 0, 14, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_118_6_fu_433">sobel_Pipeline_VITIS_LOOP_118_6, 0, 0, 43, 145, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_131_7_fu_415">sobel_Pipeline_VITIS_LOOP_131_7, 0, 0, 14, 84, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2_fu_343">sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2, 0, 1, 543, 446, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_70_3_fu_370">sobel_Pipeline_VITIS_LOOP_70_3, 0, 0, 13, 73, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_83_5_fu_388">sobel_Pipeline_VITIS_LOOP_83_5, 0, 10, 1198, 1015, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">
@@ -80,7 +84,15 @@
 </item>
 <item name = "Memory"><table name="" hasTotal="1">
 <keys size="10">Memory, Module, BRAM_18K, FF, LUT, URAM, Words, Bits, Banks, W*Bits*Banks</keys>
-<column name="linebuffer_U">linebuffer_RAM_AUTO_1R1W, 1, 0, 0, 0, 1536, 8, 1, 12288</column>
+<column name="linebuffer_3_U">linebuffer_3_RAM_AUTO_1R1W, 1, 0, 0, 0, 171, 8, 1, 1368</column>
+<column name="linebuffer_4_U">linebuffer_3_RAM_AUTO_1R1W, 1, 0, 0, 0, 171, 8, 1, 1368</column>
+<column name="linebuffer_5_U">linebuffer_3_RAM_AUTO_1R1W, 1, 0, 0, 0, 171, 8, 1, 1368</column>
+<column name="linebuffer_U">linebuffer_RAM_1WNR_AUTO_1R1W, 2, 0, 0, 0, 171, 8, 1, 1368</column>
+<column name="linebuffer_1_U">linebuffer_RAM_1WNR_AUTO_1R1W, 2, 0, 0, 0, 171, 8, 1, 1368</column>
+<column name="linebuffer_2_U">linebuffer_RAM_1WNR_AUTO_1R1W, 2, 0, 0, 0, 171, 8, 1, 1368</column>
+<column name="linebuffer_6_U">linebuffer_RAM_1WNR_AUTO_1R1W, 2, 0, 0, 0, 171, 8, 1, 1368</column>
+<column name="linebuffer_7_U">linebuffer_RAM_1WNR_AUTO_1R1W, 2, 0, 0, 0, 171, 8, 1, 1368</column>
+<column name="linebuffer_8_U">linebuffer_RAM_1WNR_AUTO_1R1W, 2, 0, 0, 0, 171, 8, 1, 1368</column>
 </table>
 </item>
 <item name = "FIFO"><table name="" hasTotal="1">
@@ -89,121 +101,132 @@
 </item>
 <item name = "Expression"><table name="" hasTotal="1">
 <keys size="7">Variable Name, Operation, DSP, FF, LUT, Bitwidth P0, Bitwidth P1</keys>
-<column name="add_ln100_fu_924_p2">+, 0, 0, 13, 10, 1</column>
-<column name="add_ln54_fu_395_p2">+, 0, 0, 10, 2, 1</column>
-<column name="add_ln55_fu_426_p2">+, 0, 0, 13, 10, 1</column>
-<column name="add_ln57_fu_410_p2">+, 0, 0, 12, 11, 11</column>
-<column name="add_ln70_fu_499_p2">+, 0, 0, 13, 10, 1</column>
-<column name="add_ln76_1_fu_617_p2">+, 0, 0, 14, 9, 9</column>
-<column name="add_ln76_2_fu_627_p2">+, 0, 0, 13, 10, 10</column>
-<column name="add_ln76_3_fu_538_p2">+, 0, 0, 13, 10, 9</column>
-<column name="add_ln76_fu_527_p2">+, 0, 0, 13, 10, 2</column>
-<column name="add_ln77_fu_594_p2">+, 0, 0, 12, 11, 10</column>
-<column name="add_ln80_fu_691_p2">+, 0, 0, 10, 10, 10</column>
-<column name="add_ln81_fu_738_p2">+, 0, 0, 11, 11, 11</column>
-<column name="add_ln91_fu_818_p2">+, 0, 0, 15, 8, 8</column>
-<column name="empty_26_fu_842_p2">+, 0, 0, 12, 11, 10</column>
-<column name="empty_28_fu_859_p2">+, 0, 0, 13, 10, 1</column>
-<column name="empty_29_fu_882_p2">+, 0, 0, 12, 11, 10</column>
-<column name="empty_31_fu_899_p2">+, 0, 0, 13, 10, 1</column>
-<column name="g_fu_796_p2">+, 0, 0, 12, 12, 12</column>
-<column name="x_7_fu_445_p2">+, 0, 0, 13, 10, 1</column>
-<column name="x_9_fu_949_p2">+, 0, 0, 13, 10, 1</column>
-<column name="y_3_fu_930_p2">+, 0, 0, 14, 9, 1</column>
-<column name="gx_fu_682_p2">-, 0, 0, 11, 11, 11</column>
-<column name="gy_fu_744_p2">-, 0, 0, 11, 11, 11</column>
-<column name="sub_ln77_1_fu_676_p2">-, 0, 0, 11, 11, 11</column>
-<column name="sub_ln77_fu_670_p2">-, 0, 0, 12, 11, 11</column>
-<column name="sub_ln80_fu_633_p2">-, 0, 0, 14, 9, 9</column>
-<column name="sub_ln81_fu_697_p2">-, 0, 0, 10, 10, 10</column>
-<column name="sub_ln83_fu_758_p2">-, 0, 0, 12, 1, 11</column>
-<column name="sub_ln84_fu_773_p2">-, 0, 0, 12, 1, 11</column>
-<column name="ap_block_state13_on_subcall_done">and, 0, 0, 2, 1, 1</column>
-<column name="ap_block_state19">and, 0, 0, 2, 1, 1</column>
-<column name="ap_block_state3">and, 0, 0, 2, 1, 1</column>
-<column name="ap_predicate_op242_read_state19">and, 0, 0, 2, 1, 1</column>
-<column name="empty_23_fu_509_p2">icmp, 0, 0, 11, 9, 2</column>
-<column name="empty_24_fu_515_p2">icmp, 0, 0, 11, 9, 1</column>
-<column name="exitcond943_fu_853_p2">icmp, 0, 0, 11, 10, 11</column>
-<column name="exitcond954_fu_893_p2">icmp, 0, 0, 11, 10, 11</column>
-<column name="icmp_ln100_fu_918_p2">icmp, 0, 0, 11, 10, 11</column>
-<column name="icmp_ln108_fu_943_p2">icmp, 0, 0, 11, 10, 11</column>
-<column name="icmp_ln109_fu_955_p2">icmp, 0, 0, 11, 10, 9</column>
-<column name="icmp_ln54_fu_389_p2">icmp, 0, 0, 8, 2, 2</column>
-<column name="icmp_ln55_fu_420_p2">icmp, 0, 0, 11, 10, 11</column>
-<column name="icmp_ln62_fu_439_p2">icmp, 0, 0, 11, 10, 11</column>
-<column name="icmp_ln67_fu_464_p2">icmp, 0, 0, 11, 9, 2</column>
-<column name="icmp_ln70_fu_493_p2">icmp, 0, 0, 11, 10, 11</column>
-<column name="icmp_ln87_fu_812_p2">icmp, 0, 0, 9, 4, 1</column>
-<column name="icmp_ln95_fu_549_p2">icmp, 0, 0, 11, 9, 3</column>
-<column name="empty_25_fu_521_p2">or, 0, 0, 2, 1, 1</column>
-<column name="grp_write_to_axi_stream_fu_341_stream_out_TREADY">or, 0, 0, 2, 1, 1</column>
-<column name="abs_gx_fu_763_p3">select, 0, 0, 11, 1, 11</column>
-<column name="abs_gy_fu_778_p3">select, 0, 0, 11, 1, 11</column>
-<column name="select_ln91_fu_824_p3">select, 0, 0, 8, 1, 2</column>
-<column name="xor_ln76_fu_557_p2">xor, 0, 0, 12, 11, 12</column>
+<column name="empty_36_fu_479_p2">+, 0, 0, 13, 10, 1</column>
+<column name="empty_40_fu_553_p2">+, 0, 0, 13, 10, 1</column>
+<column name="next_mul20_fu_485_p2">+, 0, 0, 27, 20, 11</column>
+<column name="next_mul25_fu_559_p2">+, 0, 0, 27, 20, 11</column>
+<column name="next_urem22_fu_527_p2">+, 0, 0, 13, 10, 1</column>
+<column name="next_urem27_fu_601_p2">+, 0, 0, 13, 10, 1</column>
+<column name="y_3_fu_621_p2">+, 0, 0, 14, 9, 1</column>
+<column name="ap_block_state17_on_subcall_done">and, 0, 0, 2, 1, 1</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_131_7_fu_415_stream_out_TREADY">and, 0, 0, 2, 1, 1</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_70_3_fu_370_stream_out_TREADY">and, 0, 0, 2, 1, 1</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_83_5_fu_388_stream_out_TREADY">and, 0, 0, 2, 1, 1</column>
+<column name="empty_38_fu_533_p2">icmp, 0, 0, 11, 10, 2</column>
+<column name="empty_43_fu_607_p2">icmp, 0, 0, 11, 10, 2</column>
+<column name="exitcond7943_fu_473_p2">icmp, 0, 0, 11, 10, 11</column>
+<column name="exitcond7954_fu_547_p2">icmp, 0, 0, 11, 10, 11</column>
+<column name="icmp_ln113_fu_468_p2">icmp, 0, 0, 11, 9, 3</column>
+<column name="icmp_ln80_fu_462_p2">icmp, 0, 0, 11, 9, 2</column>
+<column name="idx_urem23_fu_539_p3">select, 0, 0, 10, 1, 10</column>
+<column name="idx_urem28_fu_613_p3">select, 0, 0, 10, 1, 10</column>
 </table>
 </item>
 <item name = "Multiplexer"><table name="" hasTotal="1">
 <keys size="5">Name, LUT, Input Size, Bits, Total Bits</keys>
-<column name="ap_NS_fsm">113, 23, 1, 23</column>
-<column name="grp_write_to_axi_stream_fu_341_is_last">14, 3, 1, 3</column>
-<column name="grp_write_to_axi_stream_fu_341_p_data">14, 3, 8, 24</column>
-<column name="i_fu_144">9, 2, 2, 4</column>
-<column name="linebuffer_address0">42, 8, 11, 88</column>
-<column name="linebuffer_address1">42, 8, 11, 88</column>
+<column name="ap_NS_fsm">100, 20, 1, 20</column>
+<column name="linebuffer_1_address0">20, 4, 8, 32</column>
+<column name="linebuffer_1_ce0">20, 4, 1, 4</column>
+<column name="linebuffer_1_ce1">9, 2, 1, 2</column>
+<column name="linebuffer_1_ce2">9, 2, 1, 2</column>
+<column name="linebuffer_1_d0">14, 3, 8, 24</column>
+<column name="linebuffer_1_we0">14, 3, 1, 3</column>
+<column name="linebuffer_2_address0">20, 4, 8, 32</column>
+<column name="linebuffer_2_ce0">20, 4, 1, 4</column>
+<column name="linebuffer_2_ce1">9, 2, 1, 2</column>
+<column name="linebuffer_2_ce2">9, 2, 1, 2</column>
+<column name="linebuffer_2_d0">14, 3, 8, 24</column>
+<column name="linebuffer_2_we0">14, 3, 1, 3</column>
+<column name="linebuffer_3_address0">25, 5, 8, 40</column>
+<column name="linebuffer_3_ce0">20, 4, 1, 4</column>
+<column name="linebuffer_3_ce1">9, 2, 1, 2</column>
+<column name="linebuffer_3_d0">14, 3, 8, 24</column>
+<column name="linebuffer_3_we0">14, 3, 1, 3</column>
+<column name="linebuffer_4_address0">25, 5, 8, 40</column>
+<column name="linebuffer_4_ce0">20, 4, 1, 4</column>
+<column name="linebuffer_4_ce1">9, 2, 1, 2</column>
+<column name="linebuffer_4_d0">14, 3, 8, 24</column>
+<column name="linebuffer_4_we0">14, 3, 1, 3</column>
+<column name="linebuffer_5_address0">25, 5, 8, 40</column>
+<column name="linebuffer_5_ce0">20, 4, 1, 4</column>
+<column name="linebuffer_5_ce1">9, 2, 1, 2</column>
+<column name="linebuffer_5_d0">14, 3, 8, 24</column>
+<column name="linebuffer_5_we0">14, 3, 1, 3</column>
+<column name="linebuffer_6_address0">25, 5, 8, 40</column>
+<column name="linebuffer_6_ce0">25, 5, 1, 5</column>
+<column name="linebuffer_6_ce1">9, 2, 1, 2</column>
+<column name="linebuffer_6_ce2">9, 2, 1, 2</column>
+<column name="linebuffer_6_d0">14, 3, 8, 24</column>
+<column name="linebuffer_6_we0">14, 3, 1, 3</column>
+<column name="linebuffer_7_address0">25, 5, 8, 40</column>
+<column name="linebuffer_7_ce0">25, 5, 1, 5</column>
+<column name="linebuffer_7_ce1">9, 2, 1, 2</column>
+<column name="linebuffer_7_ce2">9, 2, 1, 2</column>
+<column name="linebuffer_7_d0">14, 3, 8, 24</column>
+<column name="linebuffer_7_we0">14, 3, 1, 3</column>
+<column name="linebuffer_8_address0">25, 5, 8, 40</column>
+<column name="linebuffer_8_ce0">25, 5, 1, 5</column>
+<column name="linebuffer_8_ce1">9, 2, 1, 2</column>
+<column name="linebuffer_8_ce2">9, 2, 1, 2</column>
+<column name="linebuffer_8_d0">14, 3, 8, 24</column>
+<column name="linebuffer_8_we0">14, 3, 1, 3</column>
+<column name="linebuffer_address0">20, 4, 8, 32</column>
+<column name="linebuffer_ce0">20, 4, 1, 4</column>
+<column name="linebuffer_ce1">9, 2, 1, 2</column>
+<column name="linebuffer_ce2">9, 2, 1, 2</column>
 <column name="linebuffer_d0">14, 3, 8, 24</column>
-<column name="loop_index40_reg_308">9, 2, 10, 20</column>
-<column name="loop_index_reg_319">9, 2, 10, 20</column>
-<column name="stream_in_TDATA_blk_n">9, 2, 1, 2</column>
-<column name="stream_out_TVALID_int_regslice">9, 2, 1, 2</column>
-<column name="x_2_reg_286">9, 2, 10, 20</column>
-<column name="x_3_fu_160">9, 2, 10, 20</column>
-<column name="x_5_reg_297">9, 2, 10, 20</column>
-<column name="x_6_reg_330">9, 2, 10, 20</column>
-<column name="x_fu_152">9, 2, 10, 20</column>
-<column name="y_fu_156">9, 2, 9, 18</column>
+<column name="linebuffer_we0">14, 3, 1, 3</column>
+<column name="loop_index181_reg_275">9, 2, 10, 20</column>
+<column name="loop_index_reg_309">9, 2, 10, 20</column>
+<column name="phi_mul19_reg_286">9, 2, 20, 40</column>
+<column name="phi_mul24_reg_320">9, 2, 20, 40</column>
+<column name="phi_urem21_reg_297">9, 2, 10, 20</column>
+<column name="phi_urem26_reg_331">9, 2, 10, 20</column>
+<column name="stream_in_TREADY_int_regslice">14, 3, 1, 3</column>
+<column name="stream_out_TDATA_int_regslice">20, 4, 8, 32</column>
+<column name="stream_out_TDEST_int_regslice">20, 4, 1, 4</column>
+<column name="stream_out_TID_int_regslice">20, 4, 1, 4</column>
+<column name="stream_out_TKEEP_int_regslice">20, 4, 1, 4</column>
+<column name="stream_out_TLAST_int_regslice">20, 4, 1, 4</column>
+<column name="stream_out_TSTRB_int_regslice">20, 4, 1, 4</column>
+<column name="stream_out_TUSER_int_regslice">20, 4, 1, 4</column>
+<column name="stream_out_TVALID_int_regslice">20, 4, 1, 4</column>
+<column name="y_fu_112">9, 2, 9, 18</column>
 </table>
 </item>
 <item name = "Register"><table name="" hasTotal="1">
 <keys size="5">Name, FF, LUT, Bits, Const Bits</keys>
-<column name="add_ln54_reg_982">2, 0, 2, 0</column>
-<column name="add_ln70_reg_1038">10, 0, 10, 0</column>
-<column name="add_ln76_2_reg_1094">10, 0, 10, 0</column>
-<column name="add_ln76_reg_1050">10, 0, 10, 0</column>
-<column name="ap_CS_fsm">22, 0, 22, 0</column>
+<column name="ap_CS_fsm">19, 0, 19, 0</column>
 <column name="ap_rst_n_inv">1, 0, 1, 0</column>
 <column name="ap_rst_reg_1">1, 0, 1, 0</column>
 <column name="ap_rst_reg_2">1, 0, 1, 0</column>
-<column name="empty_25_reg_1046">1, 0, 1, 0</column>
-<column name="empty_28_reg_1149">10, 0, 10, 0</column>
-<column name="empty_31_reg_1167">10, 0, 10, 0</column>
-<column name="grp_write_to_axi_stream_fu_341_ap_start_reg">1, 0, 1, 0</column>
-<column name="gx_reg_1104">11, 0, 11, 0</column>
-<column name="gy_reg_1120">11, 0, 11, 0</column>
-<column name="i_fu_144">2, 0, 2, 0</column>
-<column name="icmp_ln109_reg_1183">1, 0, 1, 0</column>
-<column name="icmp_ln95_reg_1065">1, 0, 1, 0</column>
-<column name="linebuffer_addr_10_reg_1141">10, 0, 11, 1</column>
-<column name="linebuffer_addr_12_reg_1159">11, 0, 11, 0</column>
-<column name="linebuffer_addr_7_reg_1025">10, 0, 11, 1</column>
-<column name="linebuffer_addr_8_reg_1030">10, 0, 11, 1</column>
-<column name="linebuffer_load_1_reg_1074">8, 0, 8, 0</column>
-<column name="loop_index40_reg_308">10, 0, 10, 0</column>
-<column name="loop_index_reg_319">10, 0, 10, 0</column>
-<column name="reg_369">8, 0, 8, 0</column>
-<column name="select_ln91_reg_1131">8, 0, 8, 0</column>
-<column name="sub_ln80_reg_1099">9, 0, 9, 0</column>
-<column name="sub_ln81_reg_1110">10, 0, 10, 0</column>
-<column name="tmp_1_reg_1115">1, 0, 1, 0</column>
-<column name="tmp_2_reg_1126">1, 0, 1, 0</column>
-<column name="tmp_reg_974">2, 0, 11, 9</column>
-<column name="x_2_reg_286">10, 0, 10, 0</column>
-<column name="x_3_fu_160">10, 0, 10, 0</column>
-<column name="x_5_reg_297">10, 0, 10, 0</column>
-<column name="x_6_reg_330">10, 0, 10, 0</column>
-<column name="x_fu_152">10, 0, 10, 0</column>
-<column name="y_fu_156">9, 0, 9, 0</column>
+<column name="empty_36_reg_651">10, 0, 10, 0</column>
+<column name="empty_37_reg_691">2, 0, 2, 0</column>
+<column name="empty_40_reg_710">10, 0, 10, 0</column>
+<column name="empty_42_reg_750">2, 0, 2, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_118_6_fu_433_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_131_7_fu_415_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2_fu_343_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_70_3_fu_370_ap_start_reg">1, 0, 1, 0</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_83_5_fu_388_ap_start_reg">1, 0, 1, 0</column>
+<column name="icmp_ln113_reg_644">1, 0, 1, 0</column>
+<column name="linebuffer_1_addr_reg_681">8, 0, 8, 0</column>
+<column name="linebuffer_2_addr_reg_686">8, 0, 8, 0</column>
+<column name="linebuffer_3_addr_2_reg_735">8, 0, 8, 0</column>
+<column name="linebuffer_4_addr_2_reg_740">8, 0, 8, 0</column>
+<column name="linebuffer_5_addr_2_reg_745">8, 0, 8, 0</column>
+<column name="linebuffer_addr_reg_676">8, 0, 8, 0</column>
+<column name="loop_index181_reg_275">10, 0, 10, 0</column>
+<column name="loop_index_reg_309">10, 0, 10, 0</column>
+<column name="next_mul20_reg_656">20, 0, 20, 0</column>
+<column name="next_mul25_reg_715">20, 0, 20, 0</column>
+<column name="phi_mul19_reg_286">20, 0, 20, 0</column>
+<column name="phi_mul24_reg_320">20, 0, 20, 0</column>
+<column name="phi_urem21_reg_297">10, 0, 10, 0</column>
+<column name="phi_urem26_reg_331">10, 0, 10, 0</column>
+<column name="tmp_8_reg_695">8, 0, 8, 0</column>
+<column name="tmp_9_reg_754">8, 0, 8, 0</column>
+<column name="y_fu_112">9, 0, 9, 0</column>
 </table>
 </item>
 </section>

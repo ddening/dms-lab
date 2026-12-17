@@ -1,7 +1,7 @@
-# 1 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel_tb.cpp"
+# 1 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel_tb.cpp"
 # 1 "<built-in>"
 # 1 "<command-line>"
-# 1 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel_tb.cpp"
+# 1 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel_tb.cpp"
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/include/c++/6.2.0/iostream" 1 3
 # 36 "C:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/include/c++/6.2.0/iostream" 3
        
@@ -25505,7 +25505,7 @@ namespace std
 
 
 }
-# 2 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel_tb.cpp" 2
+# 2 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel_tb.cpp" 2
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/include/c++/6.2.0/fstream" 1 3
 # 36 "C:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/include/c++/6.2.0/fstream" 3
        
@@ -27857,9 +27857,9 @@ namespace std
 
 }
 # 1082 "C:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/include/c++/6.2.0/fstream" 2 3
-# 3 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel_tb.cpp" 2
+# 3 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel_tb.cpp" 2
 
-# 1 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.h" 1
+# 1 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.h" 1
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/include/hls_stream.h" 1
 # 23 "C:/Xilinx/Vitis_HLS/2022.2/include/hls_stream.h"
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/include/c++/6.2.0/queue" 1 3
@@ -56397,7 +56397,7 @@ public:
 };
 
 }
-# 2 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.h" 2
+# 2 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.h" 2
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/include/ap_axi_sdata.h" 1
 # 41 "C:/Xilinx/Vitis_HLS/2022.2/include/ap_axi_sdata.h"
 # 1 "C:/Xilinx/Vitis_HLS/2022.2/tps/win64/msys64/mingw64/include/c++/6.2.0/climits" 1 3
@@ -80288,8 +80288,8 @@ template <std::size_t WData> struct qdma_axis<WData, 0, 0, 0> {
     return *this;
   }
 };
-# 3 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.h" 2
-# 18 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel.h"
+# 3 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.h" 2
+# 18 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel.h"
 typedef ap_axiu<8, 1, 1, 1> data_t;
 
 
@@ -80297,7 +80297,7 @@ void sobel(
   hls::stream<data_t>& stream_in,
   hls::stream<data_t>& stream_out
 );
-# 5 "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/hls/sobel/sobel_tb.cpp" 2
+# 5 "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/hls/sobel/sobel_tb.cpp" 2
 
 using namespace std;
 
