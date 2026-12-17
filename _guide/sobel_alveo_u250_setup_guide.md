@@ -256,7 +256,7 @@ ls -lh sobel.xclbin
 The `.xclbin` is the hardware binary; it does not run by itself. A host
 application is required.
 
-The next implementation step is a C++ XRT host program that:
+The next implementation step is a Python XRT host program that:
 
 1.  Opens the U250 device.
 2.  Loads `sobel.xclbin`.
