@@ -47,7 +47,7 @@
 -- DO NOT MODIFY THIS FILE.
 
 -- IP VLNV: xilinx.com:hls:sobel:1.0
--- IP Revision: 2114917137
+-- IP Revision: 2114921498
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;
@@ -110,7 +110,7 @@ ARCHITECTURE sobel_design_sobel_0_2_arch OF sobel_design_sobel_0_2 IS
   ATTRIBUTE CHECK_LICENSE_TYPE : STRING;
   ATTRIBUTE CHECK_LICENSE_TYPE OF sobel_design_sobel_0_2_arch : ARCHITECTURE IS "sobel_design_sobel_0_2,sobel,{}";
   ATTRIBUTE CORE_GENERATION_INFO : STRING;
-  ATTRIBUTE CORE_GENERATION_INFO OF sobel_design_sobel_0_2_arch: ARCHITECTURE IS "sobel_design_sobel_0_2,sobel,{x_ipProduct=Vivado 2022.2,x_ipVendor=xilinx.com,x_ipLibrary=hls,x_ipName=sobel,x_ipVersion=1.0,x_ipCoreRevision=2114917137,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED}";
+  ATTRIBUTE CORE_GENERATION_INFO OF sobel_design_sobel_0_2_arch: ARCHITECTURE IS "sobel_design_sobel_0_2,sobel,{x_ipProduct=Vivado 2022.2,x_ipVendor=xilinx.com,x_ipLibrary=hls,x_ipName=sobel,x_ipVersion=1.0,x_ipCoreRevision=2114921498,x_ipLanguage=VHDL,x_ipSimLanguage=MIXED}";
   ATTRIBUTE SDX_KERNEL : STRING;
   ATTRIBUTE SDX_KERNEL OF sobel: COMPONENT IS "true";
   ATTRIBUTE SDX_KERNEL_TYPE : STRING;

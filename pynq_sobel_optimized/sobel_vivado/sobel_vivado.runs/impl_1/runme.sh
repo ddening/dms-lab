@@ -24,7 +24,7 @@ else
 fi
 export LD_LIBRARY_PATH
 
-HD_PWD='C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.runs/impl_1'
+HD_PWD='C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.runs/impl_1'
 cd "$HD_PWD"
 
 HD_LOG=runme.log

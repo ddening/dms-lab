@@ -47,7 +47,7 @@
 -- DO NOT MODIFY THIS FILE.
 
 -- IP VLNV: xilinx.com:hls:sobel:1.0
--- IP Revision: 2114917137
+-- IP Revision: 2114921498
 
 LIBRARY ieee;
 USE ieee.std_logic_1164.ALL;

@@ -4,7 +4,7 @@
     "xci_name": "sobel_design_sobel_0_2",
     "cell_name": "sobel_0",
     "component_reference": "xilinx.com:hls:sobel:1.0",
-    "ip_revision": "2114917137",
+    "ip_revision": "2114921498",
     "gen_directory": "../../../../../../sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_sobel_0_2",
     "parameters": {
       "component_parameters": {
@@ -12,7 +12,7 @@
         "clk_period": [ { "value": "10", "enabled": false, "usage": "all" } ],
         "machine": [ { "value": "64", "enabled": false, "usage": "all" } ],
         "combinational": [ { "value": "0", "enabled": false, "usage": "all" } ],
-        "latency": [ { "value": "1842691", "enabled": false, "usage": "all" } ],
+        "latency": [ { "value": "271357", "enabled": false, "usage": "all" } ],
         "II": [ { "value": "x", "enabled": false, "usage": "all" } ]
       },
       "project_parameters": {
@@ -32,7 +32,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "2114917137" } ],
+        "IPREVISION": [ { "value": "2114921498" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_sobel_0_2" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],

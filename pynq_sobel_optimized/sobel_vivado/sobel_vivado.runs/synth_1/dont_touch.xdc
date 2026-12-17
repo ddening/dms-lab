@@ -13,9 +13,6 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_desig
 # IP: bd/sobel_design/ip/sobel_design_axi_dma_1_0/sobel_design_axi_dma_1_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_design_axi_dma_1_0 || ORIG_REF_NAME==sobel_design_axi_dma_1_0} -quiet] -quiet
 
-# IP: bd/sobel_design/ip/sobel_design_sobel_0_2/sobel_design_sobel_0_2.xci
-set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_design_sobel_0_2 || ORIG_REF_NAME==sobel_design_sobel_0_2} -quiet] -quiet
-
 # IP: bd/sobel_design/ip/sobel_design_xbar_0/sobel_design_xbar_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_design_xbar_0 || ORIG_REF_NAME==sobel_design_xbar_0} -quiet] -quiet
 
@@ -31,6 +28,9 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_desig
 # IP: bd/sobel_design/ip/sobel_design_axi_mem_intercon_0/sobel_design_axi_mem_intercon_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_design_axi_mem_intercon_0 || ORIG_REF_NAME==sobel_design_axi_mem_intercon_0} -quiet] -quiet
 
+# IP: bd/sobel_design/ip/sobel_design_sobel_0_2/sobel_design_sobel_0_2.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_design_sobel_0_2 || ORIG_REF_NAME==sobel_design_sobel_0_2} -quiet] -quiet
+
 # IP: bd/sobel_design/ip/sobel_design_auto_pc_0/sobel_design_auto_pc_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_design_auto_pc_0 || ORIG_REF_NAME==sobel_design_auto_pc_0} -quiet] -quiet
 
@@ -43,41 +43,41 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_desig
 # IP: bd/sobel_design/ip/sobel_design_auto_pc_1/sobel_design_auto_pc_1.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==sobel_design_auto_pc_1 || ORIG_REF_NAME==sobel_design_auto_pc_1} -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_processing_system7_0_0/sobel_design_processing_system7_0_0.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_processing_system7_0_0/sobel_design_processing_system7_0_0.xdc
 set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filter {REF_NAME==sobel_design_processing_system7_0_0 || ORIG_REF_NAME==sobel_design_processing_system7_0_0} -quiet] {/inst } ]/inst ] -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_0_0/sobel_design_axi_dma_0_0.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_0_0/sobel_design_axi_dma_0_0.xdc
 set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filter {REF_NAME==sobel_design_axi_dma_0_0 || ORIG_REF_NAME==sobel_design_axi_dma_0_0} -quiet] {/U0 } ]/U0 ] -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_0_0/sobel_design_axi_dma_0_0_clocks.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_0_0/sobel_design_axi_dma_0_0_clocks.xdc
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filter {REF_NAME==sobel_design_axi_dma_0_0 || ORIG_REF_NAME==sobel_design_axi_dma_0_0} -quiet] {/U0 } ]/U0 ] -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_1_0/sobel_design_axi_dma_1_0.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_1_0/sobel_design_axi_dma_1_0.xdc
 set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filter {REF_NAME==sobel_design_axi_dma_1_0 || ORIG_REF_NAME==sobel_design_axi_dma_1_0} -quiet] {/U0 } ]/U0 ] -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_1_0/sobel_design_axi_dma_1_0_clocks.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_1_0/sobel_design_axi_dma_1_0_clocks.xdc
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filter {REF_NAME==sobel_design_axi_dma_1_0 || ORIG_REF_NAME==sobel_design_axi_dma_1_0} -quiet] {/U0 } ]/U0 ] -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_sobel_0_2/constraints/sobel_ooc.xdc
-
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_rst_ps7_0_100M_0/sobel_design_rst_ps7_0_100M_0_board.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_rst_ps7_0_100M_0/sobel_design_rst_ps7_0_100M_0_board.xdc
 set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filter {REF_NAME==sobel_design_rst_ps7_0_100M_0 || ORIG_REF_NAME==sobel_design_rst_ps7_0_100M_0} -quiet] {/U0 } ]/U0 ] -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_rst_ps7_0_100M_0/sobel_design_rst_ps7_0_100M_0.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_rst_ps7_0_100M_0/sobel_design_rst_ps7_0_100M_0.xdc
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filter {REF_NAME==sobel_design_rst_ps7_0_100M_0 || ORIG_REF_NAME==sobel_design_rst_ps7_0_100M_0} -quiet] {/U0 } ]/U0 ] -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_pc_0/sobel_design_auto_pc_0_ooc.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_sobel_0_2/constraints/sobel_ooc.xdc
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_clocks.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_pc_0/sobel_design_auto_pc_0_ooc.xdc
+
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_clocks.xdc
 set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filter {REF_NAME==sobel_design_auto_us_0 || ORIG_REF_NAME==sobel_design_auto_us_0} -quiet] {/inst } ]/inst ] -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_ooc.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_ooc.xdc
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_clocks.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_clocks.xdc
 set_property KEEP_HIERARCHY SOFT [get_cells [split [join [get_cells -hier -filter {REF_NAME==sobel_design_auto_us_1 || ORIG_REF_NAME==sobel_design_auto_us_1} -quiet] {/inst } ]/inst ] -quiet] -quiet
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_ooc.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_ooc.xdc
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_pc_1/sobel_design_auto_pc_1_ooc.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_pc_1/sobel_design_auto_pc_1_ooc.xdc
 
-# XDC: c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/sobel_design_ooc.xdc
+# XDC: c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/sobel_design_ooc.xdc

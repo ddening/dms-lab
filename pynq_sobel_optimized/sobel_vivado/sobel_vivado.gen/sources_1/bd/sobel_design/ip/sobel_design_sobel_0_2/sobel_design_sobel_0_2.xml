@@ -479,11 +479,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Mon Dec 14 20:10:21 UTC 2026</spirit:value>
+            <spirit:value>Thu Dec 17 20:52:14 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:4c79d37d</spirit:value>
+            <spirit:value>9:1fac4183</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -494,7 +494,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:4c79d37d</spirit:value>
+            <spirit:value>9:1fac4183</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -510,11 +510,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Mon Dec 14 20:10:21 UTC 2026</spirit:value>
+            <spirit:value>Thu Dec 17 20:52:14 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:4c79d37d</spirit:value>
+            <spirit:value>9:1fac4183</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -530,11 +530,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Mon Dec 14 20:10:21 UTC 2026</spirit:value>
+            <spirit:value>Thu Dec 17 20:52:14 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:2d696b0b</spirit:value>
+            <spirit:value>9:b9455565</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -550,11 +550,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Mon Dec 14 20:10:21 UTC 2026</spirit:value>
+            <spirit:value>Thu Dec 17 20:52:14 UTC 2026</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:2d696b0b</spirit:value>
+            <spirit:value>9:b9455565</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -905,43 +905,59 @@
         <spirit:userFileType>USED_IN_out_of_context</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_image_in_RAM_AUTO_1R1W.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_flow_control_loop_pipe_sequential_init.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_image_out_RAM_AUTO_1R1W.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_linebuffer_3_RAM_AUTO_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_8ns_9ns_15_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_linebuffer_RAM_1WNR_AUTO_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_9ns_9ns_15_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_mul_64ns_66ns_129_5_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_64ns_66ns_129_5_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_mul_mul_10ns_11ns_21_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_mul_10ns_11ns_21_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_mux_32_8_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_mul_15s_8ns_15_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_regslice_both.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mux_32_8_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_regslice_both.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_70_3.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_83_5.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_118_6.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_131_7.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_urem_10ns_3ns_2_14_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
     </spirit:fileSet>
@@ -956,52 +972,72 @@
     <spirit:fileSet>
       <spirit:name>xilinx_vhdlbehavioralsimulation_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_image_in_RAM_AUTO_1R1W.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_flow_control_loop_pipe_sequential_init.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_image_out_RAM_AUTO_1R1W.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_linebuffer_3_RAM_AUTO_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_8ns_9ns_15_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_linebuffer_RAM_1WNR_AUTO_1R1W.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_9ns_9ns_15_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_mul_64ns_66ns_129_5_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_64ns_66ns_129_5_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_mul_mul_10ns_11ns_21_4_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_mul_10ns_11ns_21_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_mux_32_8_1_1.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mul_mul_15s_8ns_15_4_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_regslice_both.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_mux_32_8_1_1.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_57_1_VITIS_LOOP_58_2.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel_regslice_both.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_70_3.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
       <spirit:file>
-        <spirit:name>../../ipshared/5201/hdl/vhdl/sobel.vhd</spirit:name>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_83_5.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_118_6.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_sobel_Pipeline_VITIS_LOOP_131_7.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel_urem_10ns_3ns_2_14_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>../../ipshared/0903/hdl/vhdl/sobel.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -1056,7 +1092,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>latency</spirit:name>
-      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="5">1842691</spirit:value>
+      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="5">271357</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -1081,7 +1117,7 @@
     <xilinx:coreExtensions>
       <xilinx:displayName>Sobel</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114917137</xilinx:coreRevision>
+      <xilinx:coreRevision>2114921498</xilinx:coreRevision>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -1126,9 +1162,9 @@
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2022.2</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="3fea4807"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="eebcd165"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="33e55ebc"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="921d8386"/>
-      <xilinx:checksum xilinx:scope="parameters" xilinx:value="2b978629"/>
+      <xilinx:checksum xilinx:scope="parameters" xilinx:value="51924776"/>
     </xilinx:packagingInfo>
   </spirit:vendorExtensions>
 </spirit:component>

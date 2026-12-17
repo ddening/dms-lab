@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.runs/synth_1/sobel_design_wrapper.tcl"
+  variable script "C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.runs/synth_1/sobel_design_wrapper.tcl"
   variable category "vivado_synth"
 }
 
@@ -78,36 +78,36 @@ set_param project.singleFileAddWarning.threshold 0
 set_param project.compositeFile.enableAutoGeneration 0
 set_param synth.vivado.isSynthRun true
 set_msg_config -source 4 -id {IP_Flow 19-2162} -severity warning -new_severity info
-set_property webtalk.parent_dir C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.cache/wt [current_project]
-set_property parent.project_path C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.xpr [current_project]
+set_property webtalk.parent_dir C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.cache/wt [current_project]
+set_property parent.project_path C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.xpr [current_project]
 set_property XPM_LIBRARIES {XPM_CDC XPM_FIFO XPM_MEMORY} [current_project]
 set_property default_lib xil_defaultlib [current_project]
 set_property target_language VHDL [current_project]
-set_property ip_repo_paths c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/ip/sobel_naive_optimized [current_project]
+set_property ip_repo_paths c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/ip/sobel_optimized [current_project]
 update_ip_catalog
-set_property ip_output_repo c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.cache/ip [current_project]
+set_property ip_output_repo c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.cache/ip [current_project]
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_vhdl -library xil_defaultlib c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/hdl/sobel_design_wrapper.vhd
-add_files C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.srcs/sources_1/bd/sobel_design/sobel_design.bd
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_processing_system7_0_0/sobel_design_processing_system7_0_0.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_0_0/sobel_design_axi_dma_0_0.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_0_0/sobel_design_axi_dma_0_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_1_0/sobel_design_axi_dma_1_0.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_1_0/sobel_design_axi_dma_1_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_sobel_0_2/constraints/sobel_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_rst_ps7_0_100M_0/sobel_design_rst_ps7_0_100M_0_board.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_rst_ps7_0_100M_0/sobel_design_rst_ps7_0_100M_0.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_pc_0/sobel_design_auto_pc_0_ooc.xdc]
-set_property used_in_synthesis false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_ooc.xdc]
-set_property used_in_synthesis false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_clocks.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_pc_1/sobel_design_auto_pc_1_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/sobel_design_ooc.xdc]
+read_vhdl -library xil_defaultlib C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/hdl/sobel_design_wrapper.vhd
+add_files C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.srcs/sources_1/bd/sobel_design/sobel_design.bd
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_processing_system7_0_0/sobel_design_processing_system7_0_0.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_0_0/sobel_design_axi_dma_0_0.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_0_0/sobel_design_axi_dma_0_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_1_0/sobel_design_axi_dma_1_0.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_axi_dma_1_0/sobel_design_axi_dma_1_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_rst_ps7_0_100M_0/sobel_design_rst_ps7_0_100M_0_board.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_rst_ps7_0_100M_0/sobel_design_rst_ps7_0_100M_0.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_sobel_0_2/constraints/sobel_ooc.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_pc_0/sobel_design_auto_pc_0_ooc.xdc]
+set_property used_in_synthesis false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_clocks.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_0/sobel_design_auto_us_0_ooc.xdc]
+set_property used_in_synthesis false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_clocks.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_clocks.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_us_1/sobel_design_auto_us_1_ooc.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/ip/sobel_design_auto_pc_1/sobel_design_auto_pc_1_ooc.xdc]
+set_property used_in_implementation false [get_files -all c:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.gen/sources_1/bd/sobel_design/sobel_design_ooc.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
@@ -122,7 +122,7 @@ read_xdc dont_touch.xdc
 set_property used_in_implementation false [get_files dont_touch.xdc]
 set_param ips.enableIPCacheLiteLoad 1
 
-read_checkpoint -auto_incremental -incremental C:/Users/workstation-uni/Desktop/EMS/Lab_02/sobel_naive/sobel_vivado/sobel_vivado.srcs/utils_1/imports/synth_1/sobel_design_wrapper.dcp
+read_checkpoint -auto_incremental -incremental C:/Users/workstation-uni/Desktop/dms-lab/pynq_sobel_optimized/sobel_vivado/sobel_vivado.srcs/utils_1/imports/synth_1/sobel_design_wrapper.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
