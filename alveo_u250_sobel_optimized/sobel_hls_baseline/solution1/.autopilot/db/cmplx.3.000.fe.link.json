@@ -1,0 +1,18 @@
+{
+  "0": {
+    "basicblocks": 51,
+    "calls": "",
+    "file": "sobel.cpp",
+    "fileloc": 8,
+    "instructions": 243,
+    "loads": {
+      "L": 14
+    },
+    "name": "sobel",
+    "stores": {
+      "L": 3,
+      "T": 1
+    },
+    "total_instructions": 263
+  }
+}

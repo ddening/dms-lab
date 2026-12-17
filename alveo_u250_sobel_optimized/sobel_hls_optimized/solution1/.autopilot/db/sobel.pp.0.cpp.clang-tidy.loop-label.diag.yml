@@ -1,0 +1,99 @@
+---
+MainSourceFile:  /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+Diagnostics:     
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_676_1:  '
+    FileOffset:      676
+    FilePath:        /data/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_int_ref.h
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          279982
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_676_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_690_1:  '
+    FileOffset:      690
+    FilePath:        /data/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_int_ref.h
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          280448
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_690_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_704_1:  '
+    FileOffset:      704
+    FilePath:        /data/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_int_ref.h
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          280915
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_704_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_1248_1:  '
+    FileOffset:      1248
+    FilePath:        /data/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_fixed_base.h
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          564343
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_1248_1: '
+  - DiagnosticName:  clang-diagnostic-error
+    Message:         'Invalid Directive: for current device, ram_1p + bram is invalid combination for BIND_STORAGE''s option ''type + impl'''
+    FileOffset:      23
+    FilePath:        sobel.cpp
+    Replacements:    
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_32_1:  '
+    FileOffset:      32
+    FilePath:        sobel.cpp
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          933013
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_32_1: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_33_2:  '
+    FileOffset:      33
+    FilePath:        sobel.cpp
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          933053
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_33_2: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_42_3:  '
+    FileOffset:      42
+    FilePath:        sobel.cpp
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          933176
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_42_3: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_43_4:  '
+    FileOffset:      43
+    FilePath:        sobel.cpp
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          933216
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_43_4: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_79_5:  '
+    FileOffset:      79
+    FilePath:        sobel.cpp
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          934277
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_79_5: '
+  - DiagnosticName:  xilinx-label-all-loops
+    Message:         'Added loop label VITIS_LOOP_80_6:  '
+    FileOffset:      80
+    FilePath:        sobel.cpp
+    Replacements:    
+      - FilePath:        /home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp
+        Offset:          934317
+        Length:          0
+        ReplacementText: 'VITIS_LOOP_80_6: '
+...

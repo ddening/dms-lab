@@ -8,7 +8,7 @@ add_files -tb golden.pgm
 
 open_solution "solution1" -flow_target vivado
 set_part {xcu250-figd2104-2L-e}
-create_clock -period 3.33
+create_clock -period 10
 
 csim_design
 config_export -format xo
