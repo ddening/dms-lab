@@ -1,2 +1,18 @@
 \section{Introduction}
-\IEEEPARstart{P}{laceholder}
+\IEEEPARstart{T}{he} Sobel operator computes horizontal and vertical intensity gradients for grayscale edge detection.
+For a $3\times3$ mask, the gradients $G_x$ and $G_y$ are convolved with the input image.
+The edge magnitude is $G=\lvert G_x\rvert+\lvert G_y\rvert$, which avoids the square root used for the exact magnitude.
+
+The lab consists of three required stages:
+\begin{itemize}
+    \item a software implementation of the Sobel filter
+    \item a structured naive hardware implementation
+    \item a pragma-optimized hardware implementation
+\end{itemize}
+A streaming sliding-window implementation was added as a bonus task.
+
+\subsection{Test Setup}
+The Lenna grayscale image is used for functional and image-level validation.
+All implementations use an 8-bit input and write an 8-bit output.
+The PYNQ implementation uses the Zynq processing system and programmable logic with DMA transfers.
+Due to limited PYNQ access, all HLS variants were also developed and synthesized for the Xilinx Alveo U250.

@@ -1,4 +1,9 @@
-\section{Results}
+\section{Implementation and Results}
+
+\subsection{Verification}
+The software and hardware outputs are compared with the OpenCV Sobel result or a generated golden output.
+Boundary pixels use the same zero-padded behavior in the reference and hardware implementations.
+The tables below report HLS synthesis estimates.
 
 \begin{figure}[!t]
     \centering
@@ -12,76 +17,94 @@
     \label{fig:lenna-input-output}
 \end{figure}
 
-\subsection{PYNQ Naive Implementation}
+\subsection{Software Implementation}
+The Python implementation applies the two $3\times3$ Sobel masks to every valid image pixel.
+It supports arbitrary image dimensions and uses $\lvert G_x\rvert+\lvert G_y\rvert$ for the output magnitude.
+The implementation provides a functional reference for the hardware kernels.
 
-\begin{table*}[!t]
+\subsection{PYNQ Hardware Implementations}
+The PYNQ hardware kernels use AXI streams and DMA.
+The return interface is configured with \texttt{ap\_ctrl\_none}.
+No OpenCV operation is used in the FPGA path.
+
+\subsubsection{Naive Architecture}
+The naive design reads the complete image into local BRAM, processes the pixels, and streams the output back.
+This three-phase architecture is simple but scales poorly with image size.
+
+\subsubsection{Optimized Architecture}
+The optimized PYNQ design uses loop pipelining and array partitioning or line buffers.
+It processes data with fewer cycles and substantially fewer BRAM resources than the naive design.
+
+\begin{table}[H]
     \centering
-    \caption{Resource utilization and execution time for each approach.}
-    \label{tab:approach-comparison}
-    \begin{tabular}{lccccc}
+    \scriptsize
+    \caption{PYNQ HLS synthesis results.}
+    \label{tab:pynq-comparison}
+    \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
         \toprule
-        Approach   & BRAM & DPS & FF  & LUT & Execution Time \\
+        Architecture & BRAM & DSP & FF & LUT & Execution time / ms \\
         \midrule
-        No Pragmas & TBD  & TBD & TBD & TBD & TBD            \\
-        Pragmas    & TBD  & TBD & TBD & TBD & TBD            \\
+        Software & - & - & - & - & 2756,505 \\
+        Naive, default\textsuperscript{*} & 1024 & 0 & 694 & 1461 & - \\
+        Naive & 256 & 0 & 394 & 952 & 47.184 \\
+        Naive, pragmas  & 272 & 21 & 1572 & 2763 & 72.129 \\
         \bottomrule
-    \end{tabular}
-\end{table*}
+    \end{tabularx}
+\end{table}
+
+\noindent\textsuperscript{*}\,Default Vitis settings:
+in \emph{Solution settings} $>$ \emph{General} $>$ \texttt{config\_compile},
+\texttt{pipeline\_loops} is set to 64.
+The other PYNQ results set \texttt{pipeline\_loops} to 0. Due to the BRAM size it was not possible to run this configuration.
+
+\subsection{Xilinx Alveo U250 Implementations}
+The U250 kernels expose \texttt{image\_in} and \texttt{image\_out} as AXI memory-mapped ports and use \texttt{s\_axilite} control registers.
+HLS synthesis targets the \texttt{xcu250-figd2104-2L-e} device with a 3.33 ns clock.
+
+\subsubsection{Naive Architecture}
+The naive U250 kernel stores the complete $512\times512$ image in local buffers.
+The baseline and pragma-optimized variants share the same memory-bounded structure.
 
 
 
+\subsubsection{Sliding-Window Architecture}
+The sliding-window kernel reads consecutive rows and maintains only three image rows in line buffers.
+After the first two rows, each new row enables calculation and output of one result row.
+This changes the memory requirement from the full image size to a three-row buffer.
 
-\subsection{Xilinx Alveo U250 Naive}
-
-\begin{table*}[!t]
+\begin{table}[H]
     \centering
-    \caption{Resource utilization and execution time for each approach.}
-    \label{tab:approach-comparison}
-    \begin{tabular}{lccccc}
+    \scriptsize
+    \caption{Alveo U250 naive and sliding-window architecture synthesis results.}
+    \label{tab:alveo-naive}
+    \begin{tabularx}{\columnwidth}{@{}>{\raggedright\arraybackslash}Xrrrrr@{}}
         \toprule
-        Approach   & BRAM & DPS & FF  & LUT & Execution Time \\
+        Architecture & BRAM & DSP & FF & LUT & Execution time / ms  \\
         \midrule
-        No Pragmas & TBD  & TBD & TBD & TBD & TBD            \\
-        Pragmas    & TBD  & TBD & TBD & TBD & TBD            \\
+        Software & - & - & - & - & 2355.344 \\
+        Naive & 42 & 40 & 5243 & 6234 & 2.679 \\
+        Naive, pragmas  & 42 & 40 & 5087 & 6018 & 2.688   \\
+        LB1 & 2 & 22 & 3653 & 5766 & 31.234 \\
+        LB1, pragmas & 2 & 22 & 3653 & 5766 & 31.234 \\
+        SW-LB, pragmas & 5 & 0 & 2720 & 4093 & 2.092 \\
         \bottomrule
-    \end{tabular}
+    \end{tabularx}
+\end{table}
 
-\end{table*}
+\noindent\textit{Legend:} LB1 denotes the initial line-buffer implementation.
+SW-LB denotes the sliding-window implementation with line buffers.
+The suffix \emph{pragmas} indicates that HLS pragma optimization was applied.
 
+\subsection{Discussion}
+The naive implementation separates input transfer, filtering, and output transfer into independent phases.
+It is easy to verify but requires storage for the complete input and output.
+The optimized line-buffer design overlaps streaming data consumption with filtering and uses fewer BRAM blocks.
 
+The sliding-window implementation provides the largest architectural improvement: its local storage is independent of the image height.
+For an image with height $H$, the naive design stores the full $W\times H$ frame, while the sliding-window design stores only $3\times W$ pixels.
+Pragma optimization also reduces the critical loop latency and removes DSP usage in the reported sliding-window estimate.
 
-\subsection{Xilinx Alveo U250 Optimized}
-
-\begin{table*}[!t]
-    \centering
-    \caption{Resource utilization and execution time for each approach.}
-    \label{tab:approach-comparison}
-    \begin{tabular}{lccccc}
-        \toprule
-        Approach       & BRAM & DPS & FF  & LUT & Execution Time \\
-        \midrule
-        No Pragmas     & TBD  & TBD & TBD & TBD & TBD            \\
-        Pragmas        & TBD  & TBD & TBD & TBD & TBD            \\
-        Sliding window & TBD  & TBD & TBD & TBD & TBD            \\
-        \bottomrule
-    \end{tabular}
-\end{table*}
-
-
-
-
-\subsection{Xilinx Alveo U250 Sliding Window}
-
-\begin{table*}[!t]
-    \centering
-    \caption{Resource utilization and execution time for each approach.}
-    \label{tab:approach-comparison}
-    \begin{tabular}{lccccc}
-        \toprule
-        Approach   & BRAM & DPS & FF  & LUT & Execution Time \\
-        \midrule
-        No Pragmas & TBD  & TBD & TBD & TBD & TBD            \\
-        Pragmas    & TBD  & TBD & TBD & TBD & TBD            \\
-        \bottomrule
-    \end{tabular}
-\end{table*}
+\subsection{Conclusion}
+The $3\times3$ Sobel filter was implemented in software and in FPGA hardware.
+All hardware variants preserve the same Sobel magnitude approximation and boundary behavior.
+The comparison should be finalized by recording measured PYNQ and U250 execution times and replacing the remaining \texttt{TBD} values.

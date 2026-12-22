@@ -1,3 +1,7 @@
 \begin{abstract}
-TinyML models degrade after deployment when operating conditions such as illumination, sensor alignment, material properties, or machine wear diverge from the initial training conditions over time. Current TinyML research focuses on inference efficiency (quantization, pruning, knowledge distillation, neural architecture search) and keeps the deployed model fixed. On-device training could counter this deviation.This survey investigates different hybrid approaches for edge devices in which an object-detection model performs continuous inference while selected parameters or inference configurations are adapted on the device itself.
+This report presents the implementation and optimization of a $3\times3$ Sobel edge filter on FPGA platforms.
+The reference implementation is a Python software filter executed on a PYNQ board.
+A hardware implementation in Vitis HLS is compared in naive, pragma-optimized, and streaming sliding-window versions.
+PYNQ experiments cover the software and naive hardware designs; restricted PYNQ access is compensated by implementing the complete evaluation, including the sliding-window task, on an Xilinx Alveo U250.
+The implementations are compared with respect to latency and FPGA resource utilization.
 \end{abstract}
