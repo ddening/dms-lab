@@ -26,6 +26,14 @@ The implementation provides a functional reference for the hardware kernels.
 The PYNQ hardware kernels use AXI streams and DMA.
 The return interface is configured with \texttt{ap\_ctrl\_none}.
 No OpenCV operation is used in the FPGA path.
+The Vivado block design connects the Sobel IP to the Zynq processing system through DMA, as shown in Fig.~\ref{fig:pynq-block-design}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\columnwidth]{img/sobel_ip.png}
+    \caption{PYNQ Vivado block design showing the Zynq processing system, DMA engines, Sobel IP, and AXI interconnects.}
+    \label{fig:pynq-block-design}
+\end{figure}
 
 \subsubsection{Naive Architecture}
 The naive design reads the complete image into local BRAM, processes the pixels, and streams the output back.
