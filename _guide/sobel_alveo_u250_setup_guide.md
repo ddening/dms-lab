@@ -253,7 +253,7 @@ ls -lh sobel.xclbin
 
 ## 8. Next: run the kernel using XRT
 
-The `.xclbin` is the hardware binary; it does not run by itself. A host
+The `.xclbin` is the hardware binary. It does not run by itself. A host
 application is required.
 
 The next implementation step is a Python XRT host program that:
@@ -269,17 +269,3 @@ The next implementation step is a Python XRT host program that:
 For validation, compare the same pixel region and boundary behavior as
 the HLS testbench. Measure kernel execution time separately from
 host/device transfer time.
-
-## 9. Important notes
-
--   **Do not mix tool versions casually.** This setup builds both the
-    HLS kernel object and the final binary with Vitis/Vitis HLS 2024.2.
--   **Platform compatibility matters.** The platform's shell must match
-    the shell installed on the physical U250.
--   **The `.xo` is not the final FPGA binary.** `v++ -l` produces the
-    `.xclbin`.
--   **No custom Vivado DMA block design is required** for this
-    memory-mapped XRT kernel flow.
--   **The HLS C simulation is not hardware validation.** Run the XRT
-    host application on the actual U250 and compare its output with the
-    golden image.
