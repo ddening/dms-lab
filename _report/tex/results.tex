@@ -44,7 +44,7 @@ It processes data with fewer cycles and substantially fewer BRAM resources than 
         \toprule
         Architecture & BRAM & DSP & FF & LUT & Execution time / ms \\
         \midrule
-        Software & - & - & - & - & 2756,505 \\
+        Software & - & - & - & - & 2756.505 \\
         Naive, default\textsuperscript{*} & 1024 & 0 & 694 & 1461 & - \\
         Naive & 256 & 0 & 394 & 952 & 47.184 \\
         Naive, pragmas  & 272 & 21 & 1572 & 2763 & 72.129 \\
@@ -56,6 +56,55 @@ It processes data with fewer cycles and substantially fewer BRAM resources than 
 in \emph{Solution settings} $>$ \emph{General} $>$ \texttt{config\_compile},
 \texttt{pipeline\_loops} is set to 64.
 The other PYNQ results set \texttt{pipeline\_loops} to 0. Due to the BRAM size it was not possible to run this configuration.
+
+\begin{figure}[H]
+    \centering
+    \subfloat[Speedup relative to software.]{
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=0.47\columnwidth,
+                height=45mm,
+                ymax=65,
+                ylabel={Speedup ($\times$)},
+                symbolic x coords={Software,Naive,Pragmas},
+                xtick=data,
+                xticklabel style={font=\scriptsize,rotate=35,anchor=east},
+                yticklabel style={font=\scriptsize},
+                ymajorgrids=true,
+                major grid style={gray!30},
+                %nodes near coords,
+                %nodes near coords style={font=\tiny,rotate=90,anchor=west},
+                enlarge x limits=0.22,
+            ]
+                \addplot coordinates {(Software,1) (Naive,58.42) (Pragmas,38.22)};
+            \end{axis}
+        \end{tikzpicture}
+    }\hfill
+    \subfloat[BRAM utilization.]{
+        \begin{tikzpicture}
+            \begin{axis}[
+                ybar,
+                width=0.47\columnwidth,
+                height=45mm,
+                ylabel={BRAM},
+                symbolic x coords={Default,Naive,Pragmas},
+                xtick=data,
+                xticklabel style={font=\scriptsize,rotate=35,anchor=east},
+                yticklabel style={font=\scriptsize},
+                ymajorgrids=true,
+                major grid style={gray!30},
+                %nodes near coords,
+                %nodes near coords style={font=\tiny,rotate=90,anchor=west},
+                enlarge x limits=0.22,
+            ]
+                \addplot coordinates {(Default,1024) (Naive,256) (Pragmas,272)};
+            \end{axis}
+        \end{tikzpicture}
+    }
+    \caption{PYNQ results: speedup relative to the software reference and BRAM utilization.}
+    \label{fig:pynq-results}
+\end{figure}
 
 \subsection{Xilinx Alveo U250 Implementations}
 The U250 kernels expose \texttt{image\_in} and \texttt{image\_out} as AXI memory-mapped ports and use \texttt{s\_axilite} control registers.
@@ -94,6 +143,68 @@ This changes the memory requirement from the full image size to a three-row buff
 \noindent\textit{Legend:} LB1 denotes the initial line-buffer implementation.
 SW-LB denotes the sliding-window implementation with line buffers.
 The suffix \emph{pragmas} indicates that HLS pragma optimization was applied.
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar,
+            width=0.82\columnwidth,
+            height=55mm,
+            ymax=1200,
+            ylabel={Speedup ($\times$)},
+            symbolic x coords={Software,Naive,Naive-P,LB1,LB1-P,SW-LB},
+            xtick=data,
+            xticklabel style={font=\small,rotate=35,anchor=east},
+            yticklabel style={font=\scriptsize},
+            ymajorgrids=true,
+            major grid style={gray!30},
+            %nodes near coords,
+            %nodes near coords style={font=\tiny,rotate=90,anchor=west},
+            enlarge x limits=0.12,
+        ]
+            \addplot coordinates {(Software,1) (Naive,879.19) (Naive-P,876.24) (LB1,75.41) (LB1-P,75.41) (SW-LB,1125.88)};
+        \end{axis}
+    \end{tikzpicture}
+    \caption{Alveo U250 speedup relative to the software reference (1$\times$).}
+    \label{fig:alveo-speedup}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}
+        \begin{groupplot}[
+            group style={
+                group size=2 by 2,
+                horizontal sep=12mm,
+                vertical sep=16mm,
+            },
+            ybar,
+            width=0.42\columnwidth,
+            height=42mm,
+            xtick=data,
+            symbolic x coords={Naive,Naive-P,LB1,LB1-P,SW-LB},
+            xticklabel style={font=\tiny,rotate=35,anchor=east},
+            yticklabel style={font=\tiny},
+            ymajorgrids=true,
+            major grid style={gray!30},
+            %nodes near coords,
+            %nodes near coords style={font=\tiny,rotate=90,anchor=west},
+            enlarge x limits=0.12,
+        ]
+        \nextgroupplot[title={BRAM}]
+            \addplot coordinates {(Naive,42) (Naive-P,42) (LB1,2) (LB1-P,2) (SW-LB,5)};
+        \nextgroupplot[title={DSP}]
+            \addplot coordinates {(Naive,40) (Naive-P,40) (LB1,22) (LB1-P,22) (SW-LB,0)};
+        \nextgroupplot[title={FF}]
+            \addplot coordinates {(Naive,5243) (Naive-P,5087) (LB1,3653) (LB1-P,3653) (SW-LB,2720)};
+        \nextgroupplot[title={LUT}]
+            \addplot coordinates {(Naive,6234) (Naive-P,6018) (LB1,5766) (LB1-P,5766) (SW-LB,4093)};
+        \end{groupplot}
+    \end{tikzpicture}
+    \caption{Alveo U250 synthesis resource utilization.}
+    \label{fig:alveo-resources}
+\end{figure}
 
 \subsection{Discussion}
 The naive implementation separates input transfer, filtering, and output transfer into independent phases.
