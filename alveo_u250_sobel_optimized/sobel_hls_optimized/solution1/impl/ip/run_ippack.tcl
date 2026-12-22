@@ -6,8 +6,8 @@
 # 
 # ==============================================================
 source -notrace "/data/Xilinx/Vitis/2024.2/common/scripts/ipxhls.tcl"
-set ip_dir "/home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/impl/ip"
-set data_file "/home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/solution1_data.json"
+set ip_dir "/home/ddening1/alveo_u250_sobel_opt/run/sobel_optimized/sobel_hls/solution1/impl/ip"
+set data_file "/home/ddening1/alveo_u250_sobel_opt/run/sobel_optimized/sobel_hls/solution1/solution1_data.json"
 set ip_types "vitis sysgen"
 if { [catch {::ipx::utils::package_hls_ip $ip_dir $data_file $ip_types } res] } {
   puts "Caught error:\n$::errorInfo"

@@ -16,7 +16,7 @@
       ]
     },
     "slx": false,
-    "sourceFile": "/home/ddening1/sobel/run_hls.tcl",
+    "sourceFile": "/home/ddening1/alveo_u250_sobel_opt/run/sobel_baseline/run_hls.tcl",
     "sourceLine": 15,
     "success": true
   }

@@ -1,0 +1,237 @@
+
+
+================================================================
+== Synthesis Summary Report of 'sobel'
+================================================================
++ General Information: 
+    * Date:           Mon Dec 21 21:39:42 2026
+    * Version:        2024.2 (Build 5238294 on Nov  8 2024)
+    * Project:        sobel_hls
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: virtexuplus
+    * Target device:  xcu250-figd2104-2L-e
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +------------------------------------+--------+-------+---------+-----------+----------+---------+------+----------+---------+----+------------+------------+-----+
+    |               Modules              |  Issue |       | Latency |  Latency  | Iteration|         | Trip |          |         |    |            |            |     |
+    |               & Loops              |  Type  | Slack | (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|  BRAM   | DSP|     FF     |     LUT    | URAM|
+    +------------------------------------+--------+-------+---------+-----------+----------+---------+------+----------+---------+----+------------+------------+-----+
+    |+ sobel                             |  Timing|  -0.00|   536559|  1.787e+06|         -|   536560|     -|        no|  5 (~0%)|   -|  2720 (~0%)|  4099 (~0%)|    -|
+    | + sobel_Pipeline_VITIS_LOOP_35_1   |  Timing|  -0.00|     1035|  3.447e+03|         -|     1035|     -|        no|        -|   -|   248 (~0%)|   320 (~0%)|    -|
+    |  o VITIS_LOOP_35_1                 |      II|   2.43|     1033|  3.440e+03|        12|        2|   512|       yes|        -|   -|           -|           -|    -|
+    | + sobel_Pipeline_VITIS_LOOP_46_2   |  Timing|  -0.00|      514|  1.712e+03|         -|      514|     -|        no|        -|   -|    13 (~0%)|    84 (~0%)|    -|
+    |  o VITIS_LOOP_46_2                 |       -|   2.43|      512|  1.705e+03|         2|        1|   512|       yes|        -|   -|           -|           -|    -|
+    | + sobel_Pipeline_VITIS_LOOP_138_6  |  Timing|  -0.00|      514|  1.712e+03|         -|      514|     -|        no|        -|   -|    13 (~0%)|    84 (~0%)|    -|
+    |  o VITIS_LOOP_138_6                |       -|   2.43|      512|  1.705e+03|         2|        1|   512|       yes|        -|   -|           -|           -|    -|
+    | o VITIS_LOOP_60_3                  |       -|   2.43|   534990|  1.782e+06|      1049|        -|   510|        no|        -|   -|           -|           -|    -|
+    |  + sobel_Pipeline_VITIS_LOOP_63_4  |  Timing|  -0.00|      515|  1.715e+03|         -|      515|     -|        no|        -|   -|    44 (~0%)|    84 (~0%)|    -|
+    |   o VITIS_LOOP_63_4                |       -|   2.43|      513|  1.708e+03|         3|        1|   512|       yes|        -|   -|           -|           -|    -|
+    |  + sobel_Pipeline_VITIS_LOOP_76_5  |  Timing|  -0.00|      517|  1.722e+03|         -|      517|     -|        no|        -|   -|   314 (~0%)|   525 (~0%)|    -|
+    |   o VITIS_LOOP_76_5                |       -|   2.43|      515|  1.715e+03|         5|        1|   512|       yes|        -|   -|           -|           -|    -|
+    +------------------------------------+--------+-------+---------+-----------+----------+---------+------+----------+---------+----+------------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Read/Write | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             |            | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | READ_ONLY  | 8 -> 8     | 64            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=1            |
+| m_axi_gmem1 | WRITE_ONLY | 8 -> 8     | 64            | 0       | slave  | 0        | 0         | 16           | 16           | 16          | 16          | BRAM=1            |
++-------------+------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| Interface     | Register    | Offset | Width | Access | Description                      | Bit Fields                                                           |
++---------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+| s_axi_control | CTRL        | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART 9=INTERRUPT |
+| s_axi_control | GIER        | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                             |
+| s_axi_control | IP_IER      | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN                                        |
+| s_axi_control | IP_ISR      | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST                                        |
+| s_axi_control | image_in_1  | 0x10   | 32    | W      | Data signal of image_in          |                                                                      |
+| s_axi_control | image_in_2  | 0x14   | 32    | W      | Data signal of image_in          |                                                                      |
+| s_axi_control | image_out_1 | 0x1c   | 32    | W      | Data signal of image_out         |                                                                      |
+| s_axi_control | image_out_2 | 0x20   | 32    | W      | Data signal of image_out         |                                                                      |
++---------------+-------------+--------+-------+--------+----------------------------------+----------------------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++-----------+-----------+-------------+
+| Argument  | Direction | Datatype    |
++-----------+-----------+-------------+
+| image_in  | in        | ap_uint<8>* |
+| image_out | out       | ap_uint<8>* |
++-----------+-----------+-------------+
+
+* SW-to-HW Mapping
++-----------+---------------+-----------+----------+---------------------------------------+
+| Argument  | HW Interface  | HW Type   | HW Usage | HW Info                               |
++-----------+---------------+-----------+----------+---------------------------------------+
+| image_in  | m_axi_gmem0   | interface |          | channel=0                             |
+| image_in  | s_axi_control | register  | offset   | name=image_in_1 offset=0x10 range=32  |
+| image_in  | s_axi_control | register  | offset   | name=image_in_2 offset=0x14 range=32  |
+| image_out | m_axi_gmem1   | interface |          | channel=0                             |
+| image_out | s_axi_control | register  | offset   | name=image_out_1 offset=0x1c range=32 |
+| image_out | s_axi_control | register  | offset   | name=image_out_2 offset=0x20 range=32 |
++-----------+---------------+-----------+----------+---------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+-----------+--------+-------+------------------+------------------+
+| HW Interface | Direction | Length | Width | Loop             | Loop Location    |
++--------------+-----------+--------+-------+------------------+------------------+
+| m_axi_gmem0  | read      | 261120 | 8     | VITIS_LOOP_60_3  | sobel.cpp:60:22  |
+| m_axi_gmem1  | write     | 512    | 8     | VITIS_LOOP_46_2  | sobel.cpp:46:22  |
+| m_axi_gmem1  | write     | 510    | 8     | VITIS_LOOP_76_5  | sobel.cpp:76:26  |
+| m_axi_gmem1  | write     | 512    | 8     | VITIS_LOOP_138_6 | sobel.cpp:138:23 |
++--------------+-----------+--------+-------+------------------+------------------+
+
+* All M_AXI Variable Accesses
++--------------+-----------+------------------+-----------+--------------+--------+------------------+------------------+------------+------------------------------------------------------------------------------------------------------+
+| HW Interface | Variable  | Access Location  | Direction | Burst Status | Length | Loop             | Loop Location    | Resolution | Problem                                                                                              |
++--------------+-----------+------------------+-----------+--------------+--------+------------------+------------------+------------+------------------------------------------------------------------------------------------------------+
+| m_axi_gmem0  |           | sobel.cpp:35:19  | read      | Fail         |        |                  |                  | 214-224    | Could not burst due to multiple potential reads to the same bundle in the same region.               |
+| m_axi_gmem0  | image_in  | sobel.cpp:41:36  | read      | Widen Fail   |        | VITIS_LOOP_35_1  | sobel.cpp:35:19  | 214-353    | Could not widen since type i8 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem0  | image_in  | sobel.cpp:41:36  | read      | Inferred     | 512    | VITIS_LOOP_35_1  | sobel.cpp:35:19  |            |                                                                                                      |
+| m_axi_gmem0  | image_in  | sobel.cpp:42:43  | read      | Widen Fail   |        | VITIS_LOOP_35_1  | sobel.cpp:35:19  | 214-353    | Could not widen since type i8 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem0  | image_in  | sobel.cpp:42:43  | read      | Inferred     | 512    | VITIS_LOOP_35_1  | sobel.cpp:35:19  |            |                                                                                                      |
+| m_axi_gmem0  | image_in  | sobel.cpp:68:41  | read      | Widen Fail   |        | VITIS_LOOP_63_4  | sobel.cpp:63:26  | 214-353    | Could not widen since type i8 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem0  | image_in  | sobel.cpp:68:41  | read      | Inferred     | 261120 | VITIS_LOOP_60_3  | sobel.cpp:60:22  |            |                                                                                                      |
+| m_axi_gmem1  | image_out | sobel.cpp:52:15  | write     | Widen Fail   |        | VITIS_LOOP_46_2  | sobel.cpp:46:22  | 214-353    | Could not widen since type i8 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem1  | image_out | sobel.cpp:52:15  | write     | Inferred     | 512    | VITIS_LOOP_46_2  | sobel.cpp:46:22  |            |                                                                                                      |
+| m_axi_gmem1  | image_out | sobel.cpp:73:34  | write     | Fail         |        | VITIS_LOOP_60_3  | sobel.cpp:60:22  | 214-230    | Stride is incompatible                                                                               |
+| m_axi_gmem1  | image_out | sobel.cpp:122:52 | write     | Fail         |        | VITIS_LOOP_60_3  | sobel.cpp:60:22  | 214-230    | Stride is incompatible                                                                               |
+| m_axi_gmem1  | image_out | sobel.cpp:122:52 | write     | Inferred     | 510    | VITIS_LOOP_76_5  | sobel.cpp:76:26  |            |                                                                                                      |
+| m_axi_gmem1  | image_out | sobel.cpp:127:32 | write     | Fail         |        | VITIS_LOOP_60_3  | sobel.cpp:60:22  | 214-230    | Stride is incompatible                                                                               |
+| m_axi_gmem1  | image_out | sobel.cpp:144:33 | write     | Widen Fail   |        | VITIS_LOOP_138_6 | sobel.cpp:138:23 | 214-353    | Could not widen since type i8 size is greater than or equal to the max_widen_bitwidth threshold of 0 |
+| m_axi_gmem1  | image_out | sobel.cpp:144:33 | write     | Inferred     | 512    | VITIS_LOOP_138_6 | sobel.cpp:138:23 |            |                                                                                                      |
++--------------+-----------+------------------+-----------+--------------+--------+------------------+------------------+------------+------------------------------------------------------------------------------------------------------+
+
+    * Resolution URL: docs.xilinx.com/access/sources/dita/topic?Doc_Version=2024.2%20English&url=ug1448-hls-guidance&resourceid=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++------------------------------------+-----+--------+--------------+-----------+------------------------+---------+
+| Name                               | DSP | Pragma | Variable     | Op        | Impl                   | Latency |
++------------------------------------+-----+--------+--------------+-----------+------------------------+---------+
+| + sobel                            | 0   |        |              |           |                        |         |
+|   add_ln60_fu_334_p2               |     |        | add_ln60     | add       | fabric                 | 0       |
+|   icmp_ln60_fu_357_p2              |     |        | icmp_ln60    | seteq     | auto                   | 0       |
+|   add_ln60_2_fu_363_p2             |     |        | add_ln60_2   | add       | fabric                 | 0       |
+|   tmp2_fu_393_p2                   |     |        | tmp2         | add       | fabric                 | 0       |
+|   empty_29_fu_403_p2               |     |        | empty_29     | add       | fabric                 | 0       |
+|   add_ln73_fu_420_p2               |     |        | add_ln73     | add       | fabric                 | 0       |
+|   add_ln73_1_fu_430_p2             |     |        | add_ln73_1   | add       | fabric                 | 0       |
+|   add_ln127_fu_441_p2              |     |        | add_ln127    | add       | fabric                 | 0       |
+|   add_ln127_1_fu_451_p2            |     |        | add_ln127_1  | add       | fabric                 | 0       |
+|   add_ln60_1_fu_462_p2             |     |        | add_ln60_1   | add       | fabric                 | 0       |
+|   add_ln138_fu_493_p2              |     |        | add_ln138    | add       | fabric                 | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_35_1  | 0   |        |              |           |                        |         |
+|    icmp_ln35_fu_126_p2             |     |        | icmp_ln35    | seteq     | auto                   | 0       |
+|    add_ln35_fu_132_p2              |     |        | add_ln35     | add       | fabric                 | 0       |
+|    add_ln41_fu_142_p2              |     |        | add_ln41     | add       | fabric                 | 0       |
+|    add_ln42_fu_170_p2              |     |        | add_ln42     | add       | fabric                 | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_46_2  | 0   |        |              |           |                        |         |
+|    icmp_ln46_fu_75_p2              |     |        | icmp_ln46    | seteq     | auto                   | 0       |
+|    add_ln46_fu_81_p2               |     |        | add_ln46     | add       | fabric                 | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_63_4  | 0   |        |              |           |                        |         |
+|    icmp_ln63_fu_128_p2             |     |        | icmp_ln63    | seteq     | auto                   | 0       |
+|    add_ln63_fu_134_p2              |     |        | add_ln63     | add       | fabric                 | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_76_5  | 0   |        |              |           |                        |         |
+|    icmp_ln76_fu_242_p2             |     |        | icmp_ln76    | seteq     | auto                   | 0       |
+|    add_ln76_fu_248_p2              |     |        | add_ln76     | add       | fabric                 | 0       |
+|    sparsemux_7_2_8_1_1_U13         |     |        | tmp          | sparsemux | onehotencoding_realdef | 0       |
+|    sparsemux_7_2_8_1_1_U14         |     |        | tmp_1        | sparsemux | onehotencoding_realdef | 0       |
+|    sparsemux_7_2_8_1_1_U15         |     |        | tmp_2        | sparsemux | onehotencoding_realdef | 0       |
+|    icmp_ln102_fu_277_p2            |     |        | icmp_ln102   | seteq     | auto                   | 0       |
+|    add_ln105_fu_402_p2             |     |        | add_ln105    | add       | fabric                 | 0       |
+|    add_ln105_1_fu_412_p2           |     |        | add_ln105_1  | add       | fabric                 | 0       |
+|    sub_ln106_fu_422_p2             |     |        | sub_ln106    | sub       | fabric                 | 0       |
+|    add_ln109_fu_452_p2             |     |        | add_ln109    | add       | fabric                 | 0       |
+|    sub_ln109_fu_462_p2             |     |        | sub_ln109    | sub       | fabric                 | 0       |
+|    add_ln110_fu_468_p2             |     |        | add_ln110    | add       | fabric                 | 0       |
+|    sub_ln112_fu_562_p2             |     |        | sub_ln112    | sub       | fabric                 | 0       |
+|    abs_gx_fu_568_p3                |     |        | abs_gx       | select    | auto_sel               | 0       |
+|    sub_ln113_fu_588_p2             |     |        | sub_ln113    | sub       | fabric                 | 0       |
+|    abs_gy_fu_594_p3                |     |        | abs_gy       | select    | auto_sel               | 0       |
+|    add_ln122_fu_612_p2             |     |        | add_ln122    | add       | fabric                 | 0       |
+|    g_fu_616_p2                     |     |        | g            | add       | fabric                 | 0       |
+|    icmp_ln117_fu_632_p2            |     |        | icmp_ln117   | setne     | auto                   | 0       |
+|    select_ln122_fu_638_p3          |     |        | select_ln122 | select    | auto_sel               | 0       |
+|  + sobel_Pipeline_VITIS_LOOP_138_6 | 0   |        |              |           |                        |         |
+|    icmp_ln138_fu_75_p2             |     |        | icmp_ln138   | seteq     | auto                   | 0       |
+|    add_ln138_1_fu_81_p2            |     |        | add_ln138_1  | add       | fabric                 | 0       |
++------------------------------------+-----+--------+--------------+-----------+------------------------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
++-------------------+--------------+-----------+------+------+--------+--------------+------+---------+------------------+
+| Name              | Usage        | Type      | BRAM | URAM | Pragma | Variable     | Impl | Latency | Bitwidth, Depth, |
+|                   |              |           |      |      |        |              |      |         | Banks            |
++-------------------+--------------+-----------+------+------+--------+--------------+------+---------+------------------+
+| + sobel           |              |           | 5    | 0    |        |              |      |         |                  |
+|   control_s_axi_U | interface    | s_axilite |      |      |        |              |      |         |                  |
+|   gmem0_m_axi_U   | interface    | m_axi     | 1    |      |        |              |      |         |                  |
+|   gmem1_m_axi_U   | interface    | m_axi     | 1    |      |        |              |      |         |                  |
+|   linebuffer_U    | ram_1p array |           | 1    |      |        | linebuffer   | auto | 1       | 8, 512, 1        |
+|   linebuffer_1_U  | ram_1p array |           | 1    |      |        | linebuffer_1 | auto | 1       | 8, 512, 1        |
+|   linebuffer_2_U  | ram_1p array |           | 1    |      |        | linebuffer_2 | auto | 1       | 8, 512, 1        |
++-------------------+--------------+-----------+------+------+--------+--------------+------+---------+------------------+
+
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+------------------------------------------------+-----------------------------------+
+| Type            | Options                                        | Location                          |
++-----------------+------------------------------------------------+-----------------------------------+
+| interface       | m_axi port=image_in offset=slave bundle=gmem0  | sobel.cpp:10 in sobel, image_in   |
+| interface       | m_axi port=image_out offset=slave bundle=gmem1 | sobel.cpp:11 in sobel, image_out  |
+| interface       | s_axilite port=image_in bundle=control         | sobel.cpp:13 in sobel, image_in   |
+| interface       | s_axilite port=image_out bundle=control        | sobel.cpp:14 in sobel, image_out  |
+| interface       | s_axilite port=return bundle=control           | sobel.cpp:15 in sobel, return     |
+| array_partition | variable=linebuffer complete dim=1             | sobel.cpp:21 in sobel, linebuffer |
+| array_partition | variable=window complete dim=0                 | sobel.cpp:27 in sobel, window     |
+| pipeline        | II=1                                           | sobel.cpp:38 in sobel             |
+| pipeline        | II=1                                           | sobel.cpp:49 in sobel             |
+| pipeline        | II=1                                           | sobel.cpp:65 in sobel             |
+| pipeline        | II=1                                           | sobel.cpp:79 in sobel             |
+| pipeline        | II=1                                           | sobel.cpp:141 in sobel            |
++-----------------+------------------------------------------------+-----------------------------------+
+
+

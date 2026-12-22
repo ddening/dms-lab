@@ -1,0 +1,449 @@
+
+
+================================================================
+== Vitis HLS Report for 'sobel_Pipeline_VITIS_LOOP_57_5'
+================================================================
+* Date:           Thu Dec 17 22:50:36 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        sobel_hls
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.431 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |      529|      529|  1.762 us|  1.762 us|  513|  513|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                   |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |     Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_57_5  |      527|      527|        17|          1|          1|   512|       yes|
+        +-------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 17
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 17
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 17, States = { 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 9 
+9 --> 10 
+10 --> 11 
+11 --> 12 
+12 --> 13 
+13 --> 14 
+14 --> 15 
+15 --> 16 
+16 --> 17 
+17 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 2.24>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%phi_urem = alloca i32 1"   --->   Operation 20 'alloca' 'phi_urem' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 21 [1/1] (0.00ns)   --->   "%x = alloca i32 1" [sobel.cpp:57]   --->   Operation 21 'alloca' 'x' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 22 [1/1] (0.00ns)   --->   "%zext_ln57_read = read i18 @_ssdm_op_Read.ap_auto.i18, i18 %zext_ln57"   --->   Operation 22 'read' 'zext_ln57_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 23 [1/1] (0.00ns)   --->   "%image_out_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %image_out"   --->   Operation 23 'read' 'image_out_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 24 [1/1] (0.00ns)   --->   "%zext_ln57_cast = zext i18 %zext_ln57_read"   --->   Operation 24 'zext' 'zext_ln57_cast' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 25 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i8 %gmem1, void @empty_0, i32 0, i32 0, void @empty_1, i32 0, i32 0, void @empty_3, void @empty_7, void @empty_1, i32 16, i32 16, i32 16, i32 16, void @empty_1, void @empty_1, i32 4294967295, i32 0, i32 0"   --->   Operation 25 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 26 [1/1] (0.38ns)   --->   "%store_ln57 = store i10 0, i10 %x" [sobel.cpp:57]   --->   Operation 26 'store' 'store_ln57' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 27 [1/1] (0.38ns)   --->   "%store_ln0 = store i10 0, i10 %phi_urem"   --->   Operation 27 'store' 'store_ln0' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 28 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.body30"   --->   Operation 28 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 29 [1/1] (0.00ns)   --->   "%x_2 = load i10 %x" [sobel.cpp:57]   --->   Operation 29 'load' 'x_2' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 30 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i8 %gmem1"   --->   Operation 30 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 31 [1/1] (0.72ns)   --->   "%icmp_ln57 = icmp_eq  i10 %x_2, i10 512" [sobel.cpp:57]   --->   Operation 31 'icmp' 'icmp_ln57' <Predicate = true> <Delay = 0.72> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 32 [1/1] (0.72ns)   --->   "%add_ln57 = add i10 %x_2, i10 1" [sobel.cpp:57]   --->   Operation 32 'add' 'add_ln57' <Predicate = true> <Delay = 0.72> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 33 [1/1] (0.00ns)   --->   "%br_ln57 = br i1 %icmp_ln57, void %for.body30.split, void %for.end129.exitStub" [sobel.cpp:57]   --->   Operation 33 'br' 'br_ln57' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 34 [1/1] (0.00ns)   --->   "%zext_ln57_1 = zext i10 %x_2" [sobel.cpp:57]   --->   Operation 34 'zext' 'zext_ln57_1' <Predicate = (!icmp_ln57)> <Delay = 0.00>
+ST_1 : Operation 35 [1/1] (0.00ns)   --->   "%trunc_ln57 = trunc i10 %x_2" [sobel.cpp:57]   --->   Operation 35 'trunc' 'trunc_ln57' <Predicate = (!icmp_ln57)> <Delay = 0.00>
+ST_1 : Operation 36 [1/1] (0.00ns)   --->   "%zext_ln57_3 = zext i9 %trunc_ln57" [sobel.cpp:57]   --->   Operation 36 'zext' 'zext_ln57_3' <Predicate = (!icmp_ln57)> <Delay = 0.00>
+ST_1 : Operation 37 [1/1] (1.86ns)   --->   "%mul_ln57 = mul i19 %zext_ln57_3, i19 683" [sobel.cpp:57]   --->   Operation 37 'mul' 'mul_ln57' <Predicate = (!icmp_ln57)> <Delay = 1.86> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.86> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 38 [1/1] (0.00ns)   --->   "%tmp_8 = partselect i8 @_ssdm_op_PartSelect.i8.i19.i32.i32, i19 %mul_ln57, i32 11, i32 18" [sobel.cpp:57]   --->   Operation 38 'partselect' 'tmp_8' <Predicate = (!icmp_ln57)> <Delay = 0.00>
+ST_1 : Operation 39 [1/1] (0.71ns)   --->   "%icmp_ln9 = icmp_eq  i9 %trunc_ln57, i9 511" [sobel.cpp:9]   --->   Operation 39 'icmp' 'icmp_ln9' <Predicate = (!icmp_ln57)> <Delay = 0.71> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 40 [1/1] (0.71ns)   --->   "%icmp_ln9_1 = icmp_eq  i9 %trunc_ln57, i9 0" [sobel.cpp:9]   --->   Operation 40 'icmp' 'icmp_ln9_1' <Predicate = (!icmp_ln57)> <Delay = 0.71> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 41 [1/1] (0.12ns)   --->   "%or_ln9 = or i1 %icmp_ln9_1, i1 %icmp_ln9" [sobel.cpp:9]   --->   Operation 41 'or' 'or_ln9' <Predicate = (!icmp_ln57)> <Delay = 0.12> <CoreInst = "LogicGate">   --->   Core 74 'LogicGate' <Latency = 0> <II = 1> <Delay = 0.12> <FuncUnit> <Opcode : 'and' 'or' 'xor'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 42 [1/1] (0.00ns)   --->   "%br_ln9 = br i1 %or_ln9, void %if.else, void %if.then" [sobel.cpp:9]   --->   Operation 42 'br' 'br_ln9' <Predicate = (!icmp_ln57)> <Delay = 0.00>
+ST_1 : Operation 43 [1/1] (0.72ns)   --->   "%add_ln69 = add i10 %x_2, i10 1023" [sobel.cpp:69]   --->   Operation 43 'add' 'add_ln69' <Predicate = (!icmp_ln57 & !or_ln9)> <Delay = 0.72> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 44 [1/1] (0.00ns) (grouped into TernaryAdder)   --->   "%add_ln85 = add i64 %zext_ln57_1, i64 %image_out_read" [sobel.cpp:85]   --->   Operation 44 'add' 'add_ln85' <Predicate = (!icmp_ln57 & !or_ln9)> <Delay = 0.00> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+ST_1 : Operation 45 [1/1] (0.84ns) (root node of TernaryAdder)   --->   "%add_ln85_1 = add i64 %add_ln85, i64 %zext_ln57_cast" [sobel.cpp:85]   --->   Operation 45 'add' 'add_ln85_1' <Predicate = (!icmp_ln57 & !or_ln9)> <Delay = 0.84> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+ST_1 : Operation 46 [1/1] (0.00ns)   --->   "%gmem1_addr_1 = getelementptr i8 %gmem1, i64 %add_ln85_1" [sobel.cpp:85]   --->   Operation 46 'getelementptr' 'gmem1_addr_1' <Predicate = (!icmp_ln57 & !or_ln9)> <Delay = 0.00>
+ST_1 : Operation 47 [1/1] (0.00ns) (grouped into TernaryAdder)   --->   "%add_ln64 = add i64 %zext_ln57_1, i64 %image_out_read" [sobel.cpp:64]   --->   Operation 47 'add' 'add_ln64' <Predicate = (!icmp_ln57 & or_ln9)> <Delay = 0.00> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+ST_1 : Operation 48 [1/1] (0.84ns) (root node of TernaryAdder)   --->   "%add_ln64_1 = add i64 %add_ln64, i64 %zext_ln57_cast" [sobel.cpp:64]   --->   Operation 48 'add' 'add_ln64_1' <Predicate = (!icmp_ln57 & or_ln9)> <Delay = 0.84> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+ST_1 : Operation 49 [1/1] (0.00ns)   --->   "%gmem1_addr = getelementptr i8 %gmem1, i64 %add_ln64_1" [sobel.cpp:64]   --->   Operation 49 'getelementptr' 'gmem1_addr' <Predicate = (!icmp_ln57 & or_ln9)> <Delay = 0.00>
+ST_1 : Operation 50 [1/1] (0.38ns)   --->   "%store_ln57 = store i10 %add_ln57, i10 %x" [sobel.cpp:57]   --->   Operation 50 'store' 'store_ln57' <Predicate = (!icmp_ln57)> <Delay = 0.38>
+
+State 2 <SV = 1> <Delay = 2.15>
+ST_2 : Operation 51 [1/1] (0.00ns)   --->   "%sext_ln69 = sext i10 %add_ln69" [sobel.cpp:69]   --->   Operation 51 'sext' 'sext_ln69' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_2 : Operation 52 [1/1] (0.00ns)   --->   "%zext_ln69_1 = zext i64 %sext_ln69" [sobel.cpp:69]   --->   Operation 52 'zext' 'zext_ln69_1' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_2 : Operation 53 [5/5] (2.15ns)   --->   "%mul_ln69 = mul i129 %zext_ln69_1, i129 24595658764946068822" [sobel.cpp:69]   --->   Operation 53 'mul' 'mul_ln69' <Predicate = (!or_ln9)> <Delay = 2.15> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.15> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 54 [1/1] (0.00ns)   --->   "%zext_ln70_4 = zext i10 %add_ln57" [sobel.cpp:70]   --->   Operation 54 'zext' 'zext_ln70_4' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_2 : Operation 55 [1/1] (1.87ns)   --->   "%mul_ln70 = mul i21 %zext_ln70_4, i21 1366" [sobel.cpp:70]   --->   Operation 55 'mul' 'mul_ln70' <Predicate = (!or_ln9)> <Delay = 1.87> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.87> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 56 [1/1] (0.00ns)   --->   "%tmp_10 = partselect i9 @_ssdm_op_PartSelect.i9.i21.i32.i32, i21 %mul_ln70, i32 12, i32 20" [sobel.cpp:70]   --->   Operation 56 'partselect' 'tmp_10' <Predicate = (!or_ln9)> <Delay = 0.00>
+
+State 3 <SV = 2> <Delay = 2.15>
+ST_3 : Operation 57 [4/5] (2.15ns)   --->   "%mul_ln69 = mul i129 %zext_ln69_1, i129 24595658764946068822" [sobel.cpp:69]   --->   Operation 57 'mul' 'mul_ln69' <Predicate = (!or_ln9)> <Delay = 2.15> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.15> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 4 <SV = 3> <Delay = 2.15>
+ST_4 : Operation 58 [3/5] (2.15ns)   --->   "%mul_ln69 = mul i129 %zext_ln69_1, i129 24595658764946068822" [sobel.cpp:69]   --->   Operation 58 'mul' 'mul_ln69' <Predicate = (!or_ln9)> <Delay = 2.15> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.15> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 5 <SV = 4> <Delay = 2.15>
+ST_5 : Operation 59 [2/5] (2.15ns)   --->   "%mul_ln69 = mul i129 %zext_ln69_1, i129 24595658764946068822" [sobel.cpp:69]   --->   Operation 59 'mul' 'mul_ln69' <Predicate = (!or_ln9)> <Delay = 2.15> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.15> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 6 <SV = 5> <Delay = 2.15>
+ST_6 : Operation 60 [1/1] (0.00ns)   --->   "%phi_urem_load = load i10 %phi_urem" [sobel.cpp:57]   --->   Operation 60 'load' 'phi_urem_load' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 61 [1/1] (0.00ns)   --->   "%trunc_ln57_1 = trunc i10 %phi_urem_load" [sobel.cpp:57]   --->   Operation 61 'trunc' 'trunc_ln57_1' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 62 [1/5] (2.15ns)   --->   "%mul_ln69 = mul i129 %zext_ln69_1, i129 24595658764946068822" [sobel.cpp:69]   --->   Operation 62 'mul' 'mul_ln69' <Predicate = (!or_ln9)> <Delay = 2.15> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 2.15> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 63 [1/1] (0.00ns)   --->   "%tmp_9 = partselect i63 @_ssdm_op_PartSelect.i63.i129.i32.i32, i129 %mul_ln69, i32 66, i32 128" [sobel.cpp:69]   --->   Operation 63 'partselect' 'tmp_9' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_6 : Operation 64 [1/1] (0.00ns)   --->   "%phi_urem_load_1 = load i10 %phi_urem" [sobel.cpp:57]   --->   Operation 64 'load' 'phi_urem_load_1' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 65 [1/1] (0.72ns)   --->   "%add_ln57_1 = add i10 %phi_urem_load_1, i10 1" [sobel.cpp:57]   --->   Operation 65 'add' 'add_ln57_1' <Predicate = true> <Delay = 0.72> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 66 [1/1] (0.72ns)   --->   "%icmp_ln57_1 = icmp_eq  i10 %phi_urem_load_1, i10 2" [sobel.cpp:57]   --->   Operation 66 'icmp' 'icmp_ln57_1' <Predicate = true> <Delay = 0.72> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_6 : Operation 67 [1/1] (0.30ns)   --->   "%select_ln57 = select i1 %icmp_ln57_1, i10 0, i10 %add_ln57_1" [sobel.cpp:57]   --->   Operation 67 'select' 'select_ln57' <Predicate = true> <Delay = 0.30> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.30> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_6 : Operation 68 [1/1] (0.38ns)   --->   "%store_ln57 = store i10 %select_ln57, i10 %phi_urem" [sobel.cpp:57]   --->   Operation 68 'store' 'store_ln57' <Predicate = true> <Delay = 0.38>
+ST_6 : Operation 69 [1/1] (0.00ns)   --->   "%br_ln57 = br void %for.body30" [sobel.cpp:57]   --->   Operation 69 'br' 'br_ln57' <Predicate = true> <Delay = 0.00>
+
+State 7 <SV = 6> <Delay = 0.62>
+ST_7 : Operation 70 [1/1] (0.00ns)   --->   "%zext_ln69_6 = zext i63 %tmp_9" [sobel.cpp:69]   --->   Operation 70 'zext' 'zext_ln69_6' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_7 : Operation 71 [1/1] (0.00ns)   --->   "%linebuffer_addr = getelementptr i8 %linebuffer, i64 0, i64 %zext_ln69_6" [sobel.cpp:69]   --->   Operation 71 'getelementptr' 'linebuffer_addr' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.00>
+ST_7 : Operation 72 [1/1] (0.00ns)   --->   "%linebuffer_1_addr = getelementptr i8 %linebuffer_1, i64 0, i64 %zext_ln69_6" [sobel.cpp:69]   --->   Operation 72 'getelementptr' 'linebuffer_1_addr' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.00>
+ST_7 : Operation 73 [1/1] (0.00ns)   --->   "%linebuffer_2_addr = getelementptr i8 %linebuffer_2, i64 0, i64 %zext_ln69_6" [sobel.cpp:69]   --->   Operation 73 'getelementptr' 'linebuffer_2_addr' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.00>
+ST_7 : Operation 74 [2/2] (0.62ns)   --->   "%linebuffer_load = load i8 %linebuffer_addr" [sobel.cpp:69]   --->   Operation 74 'load' 'linebuffer_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_7 : Operation 75 [2/2] (0.62ns)   --->   "%linebuffer_1_load = load i8 %linebuffer_1_addr" [sobel.cpp:69]   --->   Operation 75 'load' 'linebuffer_1_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_7 : Operation 76 [2/2] (0.62ns)   --->   "%linebuffer_2_load = load i8 %linebuffer_2_addr" [sobel.cpp:69]   --->   Operation 76 'load' 'linebuffer_2_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_7 : Operation 77 [1/1] (0.00ns)   --->   "%linebuffer_6_addr = getelementptr i8 %linebuffer_6, i64 0, i64 %zext_ln69_6" [sobel.cpp:69]   --->   Operation 77 'getelementptr' 'linebuffer_6_addr' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.00>
+ST_7 : Operation 78 [1/1] (0.00ns)   --->   "%linebuffer_7_addr = getelementptr i8 %linebuffer_7, i64 0, i64 %zext_ln69_6" [sobel.cpp:69]   --->   Operation 78 'getelementptr' 'linebuffer_7_addr' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.00>
+ST_7 : Operation 79 [1/1] (0.00ns)   --->   "%linebuffer_8_addr = getelementptr i8 %linebuffer_8, i64 0, i64 %zext_ln69_6" [sobel.cpp:69]   --->   Operation 79 'getelementptr' 'linebuffer_8_addr' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.00>
+ST_7 : Operation 80 [2/2] (0.62ns)   --->   "%linebuffer_6_load = load i8 %linebuffer_6_addr" [sobel.cpp:69]   --->   Operation 80 'load' 'linebuffer_6_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_7 : Operation 81 [2/2] (0.62ns)   --->   "%linebuffer_7_load = load i8 %linebuffer_7_addr" [sobel.cpp:69]   --->   Operation 81 'load' 'linebuffer_7_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_7 : Operation 82 [2/2] (0.62ns)   --->   "%linebuffer_8_load = load i8 %linebuffer_8_addr" [sobel.cpp:69]   --->   Operation 82 'load' 'linebuffer_8_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+
+State 8 <SV = 7> <Delay = 1.01>
+ST_8 : Operation 83 [1/1] (0.00ns)   --->   "%specpipeline_ln57 = specpipeline void @_ssdm_op_SpecPipeline, i32 4294967295, i32 0, i32 0, i32 0, void @empty_1" [sobel.cpp:57]   --->   Operation 83 'specpipeline' 'specpipeline_ln57' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 84 [1/1] (0.00ns)   --->   "%speclooptripcount_ln57 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 512, i64 512, i64 512" [sobel.cpp:57]   --->   Operation 84 'speclooptripcount' 'speclooptripcount_ln57' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 85 [1/1] (0.00ns)   --->   "%specloopname_ln57 = specloopname void @_ssdm_op_SpecLoopName, void @empty_10" [sobel.cpp:57]   --->   Operation 85 'specloopname' 'specloopname_ln57' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 86 [1/1] (0.00ns)   --->   "%zext_ln57_2 = zext i8 %tmp_8" [sobel.cpp:57]   --->   Operation 86 'zext' 'zext_ln57_2' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 87 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_load = load i8 %linebuffer_addr" [sobel.cpp:69]   --->   Operation 87 'load' 'linebuffer_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 88 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_1_load = load i8 %linebuffer_1_addr" [sobel.cpp:69]   --->   Operation 88 'load' 'linebuffer_1_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 89 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_2_load = load i8 %linebuffer_2_addr" [sobel.cpp:69]   --->   Operation 89 'load' 'linebuffer_2_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 90 [1/1] (0.38ns)   --->   "%tmp = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.3i8.i8.i2, i2 1, i8 %linebuffer_load, i2 2, i8 %linebuffer_1_load, i2 0, i8 %linebuffer_2_load, i8 0, i2 %trunc_ln57_1" [sobel.cpp:69]   --->   Operation 90 'sparsemux' 'tmp' <Predicate = (!or_ln9)> <Delay = 0.38> <CoreInst = "OneHotSparseMux_HasDef">   --->   Core 162 'OneHotSparseMux_HasDef' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 91 [1/1] (0.00ns)   --->   "%linebuffer_3_addr = getelementptr i8 %linebuffer_3, i64 0, i64 %zext_ln69_6" [sobel.cpp:69]   --->   Operation 91 'getelementptr' 'linebuffer_3_addr' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.00>
+ST_8 : Operation 92 [1/1] (0.00ns)   --->   "%linebuffer_4_addr = getelementptr i8 %linebuffer_4, i64 0, i64 %zext_ln69_6" [sobel.cpp:69]   --->   Operation 92 'getelementptr' 'linebuffer_4_addr' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.00>
+ST_8 : Operation 93 [1/1] (0.00ns)   --->   "%linebuffer_5_addr = getelementptr i8 %linebuffer_5, i64 0, i64 %zext_ln69_6" [sobel.cpp:69]   --->   Operation 93 'getelementptr' 'linebuffer_5_addr' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.00>
+ST_8 : Operation 94 [2/2] (0.62ns)   --->   "%linebuffer_3_load = load i8 %linebuffer_3_addr" [sobel.cpp:69]   --->   Operation 94 'load' 'linebuffer_3_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 95 [2/2] (0.62ns)   --->   "%linebuffer_4_load = load i8 %linebuffer_4_addr" [sobel.cpp:69]   --->   Operation 95 'load' 'linebuffer_4_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 96 [2/2] (0.62ns)   --->   "%linebuffer_5_load = load i8 %linebuffer_5_addr" [sobel.cpp:69]   --->   Operation 96 'load' 'linebuffer_5_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 97 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_6_load = load i8 %linebuffer_6_addr" [sobel.cpp:69]   --->   Operation 97 'load' 'linebuffer_6_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 98 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_7_load = load i8 %linebuffer_7_addr" [sobel.cpp:69]   --->   Operation 98 'load' 'linebuffer_7_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 99 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_8_load = load i8 %linebuffer_8_addr" [sobel.cpp:69]   --->   Operation 99 'load' 'linebuffer_8_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 100 [1/1] (0.38ns)   --->   "%tmp_2 = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.3i8.i8.i2, i2 1, i8 %linebuffer_6_load, i2 2, i8 %linebuffer_7_load, i2 0, i8 %linebuffer_8_load, i8 0, i2 %trunc_ln57_1" [sobel.cpp:69]   --->   Operation 100 'sparsemux' 'tmp_2' <Predicate = (!or_ln9)> <Delay = 0.38> <CoreInst = "OneHotSparseMux_HasDef">   --->   Core 162 'OneHotSparseMux_HasDef' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_8 : Operation 101 [1/1] (0.00ns)   --->   "%zext_ln70_1 = zext i9 %tmp_10" [sobel.cpp:70]   --->   Operation 101 'zext' 'zext_ln70_1' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_8 : Operation 102 [1/1] (0.00ns)   --->   "%linebuffer_addr_1 = getelementptr i8 %linebuffer, i64 0, i64 %zext_ln70_1" [sobel.cpp:70]   --->   Operation 102 'getelementptr' 'linebuffer_addr_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.00>
+ST_8 : Operation 103 [1/1] (0.00ns)   --->   "%linebuffer_1_addr_1 = getelementptr i8 %linebuffer_1, i64 0, i64 %zext_ln70_1" [sobel.cpp:70]   --->   Operation 103 'getelementptr' 'linebuffer_1_addr_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.00>
+ST_8 : Operation 104 [1/1] (0.00ns)   --->   "%linebuffer_2_addr_1 = getelementptr i8 %linebuffer_2, i64 0, i64 %zext_ln70_1" [sobel.cpp:70]   --->   Operation 104 'getelementptr' 'linebuffer_2_addr_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.00>
+ST_8 : Operation 105 [2/2] (0.62ns)   --->   "%linebuffer_load_1 = load i8 %linebuffer_addr_1" [sobel.cpp:70]   --->   Operation 105 'load' 'linebuffer_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 106 [2/2] (0.62ns)   --->   "%linebuffer_1_load_1 = load i8 %linebuffer_1_addr_1" [sobel.cpp:70]   --->   Operation 106 'load' 'linebuffer_1_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 107 [2/2] (0.62ns)   --->   "%linebuffer_2_load_1 = load i8 %linebuffer_2_addr_1" [sobel.cpp:70]   --->   Operation 107 'load' 'linebuffer_2_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 108 [1/1] (0.00ns)   --->   "%linebuffer_3_addr_1 = getelementptr i8 %linebuffer_3, i64 0, i64 %zext_ln70_1" [sobel.cpp:70]   --->   Operation 108 'getelementptr' 'linebuffer_3_addr_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.00>
+ST_8 : Operation 109 [1/1] (0.00ns)   --->   "%linebuffer_4_addr_1 = getelementptr i8 %linebuffer_4, i64 0, i64 %zext_ln70_1" [sobel.cpp:70]   --->   Operation 109 'getelementptr' 'linebuffer_4_addr_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.00>
+ST_8 : Operation 110 [1/1] (0.00ns)   --->   "%linebuffer_5_addr_1 = getelementptr i8 %linebuffer_5, i64 0, i64 %zext_ln70_1" [sobel.cpp:70]   --->   Operation 110 'getelementptr' 'linebuffer_5_addr_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.00>
+ST_8 : Operation 111 [2/2] (0.62ns)   --->   "%linebuffer_3_load_1 = load i8 %linebuffer_3_addr_1" [sobel.cpp:70]   --->   Operation 111 'load' 'linebuffer_3_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 112 [2/2] (0.62ns)   --->   "%linebuffer_4_load_1 = load i8 %linebuffer_4_addr_1" [sobel.cpp:70]   --->   Operation 112 'load' 'linebuffer_4_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 113 [2/2] (0.62ns)   --->   "%linebuffer_5_load_1 = load i8 %linebuffer_5_addr_1" [sobel.cpp:70]   --->   Operation 113 'load' 'linebuffer_5_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 114 [1/1] (0.00ns)   --->   "%linebuffer_6_addr_1 = getelementptr i8 %linebuffer_6, i64 0, i64 %zext_ln70_1" [sobel.cpp:70]   --->   Operation 114 'getelementptr' 'linebuffer_6_addr_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.00>
+ST_8 : Operation 115 [1/1] (0.00ns)   --->   "%linebuffer_7_addr_1 = getelementptr i8 %linebuffer_7, i64 0, i64 %zext_ln70_1" [sobel.cpp:70]   --->   Operation 115 'getelementptr' 'linebuffer_7_addr_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.00>
+ST_8 : Operation 116 [1/1] (0.00ns)   --->   "%linebuffer_8_addr_1 = getelementptr i8 %linebuffer_8, i64 0, i64 %zext_ln70_1" [sobel.cpp:70]   --->   Operation 116 'getelementptr' 'linebuffer_8_addr_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.00>
+ST_8 : Operation 117 [2/2] (0.62ns)   --->   "%linebuffer_6_load_1 = load i8 %linebuffer_6_addr_1" [sobel.cpp:70]   --->   Operation 117 'load' 'linebuffer_6_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 118 [2/2] (0.62ns)   --->   "%linebuffer_7_load_1 = load i8 %linebuffer_7_addr_1" [sobel.cpp:70]   --->   Operation 118 'load' 'linebuffer_7_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 119 [2/2] (0.62ns)   --->   "%linebuffer_8_load_1 = load i8 %linebuffer_8_addr_1" [sobel.cpp:70]   --->   Operation 119 'load' 'linebuffer_8_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 120 [1/1] (0.00ns)   --->   "%linebuffer_addr_2 = getelementptr i8 %linebuffer, i64 0, i64 %zext_ln57_2" [sobel.cpp:73]   --->   Operation 120 'getelementptr' 'linebuffer_addr_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.00>
+ST_8 : Operation 121 [1/1] (0.00ns)   --->   "%linebuffer_1_addr_2 = getelementptr i8 %linebuffer_1, i64 0, i64 %zext_ln57_2" [sobel.cpp:73]   --->   Operation 121 'getelementptr' 'linebuffer_1_addr_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.00>
+ST_8 : Operation 122 [1/1] (0.00ns)   --->   "%linebuffer_2_addr_2 = getelementptr i8 %linebuffer_2, i64 0, i64 %zext_ln57_2" [sobel.cpp:73]   --->   Operation 122 'getelementptr' 'linebuffer_2_addr_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.00>
+ST_8 : Operation 123 [2/2] (0.62ns)   --->   "%linebuffer_load_2 = load i8 %linebuffer_addr_2" [sobel.cpp:73]   --->   Operation 123 'load' 'linebuffer_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 124 [2/2] (0.62ns)   --->   "%linebuffer_1_load_2 = load i8 %linebuffer_1_addr_2" [sobel.cpp:73]   --->   Operation 124 'load' 'linebuffer_1_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 125 [2/2] (0.62ns)   --->   "%linebuffer_2_load_2 = load i8 %linebuffer_2_addr_2" [sobel.cpp:73]   --->   Operation 125 'load' 'linebuffer_2_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 126 [1/1] (0.00ns)   --->   "%linebuffer_6_addr_2 = getelementptr i8 %linebuffer_6, i64 0, i64 %zext_ln57_2" [sobel.cpp:74]   --->   Operation 126 'getelementptr' 'linebuffer_6_addr_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.00>
+ST_8 : Operation 127 [1/1] (0.00ns)   --->   "%linebuffer_7_addr_2 = getelementptr i8 %linebuffer_7, i64 0, i64 %zext_ln57_2" [sobel.cpp:74]   --->   Operation 127 'getelementptr' 'linebuffer_7_addr_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.00>
+ST_8 : Operation 128 [1/1] (0.00ns)   --->   "%linebuffer_8_addr_2 = getelementptr i8 %linebuffer_8, i64 0, i64 %zext_ln57_2" [sobel.cpp:74]   --->   Operation 128 'getelementptr' 'linebuffer_8_addr_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.00>
+ST_8 : Operation 129 [2/2] (0.62ns)   --->   "%linebuffer_6_load_2 = load i8 %linebuffer_6_addr_2" [sobel.cpp:74]   --->   Operation 129 'load' 'linebuffer_6_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 130 [2/2] (0.62ns)   --->   "%linebuffer_7_load_2 = load i8 %linebuffer_7_addr_2" [sobel.cpp:74]   --->   Operation 130 'load' 'linebuffer_7_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_8 : Operation 131 [2/2] (0.62ns)   --->   "%linebuffer_8_load_2 = load i8 %linebuffer_8_addr_2" [sobel.cpp:74]   --->   Operation 131 'load' 'linebuffer_8_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+
+State 9 <SV = 8> <Delay = 1.81>
+ST_9 : Operation 132 [1/1] (0.00ns)   --->   "%zext_ln69 = zext i8 %tmp" [sobel.cpp:69]   --->   Operation 132 'zext' 'zext_ln69' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_9 : Operation 133 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_3_load = load i8 %linebuffer_3_addr" [sobel.cpp:69]   --->   Operation 133 'load' 'linebuffer_3_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 134 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_4_load = load i8 %linebuffer_4_addr" [sobel.cpp:69]   --->   Operation 134 'load' 'linebuffer_4_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 135 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_5_load = load i8 %linebuffer_5_addr" [sobel.cpp:69]   --->   Operation 135 'load' 'linebuffer_5_load' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 136 [1/1] (0.38ns)   --->   "%tmp_1 = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.3i8.i8.i2, i2 1, i8 %linebuffer_3_load, i2 2, i8 %linebuffer_4_load, i2 0, i8 %linebuffer_5_load, i8 0, i2 %trunc_ln57_1" [sobel.cpp:69]   --->   Operation 136 'sparsemux' 'tmp_1' <Predicate = (!or_ln9)> <Delay = 0.38> <CoreInst = "OneHotSparseMux_HasDef">   --->   Core 162 'OneHotSparseMux_HasDef' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 137 [1/1] (0.00ns)   --->   "%zext_ln69_2 = zext i8 %tmp_2" [sobel.cpp:69]   --->   Operation 137 'zext' 'zext_ln69_2' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_9 : Operation 138 [1/1] (0.00ns)   --->   "%shl_ln = bitconcatenate i9 @_ssdm_op_BitConcatenate.i9.i8.i1, i8 %tmp_1, i1 0" [sobel.cpp:69]   --->   Operation 138 'bitconcatenate' 'shl_ln' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_9 : Operation 139 [1/1] (0.00ns)   --->   "%zext_ln70 = zext i9 %shl_ln" [sobel.cpp:70]   --->   Operation 139 'zext' 'zext_ln70' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_9 : Operation 140 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_load_1 = load i8 %linebuffer_addr_1" [sobel.cpp:70]   --->   Operation 140 'load' 'linebuffer_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 141 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_1_load_1 = load i8 %linebuffer_1_addr_1" [sobel.cpp:70]   --->   Operation 141 'load' 'linebuffer_1_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 142 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_2_load_1 = load i8 %linebuffer_2_addr_1" [sobel.cpp:70]   --->   Operation 142 'load' 'linebuffer_2_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 143 [1/1] (0.38ns)   --->   "%tmp_3 = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.3i8.i8.i2, i2 2, i8 %linebuffer_load_1, i2 0, i8 %linebuffer_1_load_1, i2 1, i8 %linebuffer_2_load_1, i8 0, i2 %trunc_ln57_1" [sobel.cpp:70]   --->   Operation 143 'sparsemux' 'tmp_3' <Predicate = (!or_ln9)> <Delay = 0.38> <CoreInst = "OneHotSparseMux_HasDef">   --->   Core 162 'OneHotSparseMux_HasDef' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 144 [1/1] (0.00ns)   --->   "%zext_ln70_2 = zext i8 %tmp_3" [sobel.cpp:70]   --->   Operation 144 'zext' 'zext_ln70_2' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_9 : Operation 145 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_3_load_1 = load i8 %linebuffer_3_addr_1" [sobel.cpp:70]   --->   Operation 145 'load' 'linebuffer_3_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 146 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_4_load_1 = load i8 %linebuffer_4_addr_1" [sobel.cpp:70]   --->   Operation 146 'load' 'linebuffer_4_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 147 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_5_load_1 = load i8 %linebuffer_5_addr_1" [sobel.cpp:70]   --->   Operation 147 'load' 'linebuffer_5_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 148 [1/1] (0.38ns)   --->   "%tmp_4 = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.3i8.i8.i2, i2 2, i8 %linebuffer_3_load_1, i2 0, i8 %linebuffer_4_load_1, i2 1, i8 %linebuffer_5_load_1, i8 0, i2 %trunc_ln57_1" [sobel.cpp:70]   --->   Operation 148 'sparsemux' 'tmp_4' <Predicate = (!or_ln9)> <Delay = 0.38> <CoreInst = "OneHotSparseMux_HasDef">   --->   Core 162 'OneHotSparseMux_HasDef' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 149 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_6_load_1 = load i8 %linebuffer_6_addr_1" [sobel.cpp:70]   --->   Operation 149 'load' 'linebuffer_6_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 150 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_7_load_1 = load i8 %linebuffer_7_addr_1" [sobel.cpp:70]   --->   Operation 150 'load' 'linebuffer_7_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 151 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_8_load_1 = load i8 %linebuffer_8_addr_1" [sobel.cpp:70]   --->   Operation 151 'load' 'linebuffer_8_load_1' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 152 [1/1] (0.38ns)   --->   "%tmp_5 = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.3i8.i8.i2, i2 2, i8 %linebuffer_6_load_1, i2 0, i8 %linebuffer_7_load_1, i2 1, i8 %linebuffer_8_load_1, i8 0, i2 %trunc_ln57_1" [sobel.cpp:70]   --->   Operation 152 'sparsemux' 'tmp_5' <Predicate = (!or_ln9)> <Delay = 0.38> <CoreInst = "OneHotSparseMux_HasDef">   --->   Core 162 'OneHotSparseMux_HasDef' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 153 [1/1] (0.00ns)   --->   "%zext_ln69_3 = zext i8 %tmp_5" [sobel.cpp:69]   --->   Operation 153 'zext' 'zext_ln69_3' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_9 : Operation 154 [1/1] (0.70ns)   --->   "%add_ln69_1 = add i9 %zext_ln69, i9 %zext_ln69_2" [sobel.cpp:69]   --->   Operation 154 'add' 'add_ln69_1' <Predicate = (!or_ln9)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 155 [1/1] (0.00ns)   --->   "%zext_ln69_5 = zext i9 %add_ln69_1" [sobel.cpp:69]   --->   Operation 155 'zext' 'zext_ln69_5' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_9 : Operation 156 [1/1] (0.71ns)   --->   "%add_ln69_2 = add i10 %zext_ln69_5, i10 %zext_ln70" [sobel.cpp:69]   --->   Operation 156 'add' 'add_ln69_2' <Predicate = (!or_ln9)> <Delay = 0.71> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.71> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 157 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_load_2 = load i8 %linebuffer_addr_2" [sobel.cpp:73]   --->   Operation 157 'load' 'linebuffer_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 158 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_1_load_2 = load i8 %linebuffer_1_addr_2" [sobel.cpp:73]   --->   Operation 158 'load' 'linebuffer_1_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 159 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_2_load_2 = load i8 %linebuffer_2_addr_2" [sobel.cpp:73]   --->   Operation 159 'load' 'linebuffer_2_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 160 [1/1] (0.38ns)   --->   "%tmp_6 = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.3i8.i8.i2, i2 0, i8 %linebuffer_load_2, i2 1, i8 %linebuffer_1_load_2, i2 2, i8 %linebuffer_2_load_2, i8 0, i2 %trunc_ln57_1" [sobel.cpp:73]   --->   Operation 160 'sparsemux' 'tmp_6' <Predicate = (!or_ln9)> <Delay = 0.38> <CoreInst = "OneHotSparseMux_HasDef">   --->   Core 162 'OneHotSparseMux_HasDef' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 161 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_6_load_2 = load i8 %linebuffer_6_addr_2" [sobel.cpp:74]   --->   Operation 161 'load' 'linebuffer_6_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 162 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_7_load_2 = load i8 %linebuffer_7_addr_2" [sobel.cpp:74]   --->   Operation 162 'load' 'linebuffer_7_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 163 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_8_load_2 = load i8 %linebuffer_8_addr_2" [sobel.cpp:74]   --->   Operation 163 'load' 'linebuffer_8_load_2' <Predicate = (!or_ln9 & trunc_ln57_1 == 2)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_9 : Operation 164 [1/1] (0.38ns)   --->   "%tmp_7 = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.3i8.i8.i2, i2 0, i8 %linebuffer_6_load_2, i2 1, i8 %linebuffer_7_load_2, i2 2, i8 %linebuffer_8_load_2, i8 0, i2 %trunc_ln57_1" [sobel.cpp:74]   --->   Operation 164 'sparsemux' 'tmp_7' <Predicate = (!or_ln9)> <Delay = 0.38> <CoreInst = "OneHotSparseMux_HasDef">   --->   Core 162 'OneHotSparseMux_HasDef' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 165 [1/1] (0.70ns)   --->   "%sub_ln73 = sub i9 %zext_ln69, i9 %zext_ln69_2" [sobel.cpp:73]   --->   Operation 165 'sub' 'sub_ln73' <Predicate = (!or_ln9)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_9 : Operation 166 [1/1] (0.00ns)   --->   "%sext_ln73 = sext i9 %sub_ln73" [sobel.cpp:73]   --->   Operation 166 'sext' 'sext_ln73' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_9 : Operation 167 [1/1] (0.00ns) (grouped into TernaryAdder)   --->   "%add_ln73 = add i10 %sext_ln73, i10 %zext_ln70_2" [sobel.cpp:73]   --->   Operation 167 'add' 'add_ln73' <Predicate = (!or_ln9)> <Delay = 0.00> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+ST_9 : Operation 168 [1/1] (0.79ns) (root node of TernaryAdder)   --->   "%sub_ln74 = sub i10 %add_ln73, i10 %zext_ln69_3" [sobel.cpp:74]   --->   Operation 168 'sub' 'sub_ln74' <Predicate = (!or_ln9)> <Delay = 0.79> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+
+State 10 <SV = 9> <Delay = 2.22>
+ST_10 : Operation 169 [1/1] (0.00ns)   --->   "%zext_ln70_3 = zext i8 %tmp_3" [sobel.cpp:70]   --->   Operation 169 'zext' 'zext_ln70_3' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 170 [1/1] (0.00ns)   --->   "%shl_ln1 = bitconcatenate i9 @_ssdm_op_BitConcatenate.i9.i8.i1, i8 %tmp_4, i1 0" [sobel.cpp:70]   --->   Operation 170 'bitconcatenate' 'shl_ln1' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 171 [1/1] (0.00ns)   --->   "%zext_ln70_5 = zext i9 %shl_ln1" [sobel.cpp:70]   --->   Operation 171 'zext' 'zext_ln70_5' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 172 [1/1] (0.00ns)   --->   "%zext_ln69_4 = zext i8 %tmp_5" [sobel.cpp:69]   --->   Operation 172 'zext' 'zext_ln69_4' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 173 [1/1] (0.00ns)   --->   "%zext_ln70_6 = zext i10 %add_ln69_2" [sobel.cpp:70]   --->   Operation 173 'zext' 'zext_ln70_6' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 174 [1/1] (0.72ns)   --->   "%sub_ln70 = sub i11 %zext_ln70_6, i11 %zext_ln70_3" [sobel.cpp:70]   --->   Operation 174 'sub' 'sub_ln70' <Predicate = (!or_ln9)> <Delay = 0.72> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_10 : Operation 175 [1/1] (0.00ns) (grouped into TernaryAdder)   --->   "%sub_ln70_1 = sub i11 %sub_ln70, i11 %zext_ln70_5" [sobel.cpp:70]   --->   Operation 175 'sub' 'sub_ln70_1' <Predicate = (!or_ln9)> <Delay = 0.00> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+ST_10 : Operation 176 [1/1] (0.77ns) (root node of TernaryAdder)   --->   "%gx = sub i11 %sub_ln70_1, i11 %zext_ln69_4" [sobel.cpp:70]   --->   Operation 176 'sub' 'gx' <Predicate = (!or_ln9)> <Delay = 0.77> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+ST_10 : Operation 177 [1/1] (0.00ns)   --->   "%trunc_ln68 = trunc i11 %gx" [sobel.cpp:68]   --->   Operation 177 'trunc' 'trunc_ln68' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 178 [1/1] (0.00ns)   --->   "%shl_ln2 = bitconcatenate i9 @_ssdm_op_BitConcatenate.i9.i8.i1, i8 %tmp_6, i1 0" [sobel.cpp:73]   --->   Operation 178 'bitconcatenate' 'shl_ln2' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 179 [1/1] (0.00ns)   --->   "%zext_ln74 = zext i9 %shl_ln2" [sobel.cpp:74]   --->   Operation 179 'zext' 'zext_ln74' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 180 [1/1] (0.00ns)   --->   "%shl_ln3 = bitconcatenate i9 @_ssdm_op_BitConcatenate.i9.i8.i1, i8 %tmp_7, i1 0" [sobel.cpp:74]   --->   Operation 180 'bitconcatenate' 'shl_ln3' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 181 [1/1] (0.00ns)   --->   "%zext_ln73 = zext i9 %shl_ln3" [sobel.cpp:73]   --->   Operation 181 'zext' 'zext_ln73' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 182 [1/1] (0.00ns)   --->   "%sext_ln74 = sext i10 %sub_ln74" [sobel.cpp:74]   --->   Operation 182 'sext' 'sext_ln74' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 183 [1/1] (0.00ns) (grouped into TernaryAdder)   --->   "%add_ln74 = add i11 %sext_ln74, i11 %zext_ln74" [sobel.cpp:74]   --->   Operation 183 'add' 'add_ln74' <Predicate = (!or_ln9)> <Delay = 0.00> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+ST_10 : Operation 184 [1/1] (0.77ns) (root node of TernaryAdder)   --->   "%gy = sub i11 %add_ln74, i11 %zext_ln73" [sobel.cpp:74]   --->   Operation 184 'sub' 'gy' <Predicate = (!or_ln9)> <Delay = 0.77> <CoreInst = "TAddSub">   --->   Core 10 'TAddSub' <Latency = 0> <II = 1> <Delay = 0.42> <IPBlock> <Opcode : '' 'add' 'sub'> <InPorts = 3> <OutPorts = 1> <Sync> <CReg>
+ST_10 : Operation 185 [1/1] (0.00ns)   --->   "%trunc_ln72 = trunc i11 %gy" [sobel.cpp:72]   --->   Operation 185 'trunc' 'trunc_ln72' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 186 [1/1] (0.00ns)   --->   "%tmp_11 = bitselect i1 @_ssdm_op_BitSelect.i1.i11.i32, i11 %gx, i32 10" [sobel.cpp:76]   --->   Operation 186 'bitselect' 'tmp_11' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 187 [1/1] (0.72ns)   --->   "%sub_ln76 = sub i10 0, i10 %trunc_ln68" [sobel.cpp:76]   --->   Operation 187 'sub' 'sub_ln76' <Predicate = (!or_ln9)> <Delay = 0.72> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_10 : Operation 188 [1/1] (0.00ns)   --->   "%tmp_12 = bitselect i1 @_ssdm_op_BitSelect.i1.i11.i32, i11 %gy, i32 10" [sobel.cpp:77]   --->   Operation 188 'bitselect' 'tmp_12' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_10 : Operation 189 [1/1] (0.72ns)   --->   "%sub_ln77 = sub i10 0, i10 %trunc_ln72" [sobel.cpp:77]   --->   Operation 189 'sub' 'sub_ln77' <Predicate = (!or_ln9)> <Delay = 0.72> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_10 : Operation 190 [1/1] (0.30ns)   --->   "%abs_gy = select i1 %tmp_12, i10 %sub_ln77, i10 %trunc_ln72" [sobel.cpp:77]   --->   Operation 190 'select' 'abs_gy' <Predicate = (!or_ln9)> <Delay = 0.30> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.30> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_10 : Operation 191 [1/1] (0.00ns)   --->   "%trunc_ln77 = trunc i10 %abs_gy" [sobel.cpp:77]   --->   Operation 191 'trunc' 'trunc_ln77' <Predicate = (!or_ln9)> <Delay = 0.00>
+
+State 11 <SV = 10> <Delay = 2.43>
+ST_11 : Operation 192 [1/1] (0.30ns)   --->   "%abs_gx = select i1 %tmp_11, i10 %sub_ln76, i10 %trunc_ln68" [sobel.cpp:76]   --->   Operation 192 'select' 'abs_gx' <Predicate = (!or_ln9)> <Delay = 0.30> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.30> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_11 : Operation 193 [1/1] (0.00ns)   --->   "%trunc_ln76 = trunc i10 %abs_gx" [sobel.cpp:76]   --->   Operation 193 'trunc' 'trunc_ln76' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_11 : Operation 194 [1/1] (0.00ns)   --->   "%zext_ln76 = zext i10 %abs_gx" [sobel.cpp:76]   --->   Operation 194 'zext' 'zext_ln76' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_11 : Operation 195 [1/1] (0.00ns)   --->   "%zext_ln77 = zext i10 %abs_gy" [sobel.cpp:77]   --->   Operation 195 'zext' 'zext_ln77' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_11 : Operation 196 [1/1] (0.70ns)   --->   "%add_ln85_2 = add i8 %trunc_ln77, i8 %trunc_ln76" [sobel.cpp:85]   --->   Operation 196 'add' 'add_ln85_2' <Predicate = (!or_ln9)> <Delay = 0.70> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.70> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_11 : Operation 197 [1/1] (0.72ns)   --->   "%g = add i11 %zext_ln77, i11 %zext_ln76" [sobel.cpp:79]   --->   Operation 197 'add' 'g' <Predicate = (!or_ln9)> <Delay = 0.72> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_11 : Operation 198 [1/1] (0.00ns)   --->   "%tmp_13 = partselect i3 @_ssdm_op_PartSelect.i3.i11.i32.i32, i11 %g, i32 8, i32 10" [sobel.cpp:81]   --->   Operation 198 'partselect' 'tmp_13' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_11 : Operation 199 [1/1] (0.57ns)   --->   "%icmp_ln81 = icmp_ne  i3 %tmp_13, i3 0" [sobel.cpp:81]   --->   Operation 199 'icmp' 'icmp_ln81' <Predicate = (!or_ln9)> <Delay = 0.57> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.57> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_11 : Operation 200 [1/1] (0.30ns)   --->   "%select_ln85 = select i1 %icmp_ln81, i8 255, i8 %add_ln85_2" [sobel.cpp:85]   --->   Operation 200 'select' 'select_ln85' <Predicate = (!or_ln9)> <Delay = 0.30> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.30> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_11 : Operation 201 [1/1] (2.43ns)   --->   "%gmem1_addr_2_req = writereq i1 @_ssdm_op_WriteReq.m_axi.i8P1A, i8 %gmem1_addr_1, i64 1" [sobel.cpp:85]   --->   Operation 201 'writereq' 'gmem1_addr_2_req' <Predicate = (!or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 9> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_11 : Operation 202 [1/1] (2.43ns)   --->   "%gmem1_addr_3_req = writereq i1 @_ssdm_op_WriteReq.m_axi.i8P1A, i8 %gmem1_addr, i64 1" [sobel.cpp:64]   --->   Operation 202 'writereq' 'gmem1_addr_3_req' <Predicate = (or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 9> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 12 <SV = 11> <Delay = 2.43>
+ST_12 : Operation 203 [1/1] (2.43ns)   --->   "%write_ln85 = write void @_ssdm_op_Write.m_axi.i8P1A, i8 %gmem1_addr_1, i8 %select_ln85, i1 1" [sobel.cpp:85]   --->   Operation 203 'write' 'write_ln85' <Predicate = (!or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 5> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_12 : Operation 204 [1/1] (2.43ns)   --->   "%write_ln64 = write void @_ssdm_op_Write.m_axi.i8P1A, i8 %gmem1_addr, i8 0, i1 1" [sobel.cpp:64]   --->   Operation 204 'write' 'write_ln64' <Predicate = (or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 5> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 13 <SV = 12> <Delay = 2.43>
+ST_13 : Operation 205 [5/5] (2.43ns)   --->   "%gmem1_addr_2_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr_1" [sobel.cpp:85]   --->   Operation 205 'writeresp' 'gmem1_addr_2_resp' <Predicate = (!or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 206 [5/5] (2.43ns)   --->   "%gmem1_addr_3_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr" [sobel.cpp:64]   --->   Operation 206 'writeresp' 'gmem1_addr_3_resp' <Predicate = (or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 14 <SV = 13> <Delay = 2.43>
+ST_14 : Operation 207 [4/5] (2.43ns)   --->   "%gmem1_addr_2_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr_1" [sobel.cpp:85]   --->   Operation 207 'writeresp' 'gmem1_addr_2_resp' <Predicate = (!or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_14 : Operation 208 [4/5] (2.43ns)   --->   "%gmem1_addr_3_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr" [sobel.cpp:64]   --->   Operation 208 'writeresp' 'gmem1_addr_3_resp' <Predicate = (or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 15 <SV = 14> <Delay = 2.43>
+ST_15 : Operation 209 [3/5] (2.43ns)   --->   "%gmem1_addr_2_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr_1" [sobel.cpp:85]   --->   Operation 209 'writeresp' 'gmem1_addr_2_resp' <Predicate = (!or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_15 : Operation 210 [3/5] (2.43ns)   --->   "%gmem1_addr_3_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr" [sobel.cpp:64]   --->   Operation 210 'writeresp' 'gmem1_addr_3_resp' <Predicate = (or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+
+State 16 <SV = 15> <Delay = 2.43>
+ST_16 : Operation 211 [2/5] (2.43ns)   --->   "%gmem1_addr_2_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr_1" [sobel.cpp:85]   --->   Operation 211 'writeresp' 'gmem1_addr_2_resp' <Predicate = (!or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 212 [2/5] (2.43ns)   --->   "%gmem1_addr_3_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr" [sobel.cpp:64]   --->   Operation 212 'writeresp' 'gmem1_addr_3_resp' <Predicate = (or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_16 : Operation 217 [1/1] (0.38ns)   --->   "%ret_ln0 = ret"   --->   Operation 217 'ret' 'ret_ln0' <Predicate = (icmp_ln57)> <Delay = 0.38>
+
+State 17 <SV = 16> <Delay = 2.43>
+ST_17 : Operation 213 [1/5] (2.43ns)   --->   "%gmem1_addr_2_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr_1" [sobel.cpp:85]   --->   Operation 213 'writeresp' 'gmem1_addr_2_resp' <Predicate = (!or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 214 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc127"   --->   Operation 214 'br' 'br_ln0' <Predicate = (!or_ln9)> <Delay = 0.00>
+ST_17 : Operation 215 [1/5] (2.43ns)   --->   "%gmem1_addr_3_resp = writeresp i1 @_ssdm_op_WriteResp.m_axi.i8P1A, i8 %gmem1_addr" [sobel.cpp:64]   --->   Operation 215 'writeresp' 'gmem1_addr_3_resp' <Predicate = (or_ln9)> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_17 : Operation 216 [1/1] (0.00ns)   --->   "%br_ln65 = br void %for.inc127" [sobel.cpp:65]   --->   Operation 216 'br' 'br_ln65' <Predicate = (or_ln9)> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 3.330ns, clock uncertainty: 0.899ns.
+
+ <State 1>: 2.247ns
+The critical path consists of the following:
+	'store' operation 0 bit ('store_ln57', sobel.cpp:57) of constant 0 on local variable 'x', sobel.cpp:57 [19]  (0.387 ns)
+	'load' operation 10 bit ('x', sobel.cpp:57) on local variable 'x', sobel.cpp:57 [23]  (0.000 ns)
+	'mul' operation 19 bit ('mul_ln57', sobel.cpp:57) [36]  (1.860 ns)
+
+ <State 2>: 2.157ns
+The critical path consists of the following:
+	'mul' operation 129 bit ('mul_ln69', sobel.cpp:69) [48]  (2.157 ns)
+
+ <State 3>: 2.157ns
+The critical path consists of the following:
+	'mul' operation 129 bit ('mul_ln69', sobel.cpp:69) [48]  (2.157 ns)
+
+ <State 4>: 2.157ns
+The critical path consists of the following:
+	'mul' operation 129 bit ('mul_ln69', sobel.cpp:69) [48]  (2.157 ns)
+
+ <State 5>: 2.157ns
+The critical path consists of the following:
+	'mul' operation 129 bit ('mul_ln69', sobel.cpp:69) [48]  (2.157 ns)
+
+ <State 6>: 2.157ns
+The critical path consists of the following:
+	'mul' operation 129 bit ('mul_ln69', sobel.cpp:69) [48]  (2.157 ns)
+
+ <State 7>: 0.626ns
+The critical path consists of the following:
+	'getelementptr' operation 8 bit ('linebuffer_addr', sobel.cpp:69) [51]  (0.000 ns)
+	'load' operation 8 bit ('linebuffer_load', sobel.cpp:69) on array 'linebuffer' [54]  (0.626 ns)
+
+ <State 8>: 1.013ns
+The critical path consists of the following:
+	'load' operation 8 bit ('linebuffer_load', sobel.cpp:69) on array 'linebuffer' [54]  (0.626 ns)
+	'sparsemux' operation 8 bit ('tmp', sobel.cpp:69) [57]  (0.387 ns)
+
+ <State 9>: 1.810ns
+The critical path consists of the following:
+	'load' operation 8 bit ('linebuffer_load_1', sobel.cpp:70) on array 'linebuffer' [83]  (0.626 ns)
+	'sparsemux' operation 8 bit ('tmp_3', sobel.cpp:70) [86]  (0.387 ns)
+	'add' operation 10 bit ('add_ln73', sobel.cpp:73) [135]  (0.000 ns)
+	'sub' operation 10 bit ('sub_ln74', sobel.cpp:74) [136]  (0.797 ns)
+
+ <State 10>: 2.227ns
+The critical path consists of the following:
+	'sub' operation 11 bit ('sub_ln70', sobel.cpp:70) [111]  (0.725 ns)
+	'sub' operation 11 bit ('sub_ln70_1', sobel.cpp:70) [112]  (0.000 ns)
+	'sub' operation 11 bit ('gx', sobel.cpp:70) [113]  (0.777 ns)
+	'sub' operation 10 bit ('sub_ln76', sobel.cpp:76) [142]  (0.725 ns)
+
+ <State 11>: 2.431ns
+The critical path consists of the following:
+	bus request operation ('gmem1_addr_3_req', sobel.cpp:64) on port 'gmem1' (sobel.cpp:64) [167]  (2.431 ns)
+
+ <State 12>: 2.431ns
+The critical path consists of the following:
+	bus write operation ('write_ln64', sobel.cpp:64) on port 'gmem1' (sobel.cpp:64) [168]  (2.431 ns)
+
+ <State 13>: 2.431ns
+The critical path consists of the following:
+	bus response operation ('gmem1_addr_3_resp', sobel.cpp:64) on port 'gmem1' (sobel.cpp:64) [169]  (2.431 ns)
+
+ <State 14>: 2.431ns
+The critical path consists of the following:
+	bus response operation ('gmem1_addr_3_resp', sobel.cpp:64) on port 'gmem1' (sobel.cpp:64) [169]  (2.431 ns)
+
+ <State 15>: 2.431ns
+The critical path consists of the following:
+	bus response operation ('gmem1_addr_3_resp', sobel.cpp:64) on port 'gmem1' (sobel.cpp:64) [169]  (2.431 ns)
+
+ <State 16>: 2.431ns
+The critical path consists of the following:
+	bus response operation ('gmem1_addr_3_resp', sobel.cpp:64) on port 'gmem1' (sobel.cpp:64) [169]  (2.431 ns)
+
+ <State 17>: 2.431ns
+The critical path consists of the following:
+	bus response operation ('gmem1_addr_3_resp', sobel.cpp:64) on port 'gmem1' (sobel.cpp:64) [169]  (2.431 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+	State 9
+	State 10
+	State 11
+	State 12
+	State 13
+	State 14
+	State 15
+	State 16
+	State 17
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

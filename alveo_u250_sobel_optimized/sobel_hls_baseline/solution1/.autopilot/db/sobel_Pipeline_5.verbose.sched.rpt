@@ -1,0 +1,181 @@
+
+
+================================================================
+== Vitis HLS Report for 'sobel_Pipeline_5'
+================================================================
+* Date:           Thu Dec 17 22:50:36 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        sobel_hls
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: virtexuplus
+* Target device:  xcu250-figd2104-2L-e
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  3.33 ns|  2.247 ns|     0.90 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |      515|      515|  1.715 us|  1.715 us|  513|  513|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |          |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        | Loop Name|   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+        |- Loop 1  |      513|      513|         3|          1|          1|   512|       yes|
+        +----------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 3
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 3
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 3, States = { 1 2 3 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 2.24>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%phi_urem22 = alloca i32 1"   --->   Operation 6 'alloca' 'phi_urem22' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%loop_index = alloca i32 1"   --->   Operation 7 'alloca' 'loop_index' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.38ns)   --->   "%store_ln0 = store i10 0, i10 %loop_index"   --->   Operation 8 'store' 'store_ln0' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 9 [1/1] (0.38ns)   --->   "%store_ln0 = store i10 0, i10 %phi_urem22"   --->   Operation 9 'store' 'store_ln0' <Predicate = true> <Delay = 0.38>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%br_ln0 = br void %load-store-loop"   --->   Operation 10 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%loop_index_load = load i10 %loop_index"   --->   Operation 11 'load' 'loop_index_load' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.72ns)   --->   "%exitcond197 = icmp_eq  i10 %loop_index_load, i10 512"   --->   Operation 12 'icmp' 'exitcond197' <Predicate = true> <Delay = 0.72> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 13 [1/1] (0.72ns)   --->   "%empty = add i10 %loop_index_load, i10 1"   --->   Operation 13 'add' 'empty' <Predicate = true> <Delay = 0.72> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%br_ln0 = br i1 %exitcond197, void %load-store-loop.split, void %for.inc154.preheader.exitStub"   --->   Operation 14 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%empty_29 = trunc i10 %loop_index_load"   --->   Operation 15 'trunc' 'empty_29' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%loop_index_cast_cast = zext i9 %empty_29"   --->   Operation 16 'zext' 'loop_index_cast_cast' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (1.86ns)   --->   "%mul13 = mul i19 %loop_index_cast_cast, i19 683"   --->   Operation 17 'mul' 'mul13' <Predicate = (!exitcond197)> <Delay = 1.86> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 0> <II = 1> <Delay = 1.86> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%tmp = partselect i8 @_ssdm_op_PartSelect.i8.i19.i32.i32, i19 %mul13, i32 11, i32 18"   --->   Operation 18 'partselect' 'tmp' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.38ns)   --->   "%store_ln0 = store i10 %empty, i10 %loop_index"   --->   Operation 19 'store' 'store_ln0' <Predicate = (!exitcond197)> <Delay = 0.38>
+
+State 2 <SV = 1> <Delay = 1.41>
+ST_2 : Operation 20 [1/1] (0.00ns)   --->   "%phi_urem22_load = load i10 %phi_urem22"   --->   Operation 20 'load' 'phi_urem22_load' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%p_cast11 = zext i8 %tmp"   --->   Operation 21 'zext' 'p_cast11' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%empty_30 = trunc i10 %phi_urem22_load"   --->   Operation 22 'trunc' 'empty_30' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_2 : Operation 23 [1/1] (0.00ns)   --->   "%linebuffer_6_addr = getelementptr i8 %linebuffer_6, i64 0, i64 %p_cast11"   --->   Operation 23 'getelementptr' 'linebuffer_6_addr' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_2 : Operation 24 [1/1] (0.00ns)   --->   "%linebuffer_7_addr = getelementptr i8 %linebuffer_7, i64 0, i64 %p_cast11"   --->   Operation 24 'getelementptr' 'linebuffer_7_addr' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_2 : Operation 25 [1/1] (0.00ns)   --->   "%linebuffer_8_addr = getelementptr i8 %linebuffer_8, i64 0, i64 %p_cast11"   --->   Operation 25 'getelementptr' 'linebuffer_8_addr' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_2 : Operation 26 [2/2] (0.62ns)   --->   "%linebuffer_6_load = load i8 %linebuffer_6_addr"   --->   Operation 26 'load' 'linebuffer_6_load' <Predicate = (!exitcond197)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_2 : Operation 27 [2/2] (0.62ns)   --->   "%linebuffer_7_load = load i8 %linebuffer_7_addr"   --->   Operation 27 'load' 'linebuffer_7_load' <Predicate = (!exitcond197)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_2 : Operation 28 [2/2] (0.62ns)   --->   "%linebuffer_8_load = load i8 %linebuffer_8_addr"   --->   Operation 28 'load' 'linebuffer_8_load' <Predicate = (!exitcond197)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_2 : Operation 29 [1/1] (0.00ns)   --->   "%linebuffer_3_addr = getelementptr i8 %linebuffer_3, i64 0, i64 %p_cast11"   --->   Operation 29 'getelementptr' 'linebuffer_3_addr' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_2 : Operation 30 [1/1] (0.00ns)   --->   "%linebuffer_4_addr = getelementptr i8 %linebuffer_4, i64 0, i64 %p_cast11"   --->   Operation 30 'getelementptr' 'linebuffer_4_addr' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_2 : Operation 31 [1/1] (0.00ns)   --->   "%linebuffer_5_addr = getelementptr i8 %linebuffer_5, i64 0, i64 %p_cast11"   --->   Operation 31 'getelementptr' 'linebuffer_5_addr' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_2 : Operation 32 [1/1] (0.43ns)   --->   "%switch_ln0 = switch i2 %empty_30, void %.case.2101, i2 0, void %.case.099, i2 1, void %.case.1100"   --->   Operation 32 'switch' 'switch_ln0' <Predicate = (!exitcond197)> <Delay = 0.43>
+ST_2 : Operation 33 [1/1] (0.72ns)   --->   "%next_urem23 = add i10 %phi_urem22_load, i10 1"   --->   Operation 33 'add' 'next_urem23' <Predicate = (!exitcond197)> <Delay = 0.72> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 34 [1/1] (0.72ns)   --->   "%empty_28 = icmp_eq  i10 %phi_urem22_load, i10 2"   --->   Operation 34 'icmp' 'empty_28' <Predicate = (!exitcond197)> <Delay = 0.72> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 0.72> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_2 : Operation 35 [1/1] (0.30ns)   --->   "%idx_urem24 = select i1 %empty_28, i10 0, i10 %next_urem23"   --->   Operation 35 'select' 'idx_urem24' <Predicate = (!exitcond197)> <Delay = 0.30> <CoreInst = "Sel">   --->   Core 73 'Sel' <Latency = 0> <II = 1> <Delay = 0.30> <FuncUnit> <Opcode : 'select'> <InPorts = 3> <OutPorts = 1>
+ST_2 : Operation 36 [1/1] (0.38ns)   --->   "%store_ln0 = store i10 %idx_urem24, i10 %phi_urem22"   --->   Operation 36 'store' 'store_ln0' <Predicate = (!exitcond197)> <Delay = 0.38>
+ST_2 : Operation 37 [1/1] (0.00ns)   --->   "%br_ln0 = br void %load-store-loop"   --->   Operation 37 'br' 'br_ln0' <Predicate = (!exitcond197)> <Delay = 0.00>
+ST_2 : Operation 50 [1/1] (0.38ns)   --->   "%ret_ln0 = ret"   --->   Operation 50 'ret' 'ret_ln0' <Predicate = (exitcond197)> <Delay = 0.38>
+
+State 3 <SV = 2> <Delay = 1.63>
+ST_3 : Operation 38 [1/1] (0.00ns)   --->   "%specpipeline_ln0 = specpipeline void @_ssdm_op_SpecPipeline, i32 4294967295, i32 0, i32 0, i32 0, void @empty_1"   --->   Operation 38 'specpipeline' 'specpipeline_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 39 [1/1] (0.00ns)   --->   "%speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 512, i64 512, i64 512"   --->   Operation 39 'speclooptripcount' 'speclooptripcount_ln0' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 40 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_6_load = load i8 %linebuffer_6_addr"   --->   Operation 40 'load' 'linebuffer_6_load' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_3 : Operation 41 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_7_load = load i8 %linebuffer_7_addr"   --->   Operation 41 'load' 'linebuffer_7_load' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_3 : Operation 42 [1/2] ( I:0.62ns O:0.62ns )   --->   "%linebuffer_8_load = load i8 %linebuffer_8_addr"   --->   Operation 42 'load' 'linebuffer_8_load' <Predicate = true> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_3 : Operation 43 [1/1] (0.38ns)   --->   "%tmp_9 = sparsemux i8 @_ssdm_op_SparseMux.ap_auto.3i8.i8.i2, i2 0, i8 %linebuffer_6_load, i2 1, i8 %linebuffer_7_load, i2 2, i8 %linebuffer_8_load, i8 0, i2 %empty_30"   --->   Operation 43 'sparsemux' 'tmp_9' <Predicate = true> <Delay = 0.38> <CoreInst = "OneHotSparseMux_HasDef">   --->   Core 162 'OneHotSparseMux_HasDef' <Latency = 0> <II = 1> <Delay = 0.38> <FuncUnit> <Opcode : 'sparsemux'> <InPorts = 2> <OutPorts = 1>
+ST_3 : Operation 44 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln0 = store i8 %tmp_9, i8 %linebuffer_4_addr"   --->   Operation 44 'store' 'store_ln0' <Predicate = (empty_30 == 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_3 : Operation 45 [1/1] (0.00ns)   --->   "%br_ln0 = br void %.exit98"   --->   Operation 45 'br' 'br_ln0' <Predicate = (empty_30 == 1)> <Delay = 0.00>
+ST_3 : Operation 46 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln0 = store i8 %tmp_9, i8 %linebuffer_3_addr"   --->   Operation 46 'store' 'store_ln0' <Predicate = (empty_30 == 0)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_3 : Operation 47 [1/1] (0.00ns)   --->   "%br_ln0 = br void %.exit98"   --->   Operation 47 'br' 'br_ln0' <Predicate = (empty_30 == 0)> <Delay = 0.00>
+ST_3 : Operation 48 [1/1] ( I:0.62ns O:0.62ns )   --->   "%store_ln0 = store i8 %tmp_9, i8 %linebuffer_5_addr"   --->   Operation 48 'store' 'store_ln0' <Predicate = (empty_30 != 0 & empty_30 != 1)> <Delay = 0.62> <CoreInst = "RAM">   --->   Core 82 'RAM' <Latency = 1> <II = 1> <Delay = 0.62> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 8> <Depth = 171> <RAM>
+ST_3 : Operation 49 [1/1] (0.00ns)   --->   "%br_ln0 = br void %.exit98"   --->   Operation 49 'br' 'br_ln0' <Predicate = (empty_30 != 0 & empty_30 != 1)> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 3.330ns, clock uncertainty: 0.899ns.
+
+ <State 1>: 2.247ns
+The critical path consists of the following:
+	'store' operation 0 bit ('store_ln0') of constant 0 on local variable 'loop_index' [9]  (0.387 ns)
+	'load' operation 10 bit ('loop_index_load') on local variable 'loop_index' [14]  (0.000 ns)
+	'mul' operation 19 bit ('mul13') [23]  (1.860 ns)
+
+ <State 2>: 1.415ns
+The critical path consists of the following:
+	'load' operation 10 bit ('phi_urem22_load') on local variable 'phi_urem22' [13]  (0.000 ns)
+	'icmp' operation 1 bit ('empty_28') [49]  (0.725 ns)
+	'select' operation 10 bit ('idx_urem24') [50]  (0.303 ns)
+	'store' operation 0 bit ('store_ln0') of variable 'idx_urem24' on local variable 'phi_urem22' [52]  (0.387 ns)
+
+ <State 3>: 1.639ns
+The critical path consists of the following:
+	'load' operation 8 bit ('linebuffer_6_load') on array 'linebuffer_6' [30]  (0.626 ns)
+	'sparsemux' operation 8 bit ('tmp_9') [33]  (0.387 ns)
+	'store' operation 0 bit ('store_ln0') of variable 'tmp_9' on array 'linebuffer_3' [42]  (0.626 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

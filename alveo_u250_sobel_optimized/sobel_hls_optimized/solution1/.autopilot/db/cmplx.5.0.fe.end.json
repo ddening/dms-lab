@@ -1,23 +1,32 @@
 {
-    "0": {
-        "name": "sobel",
-        "file": "sobel.cpp",
-        "fileloc": "8",
-        "instructions": "40",
-        "total_instructions": "494",
-        "calls": "2 1 3",
-        "basicblocks": "1"
-    },
     "1": {
-        "name": "sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4",
+        "name": "sobel_Pipeline_VITIS_LOOP_57_5",
         "file": "sobel.cpp",
-        "fileloc": "8",
-        "instructions": "327",
-        "total_instructions": "327",
+        "fileloc": "9",
+        "instructions": "162",
+        "total_instructions": "162",
+        "calls": "",
+        "basicblocks": "7",
+        "loads": {
+            "L": "27"
+        },
+        "stores": {
+            "L": "4"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "2": {
+        "name": "sobel_Pipeline_4",
+        "file": "sobel.cpp",
+        "fileloc": "0",
+        "instructions": "42",
+        "total_instructions": "42",
         "calls": "",
         "basicblocks": "8",
         "loads": {
-            "L": "75"
+            "L": "5"
         },
         "stores": {
             "L": "7"
@@ -26,12 +35,48 @@
             "L": "1"
         }
     },
-    "2": {
+    "0": {
+        "name": "sobel",
+        "file": "sobel.cpp",
+        "fileloc": "9",
+        "instructions": "56",
+        "total_instructions": "450",
+        "calls": "4 7 1 2 5 3 6",
+        "basicblocks": "6",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "3": {
+        "name": "sobel_Pipeline_VITIS_LOOP_95_6",
+        "file": "sobel.cpp",
+        "fileloc": "54",
+        "instructions": "41",
+        "total_instructions": "41",
+        "calls": "",
+        "basicblocks": "8",
+        "loads": {
+            "L": "2"
+        },
+        "stores": {
+            "L": "7"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "4": {
         "name": "sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2",
         "file": "sobel.cpp",
         "fileloc": "32",
-        "instructions": "89",
-        "total_instructions": "89",
+        "instructions": "71",
+        "total_instructions": "71",
         "calls": "",
         "basicblocks": "20",
         "loads": {
@@ -44,19 +89,55 @@
             "L": "1"
         }
     },
-    "3": {
-        "name": "sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6",
+    "5": {
+        "name": "sobel_Pipeline_5",
         "file": "sobel.cpp",
-        "fileloc": "79",
-        "instructions": "38",
-        "total_instructions": "38",
+        "fileloc": "0",
+        "instructions": "42",
+        "total_instructions": "42",
+        "calls": "",
+        "basicblocks": "8",
+        "loads": {
+            "L": "5"
+        },
+        "stores": {
+            "L": "7"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "6": {
+        "name": "sobel_Pipeline_VITIS_LOOP_108_7",
+        "file": "sobel.cpp",
+        "fileloc": "108",
+        "instructions": "18",
+        "total_instructions": "18",
         "calls": "",
         "basicblocks": "4",
         "loads": {
-            "L": "4"
+            "L": "1"
         },
         "stores": {
-            "L": "6"
+            "L": "2"
+        },
+        "loops": {
+            "L": "1"
+        }
+    },
+    "7": {
+        "name": "sobel_Pipeline_VITIS_LOOP_44_3",
+        "file": "sobel.cpp",
+        "fileloc": "44",
+        "instructions": "18",
+        "total_instructions": "18",
+        "calls": "",
+        "basicblocks": "4",
+        "loads": {
+            "L": "1"
+        },
+        "stores": {
+            "L": "2"
         },
         "loops": {
             "L": "1"

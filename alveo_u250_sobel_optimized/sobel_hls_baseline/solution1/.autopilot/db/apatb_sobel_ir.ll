@@ -1,4 +1,4 @@
-; ModuleID = '/home/ddening1/sobel/sobel_hls/solution1/.autopilot/db/a.g.ld.5.gdce.bc'
+; ModuleID = '/home/ddening1/alveo_u250_sobel_opt/run/sobel_baseline/sobel_hls/solution1/.autopilot/db/a.g.ld.5.gdce.bc'
 source_filename = "llvm-link"
 target datalayout = "e-m:e-i64:64-i128:128-i256:256-i512:512-i1024:1024-i2048:2048-i4096:4096-n8:16:32:64-S128-v16:16-v24:32-v32:32-v48:64-v96:128-v192:256-v256:256-v512:512-v1024:1024"
 target triple = "fpga64-xilinx-none"
@@ -21,8 +21,8 @@ entry:
 ; Function Attrs: argmemonly noinline norecurse willreturn
 define internal fastcc void @copy_in(%"struct.ap_uint<8>"* noalias readonly "unpacked"="0", i8* noalias nocapture align 512 "unpacked"="1.0", %"struct.ap_uint<8>"* noalias readonly "unpacked"="2", i8* noalias nocapture align 512 "unpacked"="3.0") unnamed_addr #1 {
 entry:
-  call fastcc void @"onebyonecpy_hls.p0struct.ap_uint<8>.9"(i8* align 512 %1, %"struct.ap_uint<8>"* %0)
-  call fastcc void @"onebyonecpy_hls.p0struct.ap_uint<8>.9"(i8* align 512 %3, %"struct.ap_uint<8>"* %2)
+  call fastcc void @"onebyonecpy_hls.p0struct.ap_uint<8>.12"(i8* align 512 %1, %"struct.ap_uint<8>"* %0)
+  call fastcc void @"onebyonecpy_hls.p0struct.ap_uint<8>.12"(i8* align 512 %3, %"struct.ap_uint<8>"* %2)
   ret void
 }
 
@@ -51,7 +51,7 @@ ret:                                              ; preds = %copy, %entry
 }
 
 ; Function Attrs: argmemonly noinline norecurse willreturn
-define internal fastcc void @"onebyonecpy_hls.p0struct.ap_uint<8>.9"(i8* noalias nocapture align 512 "unpacked"="0.0" %dst, %"struct.ap_uint<8>"* noalias readonly "unpacked"="1" %src) unnamed_addr #3 {
+define internal fastcc void @"onebyonecpy_hls.p0struct.ap_uint<8>.12"(i8* noalias nocapture align 512 "unpacked"="0.0" %dst, %"struct.ap_uint<8>"* noalias readonly "unpacked"="1" %src) unnamed_addr #3 {
 entry:
   %0 = icmp eq %"struct.ap_uint<8>"* %src, null
   br i1 %0, label %ret, label %copy

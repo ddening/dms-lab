@@ -1,13 +1,13 @@
 <dict>
   <key>main-file</key>
-  <string>/home/ddening1/sobel_naive/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp</string>
+  <string>/home/ddening1/alveo_u250_sobel_opt/run/sobel_optimized/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp</string>
   <key>diagnostics</key>
   <array>
     <dict>
       <key>level</key>
       <string>warning</string>
       <key>filename</key>
-      <string>/home/ddening1/sobel_naive/sobel_optimized/run_hls.tcl</string>
+      <string>/home/ddening1/alveo_u250_sobel_opt/run/sobel_optimized/run_hls.tcl</string>
       <key>line</key>
       <integer>15</integer>
       <key>column</key>
@@ -25,7 +25,7 @@
       <key>filename</key>
       <string>sobel.cpp</string>
       <key>line</key>
-      <integer>11</integer>
+      <integer>12</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -41,7 +41,7 @@
       <key>filename</key>
       <string>sobel.cpp</string>
       <key>line</key>
-      <integer>12</integer>
+      <integer>13</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -57,7 +57,7 @@
       <key>filename</key>
       <string>sobel.cpp</string>
       <key>line</key>
-      <integer>14</integer>
+      <integer>15</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -73,7 +73,7 @@
       <key>filename</key>
       <string>sobel.cpp</string>
       <key>line</key>
-      <integer>15</integer>
+      <integer>16</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -89,7 +89,7 @@
       <key>filename</key>
       <string>sobel.cpp</string>
       <key>line</key>
-      <integer>16</integer>
+      <integer>17</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -109,7 +109,7 @@
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=bind_storage_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sobel_XLX_SEP_ PragmaOptions=variable=local_in type=ram_1p impl=bram_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sobel_XLX_SEP_ PragmaOptions=variable=linebuffer complete dim=1_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -121,11 +121,11 @@
       <key>filename</key>
       <string>sobel.cpp</string>
       <key>line</key>
-      <integer>27</integer>
+      <integer>24</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sobel_XLX_SEP_ PragmaOptions=variable=local_in cyclic factor=3 dim=1_XLX_SEP_</string>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sobel_XLX_SEP_ PragmaOptions=variable=linebuffer cyclic factor=3 dim=2_XLX_SEP_</string>
       <key>ID</key>
       <integer>5471</integer>
       <key>WarningOption</key>
@@ -137,23 +137,7 @@
       <key>filename</key>
       <string>sobel.cpp</string>
       <key>line</key>
-      <integer>28</integer>
-      <key>column</key>
-      <integer>9</integer>
-      <key>message</key>
-      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=array_partition_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sobel_XLX_SEP_ PragmaOptions=variable=local_in cyclic factor=3 dim=2_XLX_SEP_</string>
-      <key>ID</key>
-      <integer>5471</integer>
-      <key>WarningOption</key>
-      <string>dump-hls-pragmas</string>
-    </dict>
-    <dict>
-      <key>level</key>
-      <string>warning</string>
-      <key>filename</key>
-      <string>sobel.cpp</string>
-      <key>line</key>
-      <integer>35</integer>
+      <integer>36</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -169,7 +153,7 @@
       <key>filename</key>
       <string>sobel.cpp</string>
       <key>line</key>
-      <integer>45</integer>
+      <integer>47</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>
@@ -185,7 +169,39 @@
       <key>filename</key>
       <string>sobel.cpp</string>
       <key>line</key>
-      <integer>82</integer>
+      <integer>60</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=pipeline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sobel_XLX_SEP_ PragmaOptions=II=1_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>sobel.cpp</string>
+      <key>line</key>
+      <integer>98</integer>
+      <key>column</key>
+      <integer>9</integer>
+      <key>message</key>
+      <string>HLS pragma dump _XLX_SEP_ PragmaIsValid=1_XLX_SEP_ PragmaType=pipeline_XLX_SEP_ PragmaContext=_XLX_SEP_ PragmaFunction=sobel_XLX_SEP_ PragmaOptions=II=1_XLX_SEP_</string>
+      <key>ID</key>
+      <integer>5471</integer>
+      <key>WarningOption</key>
+      <string>dump-hls-pragmas</string>
+    </dict>
+    <dict>
+      <key>level</key>
+      <string>warning</string>
+      <key>filename</key>
+      <string>sobel.cpp</string>
+      <key>line</key>
+      <integer>111</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>

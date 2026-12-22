@@ -8,7 +8,7 @@
   <Machine>64</Machine>
   <modelParameters>
     <combinational>0</combinational>
-    <latency>786493</latency>
-    <II>786494</II>
+    <latency>273412</latency>
+    <II>273413 ~ 1063913</II>
   </modelParameters>
 </AdditionalInfo>

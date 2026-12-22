@@ -6,7 +6,7 @@
 
 `timescale 1 ns / 1 ps 
 
-(* CORE_GENERATION_INFO="sobel_sobel,hls_ip_2024_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcu250-figd2104-2L-e,HLS_INPUT_CLOCK=3.330000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=2.430900,HLS_SYN_LAT=786493,HLS_SYN_TPT=none,HLS_SYN_MEM=42,HLS_SYN_DSP=0,HLS_SYN_FF=5087,HLS_SYN_LUT=6018,HLS_VERSION=2024_2}" *)
+(* CORE_GENERATION_INFO="sobel_sobel,hls_ip_2024_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcu250-figd2104-2L-e,HLS_INPUT_CLOCK=3.330000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=2.430900,HLS_SYN_LAT=668662,HLS_SYN_TPT=none,HLS_SYN_MEM=2,HLS_SYN_DSP=0,HLS_SYN_FF=3653,HLS_SYN_LUT=5766,HLS_VERSION=2024_2}" *)
 
 module sobel (
         ap_clk,
@@ -121,26 +121,41 @@ module sobel (
         interrupt
 );
 
-parameter    ap_ST_fsm_state1 = 20'd1;
-parameter    ap_ST_fsm_state2 = 20'd2;
-parameter    ap_ST_fsm_state3 = 20'd4;
-parameter    ap_ST_fsm_state4 = 20'd8;
-parameter    ap_ST_fsm_state5 = 20'd16;
-parameter    ap_ST_fsm_state6 = 20'd32;
-parameter    ap_ST_fsm_state7 = 20'd64;
-parameter    ap_ST_fsm_state8 = 20'd128;
-parameter    ap_ST_fsm_state9 = 20'd256;
-parameter    ap_ST_fsm_state10 = 20'd512;
-parameter    ap_ST_fsm_state11 = 20'd1024;
-parameter    ap_ST_fsm_state12 = 20'd2048;
-parameter    ap_ST_fsm_state13 = 20'd4096;
-parameter    ap_ST_fsm_state14 = 20'd8192;
-parameter    ap_ST_fsm_state15 = 20'd16384;
-parameter    ap_ST_fsm_state16 = 20'd32768;
-parameter    ap_ST_fsm_state17 = 20'd65536;
-parameter    ap_ST_fsm_state18 = 20'd131072;
-parameter    ap_ST_fsm_state19 = 20'd262144;
-parameter    ap_ST_fsm_state20 = 20'd524288;
+parameter    ap_ST_fsm_state1 = 35'd1;
+parameter    ap_ST_fsm_state2 = 35'd2;
+parameter    ap_ST_fsm_state3 = 35'd4;
+parameter    ap_ST_fsm_state4 = 35'd8;
+parameter    ap_ST_fsm_state5 = 35'd16;
+parameter    ap_ST_fsm_state6 = 35'd32;
+parameter    ap_ST_fsm_state7 = 35'd64;
+parameter    ap_ST_fsm_state8 = 35'd128;
+parameter    ap_ST_fsm_state9 = 35'd256;
+parameter    ap_ST_fsm_state10 = 35'd512;
+parameter    ap_ST_fsm_state11 = 35'd1024;
+parameter    ap_ST_fsm_state12 = 35'd2048;
+parameter    ap_ST_fsm_state13 = 35'd4096;
+parameter    ap_ST_fsm_state14 = 35'd8192;
+parameter    ap_ST_fsm_state15 = 35'd16384;
+parameter    ap_ST_fsm_state16 = 35'd32768;
+parameter    ap_ST_fsm_state17 = 35'd65536;
+parameter    ap_ST_fsm_state18 = 35'd131072;
+parameter    ap_ST_fsm_state19 = 35'd262144;
+parameter    ap_ST_fsm_state20 = 35'd524288;
+parameter    ap_ST_fsm_state21 = 35'd1048576;
+parameter    ap_ST_fsm_state22 = 35'd2097152;
+parameter    ap_ST_fsm_state23 = 35'd4194304;
+parameter    ap_ST_fsm_state24 = 35'd8388608;
+parameter    ap_ST_fsm_state25 = 35'd16777216;
+parameter    ap_ST_fsm_state26 = 35'd33554432;
+parameter    ap_ST_fsm_state27 = 35'd67108864;
+parameter    ap_ST_fsm_state28 = 35'd134217728;
+parameter    ap_ST_fsm_state29 = 35'd268435456;
+parameter    ap_ST_fsm_state30 = 35'd536870912;
+parameter    ap_ST_fsm_state31 = 35'd1073741824;
+parameter    ap_ST_fsm_state32 = 35'd2147483648;
+parameter    ap_ST_fsm_state33 = 35'd4294967296;
+parameter    ap_ST_fsm_state34 = 35'd8589934592;
+parameter    ap_ST_fsm_state35 = 35'd17179869184;
 parameter    C_S_AXI_CONTROL_DATA_WIDTH = 32;
 parameter    C_S_AXI_CONTROL_ADDR_WIDTH = 6;
 parameter    C_S_AXI_DATA_WIDTH = 32;
@@ -289,195 +304,392 @@ output   interrupt;
 wire    ap_start;
 reg    ap_done;
 reg    ap_idle;
-(* fsm_encoding = "none" *) reg   [19:0] ap_CS_fsm;
+(* fsm_encoding = "none" *) reg   [34:0] ap_CS_fsm;
 wire    ap_CS_fsm_state1;
 reg    ap_ready;
 wire   [63:0] image_in;
 wire   [63:0] image_out;
 reg    gmem0_blk_n_AR;
 wire    ap_CS_fsm_state2;
+wire    ap_CS_fsm_state12;
 reg    gmem1_blk_n_AW;
-wire    ap_CS_fsm_state13;
+wire    ap_CS_fsm_state9;
 reg    gmem1_blk_n_B;
+wire    ap_CS_fsm_state16;
+wire    ap_CS_fsm_state28;
+wire    ap_CS_fsm_state35;
+reg   [63:0] image_out_read_reg_336;
+reg   [63:0] image_in_read_reg_344;
+wire   [63:0] add_ln54_fu_274_p2;
+reg   [63:0] add_ln54_reg_361;
+wire    ap_CS_fsm_state11;
+wire   [17:0] tmp_s_fu_294_p3;
+reg   [17:0] tmp_s_reg_378;
 wire    ap_CS_fsm_state20;
-reg   [63:0] image_out_read_reg_189;
-reg   [63:0] image_in_read_reg_195;
-reg   [14:0] local_in_address0;
-reg    local_in_ce0;
-reg    local_in_we0;
-wire   [7:0] local_in_q0;
-reg   [14:0] local_in_1_address0;
-reg    local_in_1_ce0;
-reg    local_in_1_we0;
-wire   [7:0] local_in_1_q0;
-reg   [14:0] local_in_2_address0;
-reg    local_in_2_ce0;
-reg    local_in_2_we0;
-wire   [7:0] local_in_2_q0;
-reg   [14:0] local_in_3_address0;
-reg    local_in_3_ce0;
-reg    local_in_3_we0;
-wire   [7:0] local_in_3_q0;
-reg   [14:0] local_in_4_address0;
-reg    local_in_4_ce0;
-reg    local_in_4_we0;
-wire   [7:0] local_in_4_q0;
-reg   [14:0] local_in_5_address0;
-reg    local_in_5_ce0;
-reg    local_in_5_we0;
-wire   [7:0] local_in_5_q0;
-reg   [14:0] local_in_6_address0;
-reg    local_in_6_ce0;
-reg    local_in_6_we0;
-wire   [7:0] local_in_6_q0;
-reg   [14:0] local_in_7_address0;
-reg    local_in_7_ce0;
-reg    local_in_7_we0;
-wire   [7:0] local_in_7_q0;
-reg   [14:0] local_in_8_address0;
-reg    local_in_8_ce0;
-reg    local_in_8_we0;
-wire   [7:0] local_in_8_q0;
-reg   [17:0] local_out_address0;
-reg    local_out_ce0;
-reg    local_out_we0;
-wire   [7:0] local_out_q0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_done;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_idle;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_ready;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWVALID;
-wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWADDR;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWID;
-wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWLEN;
-wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWSIZE;
-wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWBURST;
-wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWLOCK;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWCACHE;
-wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWPROT;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWQOS;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWREGION;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWUSER;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WVALID;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WDATA;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WSTRB;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WLAST;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WID;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WUSER;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARVALID;
-wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARADDR;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARID;
-wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARLEN;
-wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARSIZE;
-wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARBURST;
-wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARLOCK;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARCACHE;
-wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARPROT;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARQOS;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARREGION;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARUSER;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_RREADY;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_BREADY;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_d0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_d0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_d0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_d0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_d0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_d0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_d0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_d0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_d0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_done;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_idle;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_ready;
-wire   [17:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_we0;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_d0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_ce0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_1_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_1_ce0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_2_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_2_ce0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_3_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_3_ce0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_4_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_4_ce0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_5_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_5_ce0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_6_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_6_ce0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_7_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_7_ce0;
-wire   [14:0] grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_8_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_8_ce0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_done;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_idle;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_ready;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWVALID;
-wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWADDR;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWID;
-wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWLEN;
-wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWSIZE;
-wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWBURST;
-wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWLOCK;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWCACHE;
-wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWPROT;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWQOS;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWREGION;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWUSER;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WVALID;
-wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WDATA;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WSTRB;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WLAST;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WID;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WUSER;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARVALID;
-wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARADDR;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARID;
-wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARLEN;
-wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARSIZE;
-wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARBURST;
-wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARLOCK;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARCACHE;
-wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARPROT;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARQOS;
-wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARREGION;
-wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARUSER;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_RREADY;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_BREADY;
-wire   [17:0] grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_local_out_address0;
-wire    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_local_out_ce0;
+wire   [63:0] add_ln108_fu_303_p2;
+reg   [63:0] add_ln108_reg_383;
+wire   [0:0] icmp_ln90_fu_308_p2;
+reg   [0:0] icmp_ln90_reg_389;
+wire    ap_CS_fsm_state21;
+reg   [7:0] linebuffer_address0;
+reg    linebuffer_ce0;
+reg    linebuffer_we0;
+reg   [7:0] linebuffer_d0;
+wire   [7:0] linebuffer_q0;
+reg    linebuffer_ce1;
+wire   [7:0] linebuffer_q1;
+reg   [7:0] linebuffer_1_address0;
+reg    linebuffer_1_ce0;
+reg    linebuffer_1_we0;
+reg   [7:0] linebuffer_1_d0;
+wire   [7:0] linebuffer_1_q0;
+reg    linebuffer_1_ce1;
+wire   [7:0] linebuffer_1_q1;
+reg   [7:0] linebuffer_2_address0;
+reg    linebuffer_2_ce0;
+reg    linebuffer_2_we0;
+reg   [7:0] linebuffer_2_d0;
+wire   [7:0] linebuffer_2_q0;
+reg    linebuffer_2_ce1;
+wire   [7:0] linebuffer_2_q1;
+reg   [7:0] linebuffer_3_address0;
+reg    linebuffer_3_ce0;
+reg    linebuffer_3_we0;
+reg   [7:0] linebuffer_3_d0;
+wire   [7:0] linebuffer_3_q0;
+reg   [7:0] linebuffer_4_address0;
+reg    linebuffer_4_ce0;
+reg    linebuffer_4_we0;
+reg   [7:0] linebuffer_4_d0;
+wire   [7:0] linebuffer_4_q0;
+reg   [7:0] linebuffer_5_address0;
+reg    linebuffer_5_ce0;
+reg    linebuffer_5_we0;
+reg   [7:0] linebuffer_5_d0;
+wire   [7:0] linebuffer_5_q0;
+reg   [7:0] linebuffer_6_address0;
+reg    linebuffer_6_ce0;
+reg    linebuffer_6_we0;
+reg   [7:0] linebuffer_6_d0;
+wire   [7:0] linebuffer_6_q0;
+reg    linebuffer_6_ce1;
+wire   [7:0] linebuffer_6_q1;
+reg   [7:0] linebuffer_7_address0;
+reg    linebuffer_7_ce0;
+reg    linebuffer_7_we0;
+reg   [7:0] linebuffer_7_d0;
+wire   [7:0] linebuffer_7_q0;
+reg    linebuffer_7_ce1;
+wire   [7:0] linebuffer_7_q1;
+reg   [7:0] linebuffer_8_address0;
+reg    linebuffer_8_ce0;
+reg    linebuffer_8_we0;
+reg   [7:0] linebuffer_8_d0;
+wire   [7:0] linebuffer_8_q0;
+reg    linebuffer_8_ce1;
+wire   [7:0] linebuffer_8_q1;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_start;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_done;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_idle;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_ready;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WVALID;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WDATA;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WSTRB;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WLAST;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WID;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_RREADY;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_BREADY;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_d0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_start;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_done;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_idle;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_ready;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WVALID;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WDATA;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WSTRB;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WLAST;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WID;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_RREADY;
+wire    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_BREADY;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_start;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_done;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_idle;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_ready;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WVALID;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WDATA;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WSTRB;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WLAST;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WID;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_RREADY;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_BREADY;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_ce0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_address1;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_ce1;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_ce0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_address1;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_ce1;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_ce0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_address1;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_ce1;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_3_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_3_ce0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_4_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_4_ce0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_5_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_5_ce0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_ce0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_address1;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_ce1;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_ce0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_address1;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_ce1;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_ce0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_address1;
+wire    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_ce1;
+wire    grp_sobel_Pipeline_4_fu_220_ap_start;
+wire    grp_sobel_Pipeline_4_fu_220_ap_done;
+wire    grp_sobel_Pipeline_4_fu_220_ap_idle;
+wire    grp_sobel_Pipeline_4_fu_220_ap_ready;
+wire   [7:0] grp_sobel_Pipeline_4_fu_220_linebuffer_5_address0;
+wire    grp_sobel_Pipeline_4_fu_220_linebuffer_5_ce0;
+wire   [7:0] grp_sobel_Pipeline_4_fu_220_linebuffer_4_address0;
+wire    grp_sobel_Pipeline_4_fu_220_linebuffer_4_ce0;
+wire   [7:0] grp_sobel_Pipeline_4_fu_220_linebuffer_3_address0;
+wire    grp_sobel_Pipeline_4_fu_220_linebuffer_3_ce0;
+wire   [7:0] grp_sobel_Pipeline_4_fu_220_linebuffer_2_address0;
+wire    grp_sobel_Pipeline_4_fu_220_linebuffer_2_ce0;
+wire    grp_sobel_Pipeline_4_fu_220_linebuffer_2_we0;
+wire   [7:0] grp_sobel_Pipeline_4_fu_220_linebuffer_2_d0;
+wire   [7:0] grp_sobel_Pipeline_4_fu_220_linebuffer_1_address0;
+wire    grp_sobel_Pipeline_4_fu_220_linebuffer_1_ce0;
+wire    grp_sobel_Pipeline_4_fu_220_linebuffer_1_we0;
+wire   [7:0] grp_sobel_Pipeline_4_fu_220_linebuffer_1_d0;
+wire   [7:0] grp_sobel_Pipeline_4_fu_220_linebuffer_address0;
+wire    grp_sobel_Pipeline_4_fu_220_linebuffer_ce0;
+wire    grp_sobel_Pipeline_4_fu_220_linebuffer_we0;
+wire   [7:0] grp_sobel_Pipeline_4_fu_220_linebuffer_d0;
+wire    grp_sobel_Pipeline_5_fu_230_ap_start;
+wire    grp_sobel_Pipeline_5_fu_230_ap_done;
+wire    grp_sobel_Pipeline_5_fu_230_ap_idle;
+wire    grp_sobel_Pipeline_5_fu_230_ap_ready;
+wire   [7:0] grp_sobel_Pipeline_5_fu_230_linebuffer_8_address0;
+wire    grp_sobel_Pipeline_5_fu_230_linebuffer_8_ce0;
+wire   [7:0] grp_sobel_Pipeline_5_fu_230_linebuffer_7_address0;
+wire    grp_sobel_Pipeline_5_fu_230_linebuffer_7_ce0;
+wire   [7:0] grp_sobel_Pipeline_5_fu_230_linebuffer_6_address0;
+wire    grp_sobel_Pipeline_5_fu_230_linebuffer_6_ce0;
+wire   [7:0] grp_sobel_Pipeline_5_fu_230_linebuffer_5_address0;
+wire    grp_sobel_Pipeline_5_fu_230_linebuffer_5_ce0;
+wire    grp_sobel_Pipeline_5_fu_230_linebuffer_5_we0;
+wire   [7:0] grp_sobel_Pipeline_5_fu_230_linebuffer_5_d0;
+wire   [7:0] grp_sobel_Pipeline_5_fu_230_linebuffer_4_address0;
+wire    grp_sobel_Pipeline_5_fu_230_linebuffer_4_ce0;
+wire    grp_sobel_Pipeline_5_fu_230_linebuffer_4_we0;
+wire   [7:0] grp_sobel_Pipeline_5_fu_230_linebuffer_4_d0;
+wire   [7:0] grp_sobel_Pipeline_5_fu_230_linebuffer_3_address0;
+wire    grp_sobel_Pipeline_5_fu_230_linebuffer_3_ce0;
+wire    grp_sobel_Pipeline_5_fu_230_linebuffer_3_we0;
+wire   [7:0] grp_sobel_Pipeline_5_fu_230_linebuffer_3_d0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_start;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_done;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_idle;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_ready;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WVALID;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WDATA;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WSTRB;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WLAST;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WID;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_RREADY;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_BREADY;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_d0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_address0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_ce0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_we0;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_d0;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_start;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_done;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_idle;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_ready;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WVALID;
+wire   [7:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WDATA;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WSTRB;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WLAST;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WID;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARVALID;
+wire   [63:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARADDR;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARID;
+wire   [31:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARLEN;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARSIZE;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARBURST;
+wire   [1:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARLOCK;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARCACHE;
+wire   [2:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARPROT;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARQOS;
+wire   [3:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARREGION;
+wire   [0:0] grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARUSER;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_RREADY;
+wire    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_BREADY;
 wire    gmem0_0_AWREADY;
 wire    gmem0_0_WREADY;
 reg    gmem0_0_ARVALID;
@@ -495,21 +707,35 @@ reg   [63:0] gmem1_0_AWADDR;
 reg   [31:0] gmem1_0_AWLEN;
 reg    gmem1_0_WVALID;
 wire    gmem1_0_WREADY;
+reg   [7:0] gmem1_0_WDATA;
+reg   [0:0] gmem1_0_WSTRB;
 wire    gmem1_0_ARREADY;
 wire    gmem1_0_RVALID;
 wire   [7:0] gmem1_0_RDATA;
 wire   [10:0] gmem1_0_RFIFONUM;
 wire    gmem1_0_BVALID;
 reg    gmem1_0_BREADY;
-reg    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg;
+reg    grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_start_reg;
 wire    ap_CS_fsm_state10;
-wire    ap_CS_fsm_state11;
-reg    grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg;
-wire    ap_CS_fsm_state12;
-reg    grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg;
-wire    ap_CS_fsm_state14;
-wire    ap_CS_fsm_state15;
-reg   [19:0] ap_NS_fsm;
+reg    grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_start_reg;
+reg    grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_start_reg;
+wire   [0:0] icmp_ln54_fu_288_p2;
+reg    grp_sobel_Pipeline_4_fu_220_ap_start_reg;
+wire    ap_CS_fsm_state22;
+wire    ap_CS_fsm_state23;
+reg    grp_sobel_Pipeline_5_fu_230_ap_start_reg;
+wire    ap_CS_fsm_state24;
+wire    ap_CS_fsm_state25;
+reg    grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_start_reg;
+wire    ap_CS_fsm_state26;
+wire    ap_CS_fsm_state27;
+reg    grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_start_reg;
+wire    ap_CS_fsm_state29;
+wire    ap_CS_fsm_state30;
+reg   [8:0] y_fu_98;
+wire   [8:0] add_ln54_1_fu_313_p2;
+reg    ap_block_state27_on_subcall_done;
+reg   [34:0] ap_NS_fsm;
 reg    ap_ST_fsm_state1_blk;
 reg    ap_ST_fsm_state2_blk;
 wire    ap_ST_fsm_state3_blk;
@@ -518,210 +744,235 @@ wire    ap_ST_fsm_state5_blk;
 wire    ap_ST_fsm_state6_blk;
 wire    ap_ST_fsm_state7_blk;
 wire    ap_ST_fsm_state8_blk;
-wire    ap_ST_fsm_state9_blk;
+reg    ap_ST_fsm_state9_blk;
 wire    ap_ST_fsm_state10_blk;
+reg    ap_block_state11_on_subcall_done;
 reg    ap_ST_fsm_state11_blk;
-wire    ap_ST_fsm_state12_blk;
-reg    ap_ST_fsm_state13_blk;
+reg    ap_ST_fsm_state12_blk;
+wire    ap_ST_fsm_state13_blk;
 wire    ap_ST_fsm_state14_blk;
-reg    ap_ST_fsm_state15_blk;
-wire    ap_ST_fsm_state16_blk;
+wire    ap_ST_fsm_state15_blk;
+reg    ap_ST_fsm_state16_blk;
 wire    ap_ST_fsm_state17_blk;
 wire    ap_ST_fsm_state18_blk;
 wire    ap_ST_fsm_state19_blk;
-reg    ap_ST_fsm_state20_blk;
+wire    ap_ST_fsm_state20_blk;
+reg    ap_ST_fsm_state21_blk;
+wire    ap_ST_fsm_state22_blk;
+reg    ap_ST_fsm_state23_blk;
+wire    ap_ST_fsm_state24_blk;
+reg    ap_ST_fsm_state25_blk;
+wire    ap_ST_fsm_state26_blk;
+reg    ap_ST_fsm_state27_blk;
+reg    ap_ST_fsm_state28_blk;
+wire    ap_ST_fsm_state29_blk;
+reg    ap_ST_fsm_state30_blk;
+wire    ap_ST_fsm_state31_blk;
+wire    ap_ST_fsm_state32_blk;
+wire    ap_ST_fsm_state33_blk;
+wire    ap_ST_fsm_state34_blk;
+reg    ap_ST_fsm_state35_blk;
 wire    ap_ce_reg;
 
 // power-on initialization
 initial begin
-#0 ap_CS_fsm = 20'd1;
-#0 grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg = 1'b0;
-#0 grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg = 1'b0;
-#0 grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg = 1'b0;
+#0 ap_CS_fsm = 35'd1;
+#0 grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_start_reg = 1'b0;
+#0 grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_start_reg = 1'b0;
+#0 grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_start_reg = 1'b0;
+#0 grp_sobel_Pipeline_4_fu_220_ap_start_reg = 1'b0;
+#0 grp_sobel_Pipeline_5_fu_230_ap_start_reg = 1'b0;
+#0 grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_start_reg = 1'b0;
+#0 grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_start_reg = 1'b0;
+#0 y_fu_98 = 9'd0;
 end
 
-sobel_local_in_RAM_1P_BRAM_1R1W #(
+sobel_linebuffer_RAM_AUTO_1R1W #(
     .DataWidth( 8 ),
-    .AddressRange( 29241 ),
-    .AddressWidth( 15 ))
-local_in_U(
+    .AddressRange( 171 ),
+    .AddressWidth( 8 ))
+linebuffer_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
-    .address0(local_in_address0),
-    .ce0(local_in_ce0),
-    .we0(local_in_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_d0),
-    .q0(local_in_q0)
+    .address0(linebuffer_address0),
+    .ce0(linebuffer_ce0),
+    .we0(linebuffer_we0),
+    .d0(linebuffer_d0),
+    .q0(linebuffer_q0),
+    .address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_address1),
+    .ce1(linebuffer_ce1),
+    .q1(linebuffer_q1)
 );
 
-sobel_local_in_RAM_1P_BRAM_1R1W #(
+sobel_linebuffer_RAM_AUTO_1R1W #(
     .DataWidth( 8 ),
-    .AddressRange( 29241 ),
-    .AddressWidth( 15 ))
-local_in_1_U(
+    .AddressRange( 171 ),
+    .AddressWidth( 8 ))
+linebuffer_1_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
-    .address0(local_in_1_address0),
-    .ce0(local_in_1_ce0),
-    .we0(local_in_1_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_d0),
-    .q0(local_in_1_q0)
+    .address0(linebuffer_1_address0),
+    .ce0(linebuffer_1_ce0),
+    .we0(linebuffer_1_we0),
+    .d0(linebuffer_1_d0),
+    .q0(linebuffer_1_q0),
+    .address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_address1),
+    .ce1(linebuffer_1_ce1),
+    .q1(linebuffer_1_q1)
 );
 
-sobel_local_in_RAM_1P_BRAM_1R1W #(
+sobel_linebuffer_RAM_AUTO_1R1W #(
     .DataWidth( 8 ),
-    .AddressRange( 29241 ),
-    .AddressWidth( 15 ))
-local_in_2_U(
+    .AddressRange( 171 ),
+    .AddressWidth( 8 ))
+linebuffer_2_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
-    .address0(local_in_2_address0),
-    .ce0(local_in_2_ce0),
-    .we0(local_in_2_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_d0),
-    .q0(local_in_2_q0)
+    .address0(linebuffer_2_address0),
+    .ce0(linebuffer_2_ce0),
+    .we0(linebuffer_2_we0),
+    .d0(linebuffer_2_d0),
+    .q0(linebuffer_2_q0),
+    .address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_address1),
+    .ce1(linebuffer_2_ce1),
+    .q1(linebuffer_2_q1)
 );
 
-sobel_local_in_RAM_1P_BRAM_1R1W #(
+sobel_linebuffer_3_RAM_AUTO_1R1W #(
     .DataWidth( 8 ),
-    .AddressRange( 29241 ),
-    .AddressWidth( 15 ))
-local_in_3_U(
+    .AddressRange( 171 ),
+    .AddressWidth( 8 ))
+linebuffer_3_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
-    .address0(local_in_3_address0),
-    .ce0(local_in_3_ce0),
-    .we0(local_in_3_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_d0),
-    .q0(local_in_3_q0)
+    .address0(linebuffer_3_address0),
+    .ce0(linebuffer_3_ce0),
+    .we0(linebuffer_3_we0),
+    .d0(linebuffer_3_d0),
+    .q0(linebuffer_3_q0)
 );
 
-sobel_local_in_RAM_1P_BRAM_1R1W #(
+sobel_linebuffer_3_RAM_AUTO_1R1W #(
     .DataWidth( 8 ),
-    .AddressRange( 29241 ),
-    .AddressWidth( 15 ))
-local_in_4_U(
+    .AddressRange( 171 ),
+    .AddressWidth( 8 ))
+linebuffer_4_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
-    .address0(local_in_4_address0),
-    .ce0(local_in_4_ce0),
-    .we0(local_in_4_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_d0),
-    .q0(local_in_4_q0)
+    .address0(linebuffer_4_address0),
+    .ce0(linebuffer_4_ce0),
+    .we0(linebuffer_4_we0),
+    .d0(linebuffer_4_d0),
+    .q0(linebuffer_4_q0)
 );
 
-sobel_local_in_RAM_1P_BRAM_1R1W #(
+sobel_linebuffer_3_RAM_AUTO_1R1W #(
     .DataWidth( 8 ),
-    .AddressRange( 29241 ),
-    .AddressWidth( 15 ))
-local_in_5_U(
+    .AddressRange( 171 ),
+    .AddressWidth( 8 ))
+linebuffer_5_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
-    .address0(local_in_5_address0),
-    .ce0(local_in_5_ce0),
-    .we0(local_in_5_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_d0),
-    .q0(local_in_5_q0)
+    .address0(linebuffer_5_address0),
+    .ce0(linebuffer_5_ce0),
+    .we0(linebuffer_5_we0),
+    .d0(linebuffer_5_d0),
+    .q0(linebuffer_5_q0)
 );
 
-sobel_local_in_RAM_1P_BRAM_1R1W #(
+sobel_linebuffer_RAM_AUTO_1R1W #(
     .DataWidth( 8 ),
-    .AddressRange( 29241 ),
-    .AddressWidth( 15 ))
-local_in_6_U(
+    .AddressRange( 171 ),
+    .AddressWidth( 8 ))
+linebuffer_6_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
-    .address0(local_in_6_address0),
-    .ce0(local_in_6_ce0),
-    .we0(local_in_6_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_d0),
-    .q0(local_in_6_q0)
+    .address0(linebuffer_6_address0),
+    .ce0(linebuffer_6_ce0),
+    .we0(linebuffer_6_we0),
+    .d0(linebuffer_6_d0),
+    .q0(linebuffer_6_q0),
+    .address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_address1),
+    .ce1(linebuffer_6_ce1),
+    .q1(linebuffer_6_q1)
 );
 
-sobel_local_in_RAM_1P_BRAM_1R1W #(
+sobel_linebuffer_RAM_AUTO_1R1W #(
     .DataWidth( 8 ),
-    .AddressRange( 29241 ),
-    .AddressWidth( 15 ))
-local_in_7_U(
+    .AddressRange( 171 ),
+    .AddressWidth( 8 ))
+linebuffer_7_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
-    .address0(local_in_7_address0),
-    .ce0(local_in_7_ce0),
-    .we0(local_in_7_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_d0),
-    .q0(local_in_7_q0)
+    .address0(linebuffer_7_address0),
+    .ce0(linebuffer_7_ce0),
+    .we0(linebuffer_7_we0),
+    .d0(linebuffer_7_d0),
+    .q0(linebuffer_7_q0),
+    .address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_address1),
+    .ce1(linebuffer_7_ce1),
+    .q1(linebuffer_7_q1)
 );
 
-sobel_local_in_RAM_1P_BRAM_1R1W #(
+sobel_linebuffer_RAM_AUTO_1R1W #(
     .DataWidth( 8 ),
-    .AddressRange( 29241 ),
-    .AddressWidth( 15 ))
-local_in_8_U(
+    .AddressRange( 171 ),
+    .AddressWidth( 8 ))
+linebuffer_8_U(
     .clk(ap_clk),
     .reset(ap_rst_n_inv),
-    .address0(local_in_8_address0),
-    .ce0(local_in_8_ce0),
-    .we0(local_in_8_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_d0),
-    .q0(local_in_8_q0)
+    .address0(linebuffer_8_address0),
+    .ce0(linebuffer_8_ce0),
+    .we0(linebuffer_8_we0),
+    .d0(linebuffer_8_d0),
+    .q0(linebuffer_8_q0),
+    .address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_address1),
+    .ce1(linebuffer_8_ce1),
+    .q1(linebuffer_8_q1)
 );
 
-sobel_local_out_RAM_AUTO_1R1W #(
-    .DataWidth( 8 ),
-    .AddressRange( 262144 ),
-    .AddressWidth( 18 ))
-local_out_U(
-    .clk(ap_clk),
-    .reset(ap_rst_n_inv),
-    .address0(local_out_address0),
-    .ce0(local_out_ce0),
-    .we0(local_out_we0),
-    .d0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_d0),
-    .q0(local_out_q0)
-);
-
-sobel_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2 grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139(
+sobel_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2 grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .ap_start(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start),
-    .ap_done(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_done),
-    .ap_idle(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_idle),
-    .ap_ready(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_ready),
-    .m_axi_gmem0_0_AWVALID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWVALID),
+    .ap_start(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_start),
+    .ap_done(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_done),
+    .ap_idle(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_idle),
+    .ap_ready(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_ready),
+    .m_axi_gmem0_0_AWVALID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWVALID),
     .m_axi_gmem0_0_AWREADY(1'b0),
-    .m_axi_gmem0_0_AWADDR(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWADDR),
-    .m_axi_gmem0_0_AWID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWID),
-    .m_axi_gmem0_0_AWLEN(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWLEN),
-    .m_axi_gmem0_0_AWSIZE(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWSIZE),
-    .m_axi_gmem0_0_AWBURST(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWBURST),
-    .m_axi_gmem0_0_AWLOCK(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWLOCK),
-    .m_axi_gmem0_0_AWCACHE(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWCACHE),
-    .m_axi_gmem0_0_AWPROT(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWPROT),
-    .m_axi_gmem0_0_AWQOS(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWQOS),
-    .m_axi_gmem0_0_AWREGION(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWREGION),
-    .m_axi_gmem0_0_AWUSER(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_AWUSER),
-    .m_axi_gmem0_0_WVALID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WVALID),
+    .m_axi_gmem0_0_AWADDR(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWADDR),
+    .m_axi_gmem0_0_AWID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWID),
+    .m_axi_gmem0_0_AWLEN(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWLEN),
+    .m_axi_gmem0_0_AWSIZE(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWSIZE),
+    .m_axi_gmem0_0_AWBURST(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWBURST),
+    .m_axi_gmem0_0_AWLOCK(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWLOCK),
+    .m_axi_gmem0_0_AWCACHE(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWCACHE),
+    .m_axi_gmem0_0_AWPROT(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWPROT),
+    .m_axi_gmem0_0_AWQOS(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWQOS),
+    .m_axi_gmem0_0_AWREGION(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWREGION),
+    .m_axi_gmem0_0_AWUSER(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_AWUSER),
+    .m_axi_gmem0_0_WVALID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WVALID),
     .m_axi_gmem0_0_WREADY(1'b0),
-    .m_axi_gmem0_0_WDATA(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WDATA),
-    .m_axi_gmem0_0_WSTRB(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WSTRB),
-    .m_axi_gmem0_0_WLAST(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WLAST),
-    .m_axi_gmem0_0_WID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WID),
-    .m_axi_gmem0_0_WUSER(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_WUSER),
-    .m_axi_gmem0_0_ARVALID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARVALID),
+    .m_axi_gmem0_0_WDATA(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WDATA),
+    .m_axi_gmem0_0_WSTRB(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WSTRB),
+    .m_axi_gmem0_0_WLAST(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WLAST),
+    .m_axi_gmem0_0_WID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WID),
+    .m_axi_gmem0_0_WUSER(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_WUSER),
+    .m_axi_gmem0_0_ARVALID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARVALID),
     .m_axi_gmem0_0_ARREADY(gmem0_0_ARREADY),
-    .m_axi_gmem0_0_ARADDR(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARADDR),
-    .m_axi_gmem0_0_ARID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARID),
-    .m_axi_gmem0_0_ARLEN(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARLEN),
-    .m_axi_gmem0_0_ARSIZE(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARSIZE),
-    .m_axi_gmem0_0_ARBURST(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARBURST),
-    .m_axi_gmem0_0_ARLOCK(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARLOCK),
-    .m_axi_gmem0_0_ARCACHE(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARCACHE),
-    .m_axi_gmem0_0_ARPROT(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARPROT),
-    .m_axi_gmem0_0_ARQOS(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARQOS),
-    .m_axi_gmem0_0_ARREGION(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARREGION),
-    .m_axi_gmem0_0_ARUSER(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARUSER),
+    .m_axi_gmem0_0_ARADDR(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARADDR),
+    .m_axi_gmem0_0_ARID(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARID),
+    .m_axi_gmem0_0_ARLEN(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARLEN),
+    .m_axi_gmem0_0_ARSIZE(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARSIZE),
+    .m_axi_gmem0_0_ARBURST(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARBURST),
+    .m_axi_gmem0_0_ARLOCK(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARLOCK),
+    .m_axi_gmem0_0_ARCACHE(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARCACHE),
+    .m_axi_gmem0_0_ARPROT(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARPROT),
+    .m_axi_gmem0_0_ARQOS(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARQOS),
+    .m_axi_gmem0_0_ARREGION(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARREGION),
+    .m_axi_gmem0_0_ARUSER(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARUSER),
     .m_axi_gmem0_0_RVALID(gmem0_0_RVALID),
-    .m_axi_gmem0_0_RREADY(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_RREADY),
+    .m_axi_gmem0_0_RREADY(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_RREADY),
     .m_axi_gmem0_0_RDATA(gmem0_0_RDATA),
     .m_axi_gmem0_0_RLAST(1'b0),
     .m_axi_gmem0_0_RID(1'd0),
@@ -729,131 +980,91 @@ sobel_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2 grp_sobel_Pipeline_VITIS_LO
     .m_axi_gmem0_0_RUSER(1'd0),
     .m_axi_gmem0_0_RRESP(2'd0),
     .m_axi_gmem0_0_BVALID(1'b0),
-    .m_axi_gmem0_0_BREADY(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_BREADY),
+    .m_axi_gmem0_0_BREADY(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_BREADY),
     .m_axi_gmem0_0_BRESP(2'd0),
     .m_axi_gmem0_0_BID(1'd0),
     .m_axi_gmem0_0_BUSER(1'd0),
-    .image_in(image_in_read_reg_195),
-    .local_in_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_address0),
-    .local_in_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_ce0),
-    .local_in_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_we0),
-    .local_in_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_d0),
-    .local_in_1_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_address0),
-    .local_in_1_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_ce0),
-    .local_in_1_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_we0),
-    .local_in_1_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_d0),
-    .local_in_2_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_address0),
-    .local_in_2_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_ce0),
-    .local_in_2_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_we0),
-    .local_in_2_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_d0),
-    .local_in_3_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_address0),
-    .local_in_3_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_ce0),
-    .local_in_3_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_we0),
-    .local_in_3_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_d0),
-    .local_in_4_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_address0),
-    .local_in_4_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_ce0),
-    .local_in_4_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_we0),
-    .local_in_4_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_d0),
-    .local_in_5_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_address0),
-    .local_in_5_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_ce0),
-    .local_in_5_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_we0),
-    .local_in_5_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_d0),
-    .local_in_6_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_address0),
-    .local_in_6_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_ce0),
-    .local_in_6_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_we0),
-    .local_in_6_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_d0),
-    .local_in_7_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_address0),
-    .local_in_7_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_ce0),
-    .local_in_7_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_we0),
-    .local_in_7_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_d0),
-    .local_in_8_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_address0),
-    .local_in_8_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_ce0),
-    .local_in_8_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_we0),
-    .local_in_8_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_d0)
+    .image_in(image_in_read_reg_344),
+    .linebuffer_8_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_address0),
+    .linebuffer_8_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_ce0),
+    .linebuffer_8_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_we0),
+    .linebuffer_8_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_d0),
+    .linebuffer_7_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_address0),
+    .linebuffer_7_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_ce0),
+    .linebuffer_7_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_we0),
+    .linebuffer_7_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_d0),
+    .linebuffer_6_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_address0),
+    .linebuffer_6_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_ce0),
+    .linebuffer_6_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_we0),
+    .linebuffer_6_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_d0),
+    .linebuffer_5_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_address0),
+    .linebuffer_5_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_ce0),
+    .linebuffer_5_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_we0),
+    .linebuffer_5_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_d0),
+    .linebuffer_4_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_address0),
+    .linebuffer_4_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_ce0),
+    .linebuffer_4_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_we0),
+    .linebuffer_4_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_d0),
+    .linebuffer_3_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_address0),
+    .linebuffer_3_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_ce0),
+    .linebuffer_3_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_we0),
+    .linebuffer_3_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_d0),
+    .linebuffer_2_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_address0),
+    .linebuffer_2_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_ce0),
+    .linebuffer_2_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_we0),
+    .linebuffer_2_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_d0),
+    .linebuffer_1_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_address0),
+    .linebuffer_1_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_ce0),
+    .linebuffer_1_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_we0),
+    .linebuffer_1_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_d0),
+    .linebuffer_address0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_address0),
+    .linebuffer_ce0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_ce0),
+    .linebuffer_we0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_we0),
+    .linebuffer_d0(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_d0)
 );
 
-sobel_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4 grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155(
+sobel_sobel_Pipeline_VITIS_LOOP_44_3 grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196(
     .ap_clk(ap_clk),
     .ap_rst(ap_rst_n_inv),
-    .ap_start(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start),
-    .ap_done(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_done),
-    .ap_idle(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_idle),
-    .ap_ready(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_ready),
-    .local_out_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_address0),
-    .local_out_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_ce0),
-    .local_out_we0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_we0),
-    .local_out_d0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_d0),
-    .local_in_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_address0),
-    .local_in_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_ce0),
-    .local_in_q0(local_in_q0),
-    .local_in_1_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_1_address0),
-    .local_in_1_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_1_ce0),
-    .local_in_1_q0(local_in_1_q0),
-    .local_in_2_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_2_address0),
-    .local_in_2_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_2_ce0),
-    .local_in_2_q0(local_in_2_q0),
-    .local_in_3_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_3_address0),
-    .local_in_3_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_3_ce0),
-    .local_in_3_q0(local_in_3_q0),
-    .local_in_4_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_4_address0),
-    .local_in_4_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_4_ce0),
-    .local_in_4_q0(local_in_4_q0),
-    .local_in_5_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_5_address0),
-    .local_in_5_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_5_ce0),
-    .local_in_5_q0(local_in_5_q0),
-    .local_in_6_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_6_address0),
-    .local_in_6_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_6_ce0),
-    .local_in_6_q0(local_in_6_q0),
-    .local_in_7_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_7_address0),
-    .local_in_7_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_7_ce0),
-    .local_in_7_q0(local_in_7_q0),
-    .local_in_8_address0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_8_address0),
-    .local_in_8_ce0(grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_8_ce0),
-    .local_in_8_q0(local_in_8_q0)
-);
-
-sobel_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6 grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169(
-    .ap_clk(ap_clk),
-    .ap_rst(ap_rst_n_inv),
-    .ap_start(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start),
-    .ap_done(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_done),
-    .ap_idle(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_idle),
-    .ap_ready(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_ready),
-    .m_axi_gmem1_0_AWVALID(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWVALID),
+    .ap_start(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_start),
+    .ap_done(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_done),
+    .ap_idle(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_idle),
+    .ap_ready(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_ready),
+    .m_axi_gmem1_0_AWVALID(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWVALID),
     .m_axi_gmem1_0_AWREADY(gmem1_0_AWREADY),
-    .m_axi_gmem1_0_AWADDR(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWADDR),
-    .m_axi_gmem1_0_AWID(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWID),
-    .m_axi_gmem1_0_AWLEN(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWLEN),
-    .m_axi_gmem1_0_AWSIZE(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWSIZE),
-    .m_axi_gmem1_0_AWBURST(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWBURST),
-    .m_axi_gmem1_0_AWLOCK(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWLOCK),
-    .m_axi_gmem1_0_AWCACHE(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWCACHE),
-    .m_axi_gmem1_0_AWPROT(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWPROT),
-    .m_axi_gmem1_0_AWQOS(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWQOS),
-    .m_axi_gmem1_0_AWREGION(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWREGION),
-    .m_axi_gmem1_0_AWUSER(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWUSER),
-    .m_axi_gmem1_0_WVALID(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WVALID),
+    .m_axi_gmem1_0_AWADDR(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWADDR),
+    .m_axi_gmem1_0_AWID(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWID),
+    .m_axi_gmem1_0_AWLEN(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWLEN),
+    .m_axi_gmem1_0_AWSIZE(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWSIZE),
+    .m_axi_gmem1_0_AWBURST(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWBURST),
+    .m_axi_gmem1_0_AWLOCK(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWLOCK),
+    .m_axi_gmem1_0_AWCACHE(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWCACHE),
+    .m_axi_gmem1_0_AWPROT(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWPROT),
+    .m_axi_gmem1_0_AWQOS(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWQOS),
+    .m_axi_gmem1_0_AWREGION(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWREGION),
+    .m_axi_gmem1_0_AWUSER(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWUSER),
+    .m_axi_gmem1_0_WVALID(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WVALID),
     .m_axi_gmem1_0_WREADY(gmem1_0_WREADY),
-    .m_axi_gmem1_0_WDATA(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WDATA),
-    .m_axi_gmem1_0_WSTRB(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WSTRB),
-    .m_axi_gmem1_0_WLAST(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WLAST),
-    .m_axi_gmem1_0_WID(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WID),
-    .m_axi_gmem1_0_WUSER(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WUSER),
-    .m_axi_gmem1_0_ARVALID(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARVALID),
+    .m_axi_gmem1_0_WDATA(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WDATA),
+    .m_axi_gmem1_0_WSTRB(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WSTRB),
+    .m_axi_gmem1_0_WLAST(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WLAST),
+    .m_axi_gmem1_0_WID(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WID),
+    .m_axi_gmem1_0_WUSER(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WUSER),
+    .m_axi_gmem1_0_ARVALID(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARVALID),
     .m_axi_gmem1_0_ARREADY(1'b0),
-    .m_axi_gmem1_0_ARADDR(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARADDR),
-    .m_axi_gmem1_0_ARID(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARID),
-    .m_axi_gmem1_0_ARLEN(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARLEN),
-    .m_axi_gmem1_0_ARSIZE(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARSIZE),
-    .m_axi_gmem1_0_ARBURST(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARBURST),
-    .m_axi_gmem1_0_ARLOCK(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARLOCK),
-    .m_axi_gmem1_0_ARCACHE(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARCACHE),
-    .m_axi_gmem1_0_ARPROT(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARPROT),
-    .m_axi_gmem1_0_ARQOS(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARQOS),
-    .m_axi_gmem1_0_ARREGION(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARREGION),
-    .m_axi_gmem1_0_ARUSER(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_ARUSER),
+    .m_axi_gmem1_0_ARADDR(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARADDR),
+    .m_axi_gmem1_0_ARID(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARID),
+    .m_axi_gmem1_0_ARLEN(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARLEN),
+    .m_axi_gmem1_0_ARSIZE(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARSIZE),
+    .m_axi_gmem1_0_ARBURST(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARBURST),
+    .m_axi_gmem1_0_ARLOCK(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARLOCK),
+    .m_axi_gmem1_0_ARCACHE(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARCACHE),
+    .m_axi_gmem1_0_ARPROT(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARPROT),
+    .m_axi_gmem1_0_ARQOS(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARQOS),
+    .m_axi_gmem1_0_ARREGION(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARREGION),
+    .m_axi_gmem1_0_ARUSER(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_ARUSER),
     .m_axi_gmem1_0_RVALID(1'b0),
-    .m_axi_gmem1_0_RREADY(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_RREADY),
+    .m_axi_gmem1_0_RREADY(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_RREADY),
     .m_axi_gmem1_0_RDATA(8'd0),
     .m_axi_gmem1_0_RLAST(1'b0),
     .m_axi_gmem1_0_RID(1'd0),
@@ -861,14 +1072,297 @@ sobel_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6 grp_sobel_Pipeline_VITIS_LO
     .m_axi_gmem1_0_RUSER(1'd0),
     .m_axi_gmem1_0_RRESP(2'd0),
     .m_axi_gmem1_0_BVALID(gmem1_0_BVALID),
-    .m_axi_gmem1_0_BREADY(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_BREADY),
+    .m_axi_gmem1_0_BREADY(grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_BREADY),
     .m_axi_gmem1_0_BRESP(2'd0),
     .m_axi_gmem1_0_BID(1'd0),
     .m_axi_gmem1_0_BUSER(1'd0),
-    .image_out(image_out_read_reg_189),
-    .local_out_address0(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_local_out_address0),
-    .local_out_ce0(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_local_out_ce0),
-    .local_out_q0(local_out_q0)
+    .image_out(image_out_read_reg_336)
+);
+
+sobel_sobel_Pipeline_VITIS_LOOP_57_5 grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_start),
+    .ap_done(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_done),
+    .ap_idle(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_idle),
+    .ap_ready(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_ready),
+    .m_axi_gmem1_0_AWVALID(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWVALID),
+    .m_axi_gmem1_0_AWREADY(gmem1_0_AWREADY),
+    .m_axi_gmem1_0_AWADDR(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWADDR),
+    .m_axi_gmem1_0_AWID(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWID),
+    .m_axi_gmem1_0_AWLEN(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWLEN),
+    .m_axi_gmem1_0_AWSIZE(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWSIZE),
+    .m_axi_gmem1_0_AWBURST(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWBURST),
+    .m_axi_gmem1_0_AWLOCK(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWLOCK),
+    .m_axi_gmem1_0_AWCACHE(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWCACHE),
+    .m_axi_gmem1_0_AWPROT(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWPROT),
+    .m_axi_gmem1_0_AWQOS(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWQOS),
+    .m_axi_gmem1_0_AWREGION(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWREGION),
+    .m_axi_gmem1_0_AWUSER(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWUSER),
+    .m_axi_gmem1_0_WVALID(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WVALID),
+    .m_axi_gmem1_0_WREADY(gmem1_0_WREADY),
+    .m_axi_gmem1_0_WDATA(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WDATA),
+    .m_axi_gmem1_0_WSTRB(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WSTRB),
+    .m_axi_gmem1_0_WLAST(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WLAST),
+    .m_axi_gmem1_0_WID(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WID),
+    .m_axi_gmem1_0_WUSER(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WUSER),
+    .m_axi_gmem1_0_ARVALID(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARVALID),
+    .m_axi_gmem1_0_ARREADY(1'b0),
+    .m_axi_gmem1_0_ARADDR(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARADDR),
+    .m_axi_gmem1_0_ARID(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARID),
+    .m_axi_gmem1_0_ARLEN(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARLEN),
+    .m_axi_gmem1_0_ARSIZE(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARSIZE),
+    .m_axi_gmem1_0_ARBURST(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARBURST),
+    .m_axi_gmem1_0_ARLOCK(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARLOCK),
+    .m_axi_gmem1_0_ARCACHE(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARCACHE),
+    .m_axi_gmem1_0_ARPROT(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARPROT),
+    .m_axi_gmem1_0_ARQOS(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARQOS),
+    .m_axi_gmem1_0_ARREGION(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARREGION),
+    .m_axi_gmem1_0_ARUSER(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_ARUSER),
+    .m_axi_gmem1_0_RVALID(1'b0),
+    .m_axi_gmem1_0_RREADY(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_RREADY),
+    .m_axi_gmem1_0_RDATA(8'd0),
+    .m_axi_gmem1_0_RLAST(1'b0),
+    .m_axi_gmem1_0_RID(1'd0),
+    .m_axi_gmem1_0_RFIFONUM(11'd0),
+    .m_axi_gmem1_0_RUSER(1'd0),
+    .m_axi_gmem1_0_RRESP(2'd0),
+    .m_axi_gmem1_0_BVALID(gmem1_0_BVALID),
+    .m_axi_gmem1_0_BREADY(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_BREADY),
+    .m_axi_gmem1_0_BRESP(2'd0),
+    .m_axi_gmem1_0_BID(1'd0),
+    .m_axi_gmem1_0_BUSER(1'd0),
+    .image_out(image_out_read_reg_336),
+    .zext_ln57(tmp_s_reg_378),
+    .linebuffer_address0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_address0),
+    .linebuffer_ce0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_ce0),
+    .linebuffer_q0(linebuffer_q0),
+    .linebuffer_address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_address1),
+    .linebuffer_ce1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_ce1),
+    .linebuffer_q1(linebuffer_q1),
+    .linebuffer_1_address0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_address0),
+    .linebuffer_1_ce0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_ce0),
+    .linebuffer_1_q0(linebuffer_1_q0),
+    .linebuffer_1_address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_address1),
+    .linebuffer_1_ce1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_ce1),
+    .linebuffer_1_q1(linebuffer_1_q1),
+    .linebuffer_2_address0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_address0),
+    .linebuffer_2_ce0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_ce0),
+    .linebuffer_2_q0(linebuffer_2_q0),
+    .linebuffer_2_address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_address1),
+    .linebuffer_2_ce1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_ce1),
+    .linebuffer_2_q1(linebuffer_2_q1),
+    .linebuffer_3_address0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_3_address0),
+    .linebuffer_3_ce0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_3_ce0),
+    .linebuffer_3_q0(linebuffer_3_q0),
+    .linebuffer_4_address0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_4_address0),
+    .linebuffer_4_ce0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_4_ce0),
+    .linebuffer_4_q0(linebuffer_4_q0),
+    .linebuffer_5_address0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_5_address0),
+    .linebuffer_5_ce0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_5_ce0),
+    .linebuffer_5_q0(linebuffer_5_q0),
+    .linebuffer_6_address0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_address0),
+    .linebuffer_6_ce0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_ce0),
+    .linebuffer_6_q0(linebuffer_6_q0),
+    .linebuffer_6_address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_address1),
+    .linebuffer_6_ce1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_ce1),
+    .linebuffer_6_q1(linebuffer_6_q1),
+    .linebuffer_7_address0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_address0),
+    .linebuffer_7_ce0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_ce0),
+    .linebuffer_7_q0(linebuffer_7_q0),
+    .linebuffer_7_address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_address1),
+    .linebuffer_7_ce1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_ce1),
+    .linebuffer_7_q1(linebuffer_7_q1),
+    .linebuffer_8_address0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_address0),
+    .linebuffer_8_ce0(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_ce0),
+    .linebuffer_8_q0(linebuffer_8_q0),
+    .linebuffer_8_address1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_address1),
+    .linebuffer_8_ce1(grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_ce1),
+    .linebuffer_8_q1(linebuffer_8_q1)
+);
+
+sobel_sobel_Pipeline_4 grp_sobel_Pipeline_4_fu_220(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(grp_sobel_Pipeline_4_fu_220_ap_start),
+    .ap_done(grp_sobel_Pipeline_4_fu_220_ap_done),
+    .ap_idle(grp_sobel_Pipeline_4_fu_220_ap_idle),
+    .ap_ready(grp_sobel_Pipeline_4_fu_220_ap_ready),
+    .linebuffer_5_address0(grp_sobel_Pipeline_4_fu_220_linebuffer_5_address0),
+    .linebuffer_5_ce0(grp_sobel_Pipeline_4_fu_220_linebuffer_5_ce0),
+    .linebuffer_5_q0(linebuffer_5_q0),
+    .linebuffer_4_address0(grp_sobel_Pipeline_4_fu_220_linebuffer_4_address0),
+    .linebuffer_4_ce0(grp_sobel_Pipeline_4_fu_220_linebuffer_4_ce0),
+    .linebuffer_4_q0(linebuffer_4_q0),
+    .linebuffer_3_address0(grp_sobel_Pipeline_4_fu_220_linebuffer_3_address0),
+    .linebuffer_3_ce0(grp_sobel_Pipeline_4_fu_220_linebuffer_3_ce0),
+    .linebuffer_3_q0(linebuffer_3_q0),
+    .linebuffer_2_address0(grp_sobel_Pipeline_4_fu_220_linebuffer_2_address0),
+    .linebuffer_2_ce0(grp_sobel_Pipeline_4_fu_220_linebuffer_2_ce0),
+    .linebuffer_2_we0(grp_sobel_Pipeline_4_fu_220_linebuffer_2_we0),
+    .linebuffer_2_d0(grp_sobel_Pipeline_4_fu_220_linebuffer_2_d0),
+    .linebuffer_1_address0(grp_sobel_Pipeline_4_fu_220_linebuffer_1_address0),
+    .linebuffer_1_ce0(grp_sobel_Pipeline_4_fu_220_linebuffer_1_ce0),
+    .linebuffer_1_we0(grp_sobel_Pipeline_4_fu_220_linebuffer_1_we0),
+    .linebuffer_1_d0(grp_sobel_Pipeline_4_fu_220_linebuffer_1_d0),
+    .linebuffer_address0(grp_sobel_Pipeline_4_fu_220_linebuffer_address0),
+    .linebuffer_ce0(grp_sobel_Pipeline_4_fu_220_linebuffer_ce0),
+    .linebuffer_we0(grp_sobel_Pipeline_4_fu_220_linebuffer_we0),
+    .linebuffer_d0(grp_sobel_Pipeline_4_fu_220_linebuffer_d0)
+);
+
+sobel_sobel_Pipeline_5 grp_sobel_Pipeline_5_fu_230(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(grp_sobel_Pipeline_5_fu_230_ap_start),
+    .ap_done(grp_sobel_Pipeline_5_fu_230_ap_done),
+    .ap_idle(grp_sobel_Pipeline_5_fu_230_ap_idle),
+    .ap_ready(grp_sobel_Pipeline_5_fu_230_ap_ready),
+    .linebuffer_8_address0(grp_sobel_Pipeline_5_fu_230_linebuffer_8_address0),
+    .linebuffer_8_ce0(grp_sobel_Pipeline_5_fu_230_linebuffer_8_ce0),
+    .linebuffer_8_q0(linebuffer_8_q0),
+    .linebuffer_7_address0(grp_sobel_Pipeline_5_fu_230_linebuffer_7_address0),
+    .linebuffer_7_ce0(grp_sobel_Pipeline_5_fu_230_linebuffer_7_ce0),
+    .linebuffer_7_q0(linebuffer_7_q0),
+    .linebuffer_6_address0(grp_sobel_Pipeline_5_fu_230_linebuffer_6_address0),
+    .linebuffer_6_ce0(grp_sobel_Pipeline_5_fu_230_linebuffer_6_ce0),
+    .linebuffer_6_q0(linebuffer_6_q0),
+    .linebuffer_5_address0(grp_sobel_Pipeline_5_fu_230_linebuffer_5_address0),
+    .linebuffer_5_ce0(grp_sobel_Pipeline_5_fu_230_linebuffer_5_ce0),
+    .linebuffer_5_we0(grp_sobel_Pipeline_5_fu_230_linebuffer_5_we0),
+    .linebuffer_5_d0(grp_sobel_Pipeline_5_fu_230_linebuffer_5_d0),
+    .linebuffer_4_address0(grp_sobel_Pipeline_5_fu_230_linebuffer_4_address0),
+    .linebuffer_4_ce0(grp_sobel_Pipeline_5_fu_230_linebuffer_4_ce0),
+    .linebuffer_4_we0(grp_sobel_Pipeline_5_fu_230_linebuffer_4_we0),
+    .linebuffer_4_d0(grp_sobel_Pipeline_5_fu_230_linebuffer_4_d0),
+    .linebuffer_3_address0(grp_sobel_Pipeline_5_fu_230_linebuffer_3_address0),
+    .linebuffer_3_ce0(grp_sobel_Pipeline_5_fu_230_linebuffer_3_ce0),
+    .linebuffer_3_we0(grp_sobel_Pipeline_5_fu_230_linebuffer_3_we0),
+    .linebuffer_3_d0(grp_sobel_Pipeline_5_fu_230_linebuffer_3_d0)
+);
+
+sobel_sobel_Pipeline_VITIS_LOOP_95_6 grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_start),
+    .ap_done(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_done),
+    .ap_idle(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_idle),
+    .ap_ready(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_ready),
+    .m_axi_gmem0_0_AWVALID(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWVALID),
+    .m_axi_gmem0_0_AWREADY(1'b0),
+    .m_axi_gmem0_0_AWADDR(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWADDR),
+    .m_axi_gmem0_0_AWID(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWID),
+    .m_axi_gmem0_0_AWLEN(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWLEN),
+    .m_axi_gmem0_0_AWSIZE(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWSIZE),
+    .m_axi_gmem0_0_AWBURST(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWBURST),
+    .m_axi_gmem0_0_AWLOCK(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWLOCK),
+    .m_axi_gmem0_0_AWCACHE(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWCACHE),
+    .m_axi_gmem0_0_AWPROT(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWPROT),
+    .m_axi_gmem0_0_AWQOS(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWQOS),
+    .m_axi_gmem0_0_AWREGION(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWREGION),
+    .m_axi_gmem0_0_AWUSER(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_AWUSER),
+    .m_axi_gmem0_0_WVALID(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WVALID),
+    .m_axi_gmem0_0_WREADY(1'b0),
+    .m_axi_gmem0_0_WDATA(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WDATA),
+    .m_axi_gmem0_0_WSTRB(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WSTRB),
+    .m_axi_gmem0_0_WLAST(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WLAST),
+    .m_axi_gmem0_0_WID(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WID),
+    .m_axi_gmem0_0_WUSER(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_WUSER),
+    .m_axi_gmem0_0_ARVALID(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARVALID),
+    .m_axi_gmem0_0_ARREADY(gmem0_0_ARREADY),
+    .m_axi_gmem0_0_ARADDR(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARADDR),
+    .m_axi_gmem0_0_ARID(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARID),
+    .m_axi_gmem0_0_ARLEN(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARLEN),
+    .m_axi_gmem0_0_ARSIZE(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARSIZE),
+    .m_axi_gmem0_0_ARBURST(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARBURST),
+    .m_axi_gmem0_0_ARLOCK(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARLOCK),
+    .m_axi_gmem0_0_ARCACHE(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARCACHE),
+    .m_axi_gmem0_0_ARPROT(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARPROT),
+    .m_axi_gmem0_0_ARQOS(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARQOS),
+    .m_axi_gmem0_0_ARREGION(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARREGION),
+    .m_axi_gmem0_0_ARUSER(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARUSER),
+    .m_axi_gmem0_0_RVALID(gmem0_0_RVALID),
+    .m_axi_gmem0_0_RREADY(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_RREADY),
+    .m_axi_gmem0_0_RDATA(gmem0_0_RDATA),
+    .m_axi_gmem0_0_RLAST(1'b0),
+    .m_axi_gmem0_0_RID(1'd0),
+    .m_axi_gmem0_0_RFIFONUM(gmem0_0_RFIFONUM),
+    .m_axi_gmem0_0_RUSER(1'd0),
+    .m_axi_gmem0_0_RRESP(2'd0),
+    .m_axi_gmem0_0_BVALID(1'b0),
+    .m_axi_gmem0_0_BREADY(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_BREADY),
+    .m_axi_gmem0_0_BRESP(2'd0),
+    .m_axi_gmem0_0_BID(1'd0),
+    .m_axi_gmem0_0_BUSER(1'd0),
+    .add_ln54(add_ln54_reg_361),
+    .linebuffer_8_address0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_address0),
+    .linebuffer_8_ce0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_ce0),
+    .linebuffer_8_we0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_we0),
+    .linebuffer_8_d0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_d0),
+    .linebuffer_7_address0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_address0),
+    .linebuffer_7_ce0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_ce0),
+    .linebuffer_7_we0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_we0),
+    .linebuffer_7_d0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_d0),
+    .linebuffer_6_address0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_address0),
+    .linebuffer_6_ce0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_ce0),
+    .linebuffer_6_we0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_we0),
+    .linebuffer_6_d0(grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_d0)
+);
+
+sobel_sobel_Pipeline_VITIS_LOOP_108_7 grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250(
+    .ap_clk(ap_clk),
+    .ap_rst(ap_rst_n_inv),
+    .ap_start(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_start),
+    .ap_done(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_done),
+    .ap_idle(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_idle),
+    .ap_ready(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_ready),
+    .m_axi_gmem1_0_AWVALID(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWVALID),
+    .m_axi_gmem1_0_AWREADY(gmem1_0_AWREADY),
+    .m_axi_gmem1_0_AWADDR(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWADDR),
+    .m_axi_gmem1_0_AWID(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWID),
+    .m_axi_gmem1_0_AWLEN(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWLEN),
+    .m_axi_gmem1_0_AWSIZE(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWSIZE),
+    .m_axi_gmem1_0_AWBURST(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWBURST),
+    .m_axi_gmem1_0_AWLOCK(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWLOCK),
+    .m_axi_gmem1_0_AWCACHE(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWCACHE),
+    .m_axi_gmem1_0_AWPROT(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWPROT),
+    .m_axi_gmem1_0_AWQOS(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWQOS),
+    .m_axi_gmem1_0_AWREGION(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWREGION),
+    .m_axi_gmem1_0_AWUSER(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWUSER),
+    .m_axi_gmem1_0_WVALID(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WVALID),
+    .m_axi_gmem1_0_WREADY(gmem1_0_WREADY),
+    .m_axi_gmem1_0_WDATA(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WDATA),
+    .m_axi_gmem1_0_WSTRB(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WSTRB),
+    .m_axi_gmem1_0_WLAST(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WLAST),
+    .m_axi_gmem1_0_WID(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WID),
+    .m_axi_gmem1_0_WUSER(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WUSER),
+    .m_axi_gmem1_0_ARVALID(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARVALID),
+    .m_axi_gmem1_0_ARREADY(1'b0),
+    .m_axi_gmem1_0_ARADDR(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARADDR),
+    .m_axi_gmem1_0_ARID(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARID),
+    .m_axi_gmem1_0_ARLEN(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARLEN),
+    .m_axi_gmem1_0_ARSIZE(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARSIZE),
+    .m_axi_gmem1_0_ARBURST(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARBURST),
+    .m_axi_gmem1_0_ARLOCK(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARLOCK),
+    .m_axi_gmem1_0_ARCACHE(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARCACHE),
+    .m_axi_gmem1_0_ARPROT(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARPROT),
+    .m_axi_gmem1_0_ARQOS(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARQOS),
+    .m_axi_gmem1_0_ARREGION(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARREGION),
+    .m_axi_gmem1_0_ARUSER(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_ARUSER),
+    .m_axi_gmem1_0_RVALID(1'b0),
+    .m_axi_gmem1_0_RREADY(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_RREADY),
+    .m_axi_gmem1_0_RDATA(8'd0),
+    .m_axi_gmem1_0_RLAST(1'b0),
+    .m_axi_gmem1_0_RID(1'd0),
+    .m_axi_gmem1_0_RFIFONUM(11'd0),
+    .m_axi_gmem1_0_RUSER(1'd0),
+    .m_axi_gmem1_0_RRESP(2'd0),
+    .m_axi_gmem1_0_BVALID(gmem1_0_BVALID),
+    .m_axi_gmem1_0_BREADY(grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_BREADY),
+    .m_axi_gmem1_0_BRESP(2'd0),
+    .m_axi_gmem1_0_BID(1'd0),
+    .m_axi_gmem1_0_BUSER(1'd0),
+    .add_ln108(add_ln108_reg_383)
 );
 
 sobel_control_s_axi #(
@@ -1078,8 +1572,8 @@ gmem1_m_axi_U(
     .I_CH0_AWLEN(gmem1_0_AWLEN),
     .I_CH0_WVALID(gmem1_0_WVALID),
     .I_CH0_WREADY(gmem1_0_WREADY),
-    .I_CH0_WDATA(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WDATA),
-    .I_CH0_WSTRB(grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WSTRB),
+    .I_CH0_WDATA(gmem1_0_WDATA),
+    .I_CH0_WSTRB(gmem1_0_WSTRB),
     .I_CH0_BVALID(gmem1_0_BVALID),
     .I_CH0_BREADY(gmem1_0_BREADY)
 );
@@ -1094,78 +1588,153 @@ end
 
 always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
-        grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg <= 1'b0;
+        grp_sobel_Pipeline_4_fu_220_ap_start_reg <= 1'b0;
+    end else begin
+        if ((1'b1 == ap_CS_fsm_state22)) begin
+            grp_sobel_Pipeline_4_fu_220_ap_start_reg <= 1'b1;
+        end else if ((grp_sobel_Pipeline_4_fu_220_ap_ready == 1'b1)) begin
+            grp_sobel_Pipeline_4_fu_220_ap_start_reg <= 1'b0;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (ap_rst_n_inv == 1'b1) begin
+        grp_sobel_Pipeline_5_fu_230_ap_start_reg <= 1'b0;
+    end else begin
+        if ((1'b1 == ap_CS_fsm_state24)) begin
+            grp_sobel_Pipeline_5_fu_230_ap_start_reg <= 1'b1;
+        end else if ((grp_sobel_Pipeline_5_fu_230_ap_ready == 1'b1)) begin
+            grp_sobel_Pipeline_5_fu_230_ap_start_reg <= 1'b0;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (ap_rst_n_inv == 1'b1) begin
+        grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_start_reg <= 1'b0;
+    end else begin
+        if ((1'b1 == ap_CS_fsm_state29)) begin
+            grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_start_reg <= 1'b1;
+        end else if ((grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_ready == 1'b1)) begin
+            grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_start_reg <= 1'b0;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (ap_rst_n_inv == 1'b1) begin
+        grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_start_reg <= 1'b0;
     end else begin
         if ((1'b1 == ap_CS_fsm_state10)) begin
-            grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg <= 1'b1;
-        end else if ((grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_ready == 1'b1)) begin
-            grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg <= 1'b0;
+            grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_start_reg <= 1'b1;
+        end else if ((grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_ready == 1'b1)) begin
+            grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
-        grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg <= 1'b0;
+        grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_start_reg <= 1'b0;
     end else begin
-        if ((1'b1 == ap_CS_fsm_state12)) begin
-            grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg <= 1'b1;
-        end else if ((grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_ready == 1'b1)) begin
-            grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg <= 1'b0;
+        if ((1'b1 == ap_CS_fsm_state10)) begin
+            grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_start_reg <= 1'b1;
+        end else if ((grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_ready == 1'b1)) begin
+            grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_start_reg <= 1'b0;
         end
     end
 end
 
 always @ (posedge ap_clk) begin
     if (ap_rst_n_inv == 1'b1) begin
-        grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg <= 1'b0;
+        grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_start_reg <= 1'b0;
     end else begin
-        if ((1'b1 == ap_CS_fsm_state14)) begin
-            grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg <= 1'b1;
-        end else if ((grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_ready == 1'b1)) begin
-            grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg <= 1'b0;
+        if (((icmp_ln54_fu_288_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state20))) begin
+            grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_start_reg <= 1'b1;
+        end else if ((grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_ready == 1'b1)) begin
+            grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_start_reg <= 1'b0;
         end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (ap_rst_n_inv == 1'b1) begin
+        grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_start_reg <= 1'b0;
+    end else begin
+        if ((1'b1 == ap_CS_fsm_state26)) begin
+            grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_start_reg <= 1'b1;
+        end else if ((grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_ready == 1'b1)) begin
+            grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_start_reg <= 1'b0;
+        end
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if (((ap_start == 1'b1) & (1'b1 == ap_CS_fsm_state1))) begin
+        y_fu_98 <= 9'd1;
+    end else if (((1'b1 == ap_CS_fsm_state27) & (1'b0 == ap_block_state27_on_subcall_done))) begin
+        y_fu_98 <= add_ln54_1_fu_313_p2;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state20)) begin
+        add_ln108_reg_383 <= add_ln108_fu_303_p2;
+        tmp_s_reg_378[17 : 9] <= tmp_s_fu_294_p3[17 : 9];
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state11)) begin
+        add_ln54_reg_361 <= add_ln54_fu_274_p2;
+    end
+end
+
+always @ (posedge ap_clk) begin
+    if ((1'b1 == ap_CS_fsm_state21)) begin
+        icmp_ln90_reg_389 <= icmp_ln90_fu_308_p2;
     end
 end
 
 always @ (posedge ap_clk) begin
     if ((1'b1 == ap_CS_fsm_state1)) begin
-        image_in_read_reg_195 <= image_in;
-        image_out_read_reg_189 <= image_out;
+        image_in_read_reg_344 <= image_in;
+        image_out_read_reg_336 <= image_out;
     end
 end
 
 assign ap_ST_fsm_state10_blk = 1'b0;
 
 always @ (*) begin
-    if ((grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_done == 1'b0)) begin
+    if ((1'b1 == ap_block_state11_on_subcall_done)) begin
         ap_ST_fsm_state11_blk = 1'b1;
     end else begin
         ap_ST_fsm_state11_blk = 1'b0;
     end
 end
 
-assign ap_ST_fsm_state12_blk = 1'b0;
-
 always @ (*) begin
-    if (((gmem1_0_AWREADY == 1'b0) | (grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_done == 1'b0))) begin
-        ap_ST_fsm_state13_blk = 1'b1;
+    if ((gmem0_0_ARREADY == 1'b0)) begin
+        ap_ST_fsm_state12_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state13_blk = 1'b0;
+        ap_ST_fsm_state12_blk = 1'b0;
     end
 end
+
+assign ap_ST_fsm_state13_blk = 1'b0;
 
 assign ap_ST_fsm_state14_blk = 1'b0;
 
+assign ap_ST_fsm_state15_blk = 1'b0;
+
 always @ (*) begin
-    if ((grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_done == 1'b0)) begin
-        ap_ST_fsm_state15_blk = 1'b1;
+    if ((gmem1_0_BVALID == 1'b0)) begin
+        ap_ST_fsm_state16_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state15_blk = 1'b0;
+        ap_ST_fsm_state16_blk = 1'b0;
     end
 end
-
-assign ap_ST_fsm_state16_blk = 1'b0;
 
 assign ap_ST_fsm_state17_blk = 1'b0;
 
@@ -1181,19 +1750,85 @@ always @ (*) begin
     end
 end
 
+assign ap_ST_fsm_state20_blk = 1'b0;
+
 always @ (*) begin
-    if ((gmem1_0_BVALID == 1'b0)) begin
-        ap_ST_fsm_state20_blk = 1'b1;
+    if ((grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_done == 1'b0)) begin
+        ap_ST_fsm_state21_blk = 1'b1;
     end else begin
-        ap_ST_fsm_state20_blk = 1'b0;
+        ap_ST_fsm_state21_blk = 1'b0;
     end
 end
+
+assign ap_ST_fsm_state22_blk = 1'b0;
+
+always @ (*) begin
+    if ((grp_sobel_Pipeline_4_fu_220_ap_done == 1'b0)) begin
+        ap_ST_fsm_state23_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state23_blk = 1'b0;
+    end
+end
+
+assign ap_ST_fsm_state24_blk = 1'b0;
+
+always @ (*) begin
+    if ((grp_sobel_Pipeline_5_fu_230_ap_done == 1'b0)) begin
+        ap_ST_fsm_state25_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state25_blk = 1'b0;
+    end
+end
+
+assign ap_ST_fsm_state26_blk = 1'b0;
+
+always @ (*) begin
+    if ((1'b1 == ap_block_state27_on_subcall_done)) begin
+        ap_ST_fsm_state27_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state27_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((gmem1_0_AWREADY == 1'b0)) begin
+        ap_ST_fsm_state28_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state28_blk = 1'b0;
+    end
+end
+
+assign ap_ST_fsm_state29_blk = 1'b0;
 
 always @ (*) begin
     if ((gmem0_0_ARREADY == 1'b0)) begin
         ap_ST_fsm_state2_blk = 1'b1;
     end else begin
         ap_ST_fsm_state2_blk = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_done == 1'b0)) begin
+        ap_ST_fsm_state30_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state30_blk = 1'b0;
+    end
+end
+
+assign ap_ST_fsm_state31_blk = 1'b0;
+
+assign ap_ST_fsm_state32_blk = 1'b0;
+
+assign ap_ST_fsm_state33_blk = 1'b0;
+
+assign ap_ST_fsm_state34_blk = 1'b0;
+
+always @ (*) begin
+    if ((gmem1_0_BVALID == 1'b0)) begin
+        ap_ST_fsm_state35_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state35_blk = 1'b0;
     end
 end
 
@@ -1209,10 +1844,16 @@ assign ap_ST_fsm_state7_blk = 1'b0;
 
 assign ap_ST_fsm_state8_blk = 1'b0;
 
-assign ap_ST_fsm_state9_blk = 1'b0;
+always @ (*) begin
+    if ((gmem1_0_AWREADY == 1'b0)) begin
+        ap_ST_fsm_state9_blk = 1'b1;
+    end else begin
+        ap_ST_fsm_state9_blk = 1'b0;
+    end
+end
 
 always @ (*) begin
-    if (((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state20))) begin
+    if (((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state35))) begin
         ap_done = 1'b1;
     end else begin
         ap_done = 1'b0;
@@ -1228,7 +1869,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state20))) begin
+    if (((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state35))) begin
         ap_ready = 1'b1;
     end else begin
         ap_ready = 1'b0;
@@ -1236,45 +1877,57 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if (((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
-        gmem0_0_ARADDR = image_in_read_reg_195;
-    end else if (((1'b1 == ap_CS_fsm_state11) | (1'b1 == ap_CS_fsm_state10))) begin
-        gmem0_0_ARADDR = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARADDR;
+    if (((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state12))) begin
+        gmem0_0_ARADDR = add_ln54_reg_361;
+    end else if (((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+        gmem0_0_ARADDR = image_in_read_reg_344;
+    end else if (((1'b1 == ap_CS_fsm_state27) | (1'b1 == ap_CS_fsm_state26))) begin
+        gmem0_0_ARADDR = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARADDR;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem0_0_ARADDR = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARADDR;
     end else begin
         gmem0_0_ARADDR = 'bx;
     end
 end
 
 always @ (*) begin
-    if (((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
-        gmem0_0_ARLEN = 64'd262144;
-    end else if (((1'b1 == ap_CS_fsm_state11) | (1'b1 == ap_CS_fsm_state10))) begin
-        gmem0_0_ARLEN = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARLEN;
+    if (((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state12))) begin
+        gmem0_0_ARLEN = 64'd260608;
+    end else if (((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+        gmem0_0_ARLEN = 64'd1536;
+    end else if (((1'b1 == ap_CS_fsm_state27) | (1'b1 == ap_CS_fsm_state26))) begin
+        gmem0_0_ARLEN = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARLEN;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem0_0_ARLEN = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARLEN;
     end else begin
         gmem0_0_ARLEN = 'bx;
     end
 end
 
 always @ (*) begin
-    if (((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state2))) begin
+    if ((((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state12)) | ((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state2)))) begin
         gmem0_0_ARVALID = 1'b1;
-    end else if (((1'b1 == ap_CS_fsm_state11) | (1'b1 == ap_CS_fsm_state10))) begin
-        gmem0_0_ARVALID = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_ARVALID;
+    end else if (((1'b1 == ap_CS_fsm_state27) | (1'b1 == ap_CS_fsm_state26))) begin
+        gmem0_0_ARVALID = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_ARVALID;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem0_0_ARVALID = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_ARVALID;
     end else begin
         gmem0_0_ARVALID = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state11) | (1'b1 == ap_CS_fsm_state10))) begin
-        gmem0_0_RREADY = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_m_axi_gmem0_0_RREADY;
+    if (((1'b1 == ap_CS_fsm_state27) | (1'b1 == ap_CS_fsm_state26))) begin
+        gmem0_0_RREADY = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_m_axi_gmem0_0_RREADY;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem0_0_RREADY = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_m_axi_gmem0_0_RREADY;
     end else begin
         gmem0_0_RREADY = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state2)) begin
+    if (((1'b1 == ap_CS_fsm_state12) | (1'b1 == ap_CS_fsm_state2))) begin
         gmem0_blk_n_AR = m_axi_gmem0_ARREADY;
     end else begin
         gmem0_blk_n_AR = 1'b1;
@@ -1282,55 +1935,101 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((~((gmem1_0_AWREADY == 1'b0) | (grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_done == 1'b0)) & (1'b1 == ap_CS_fsm_state13))) begin
-        gmem1_0_AWADDR = image_out_read_reg_189;
-    end else if (((1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state14))) begin
-        gmem1_0_AWADDR = grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWADDR;
+    if (((gmem1_0_AWREADY == 1'b1) & (1'b1 == ap_CS_fsm_state28))) begin
+        gmem1_0_AWADDR = add_ln108_reg_383;
+    end else if (((gmem1_0_AWREADY == 1'b1) & (1'b1 == ap_CS_fsm_state9))) begin
+        gmem1_0_AWADDR = image_out_read_reg_336;
+    end else if (((1'b1 == ap_CS_fsm_state30) | (1'b1 == ap_CS_fsm_state29))) begin
+        gmem1_0_AWADDR = grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWADDR;
+    end else if (((1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20))) begin
+        gmem1_0_AWADDR = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWADDR;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem1_0_AWADDR = grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWADDR;
     end else begin
         gmem1_0_AWADDR = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((~((gmem1_0_AWREADY == 1'b0) | (grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_done == 1'b0)) & (1'b1 == ap_CS_fsm_state13))) begin
-        gmem1_0_AWLEN = 64'd262144;
-    end else if (((1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state14))) begin
-        gmem1_0_AWLEN = grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWLEN;
+    if ((((gmem1_0_AWREADY == 1'b1) & (1'b1 == ap_CS_fsm_state28)) | ((gmem1_0_AWREADY == 1'b1) & (1'b1 == ap_CS_fsm_state9)))) begin
+        gmem1_0_AWLEN = 64'd512;
+    end else if (((1'b1 == ap_CS_fsm_state30) | (1'b1 == ap_CS_fsm_state29))) begin
+        gmem1_0_AWLEN = grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWLEN;
+    end else if (((1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20))) begin
+        gmem1_0_AWLEN = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWLEN;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem1_0_AWLEN = grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWLEN;
     end else begin
         gmem1_0_AWLEN = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((~((gmem1_0_AWREADY == 1'b0) | (grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_done == 1'b0)) & (1'b1 == ap_CS_fsm_state13))) begin
+    if ((((gmem1_0_AWREADY == 1'b1) & (1'b1 == ap_CS_fsm_state28)) | ((gmem1_0_AWREADY == 1'b1) & (1'b1 == ap_CS_fsm_state9)))) begin
         gmem1_0_AWVALID = 1'b1;
-    end else if (((1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state14))) begin
-        gmem1_0_AWVALID = grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_AWVALID;
+    end else if (((1'b1 == ap_CS_fsm_state30) | (1'b1 == ap_CS_fsm_state29))) begin
+        gmem1_0_AWVALID = grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_AWVALID;
+    end else if (((1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20))) begin
+        gmem1_0_AWVALID = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_AWVALID;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem1_0_AWVALID = grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_AWVALID;
     end else begin
         gmem1_0_AWVALID = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state20))) begin
+    if ((((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state35)) | ((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state16)))) begin
         gmem1_0_BREADY = 1'b1;
-    end else if (((1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state14))) begin
-        gmem1_0_BREADY = grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_BREADY;
+    end else if (((1'b1 == ap_CS_fsm_state30) | (1'b1 == ap_CS_fsm_state29))) begin
+        gmem1_0_BREADY = grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_BREADY;
+    end else if (((1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20))) begin
+        gmem1_0_BREADY = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_BREADY;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem1_0_BREADY = grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_BREADY;
     end else begin
         gmem1_0_BREADY = 1'b0;
     end
 end
 
 always @ (*) begin
-    if (((1'b1 == ap_CS_fsm_state15) | (1'b1 == ap_CS_fsm_state14))) begin
-        gmem1_0_WVALID = grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_m_axi_gmem1_0_WVALID;
+    if (((1'b1 == ap_CS_fsm_state30) | (1'b1 == ap_CS_fsm_state29))) begin
+        gmem1_0_WDATA = grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WDATA;
+    end else if (((1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20))) begin
+        gmem1_0_WDATA = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WDATA;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem1_0_WDATA = grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WDATA;
+    end else begin
+        gmem1_0_WDATA = 'bx;
+    end
+end
+
+always @ (*) begin
+    if (((1'b1 == ap_CS_fsm_state30) | (1'b1 == ap_CS_fsm_state29))) begin
+        gmem1_0_WSTRB = grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WSTRB;
+    end else if (((1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20))) begin
+        gmem1_0_WSTRB = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WSTRB;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem1_0_WSTRB = grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WSTRB;
+    end else begin
+        gmem1_0_WSTRB = 'bx;
+    end
+end
+
+always @ (*) begin
+    if (((1'b1 == ap_CS_fsm_state30) | (1'b1 == ap_CS_fsm_state29))) begin
+        gmem1_0_WVALID = grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_m_axi_gmem1_0_WVALID;
+    end else if (((1'b1 == ap_CS_fsm_state21) | (1'b1 == ap_CS_fsm_state20))) begin
+        gmem1_0_WVALID = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_m_axi_gmem1_0_WVALID;
+    end else if (((1'b1 == ap_CS_fsm_state10) | (1'b1 == ap_CS_fsm_state11))) begin
+        gmem1_0_WVALID = grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_m_axi_gmem1_0_WVALID;
     end else begin
         gmem1_0_WVALID = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
+    if (((1'b1 == ap_CS_fsm_state28) | (1'b1 == ap_CS_fsm_state9))) begin
         gmem1_blk_n_AW = m_axi_gmem1_AWREADY;
     end else begin
         gmem1_blk_n_AW = 1'b1;
@@ -1338,7 +2037,7 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state20)) begin
+    if (((1'b1 == ap_CS_fsm_state35) | (1'b1 == ap_CS_fsm_state16))) begin
         gmem1_blk_n_B = m_axi_gmem1_BVALID;
     end else begin
         gmem1_blk_n_B = 1'b1;
@@ -1346,282 +2045,470 @@ always @ (*) begin
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_1_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_1_address0;
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_1_address0 = grp_sobel_Pipeline_4_fu_220_linebuffer_1_address0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_1_address0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_address0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_1_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_address0;
+        linebuffer_1_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_address0;
     end else begin
-        local_in_1_address0 = 'bx;
+        linebuffer_1_address0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_1_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_1_ce0;
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_1_ce0 = grp_sobel_Pipeline_4_fu_220_linebuffer_1_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_1_ce0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_ce0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_1_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_ce0;
+        linebuffer_1_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_ce0;
     end else begin
-        local_in_1_ce0 = 1'b0;
+        linebuffer_1_ce0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_1_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_1_we0;
+    if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_1_ce1 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_1_ce1;
     end else begin
-        local_in_1_we0 = 1'b0;
+        linebuffer_1_ce1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_2_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_2_address0;
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_1_d0 = grp_sobel_Pipeline_4_fu_220_linebuffer_1_d0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_2_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_address0;
+        linebuffer_1_d0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_d0;
     end else begin
-        local_in_2_address0 = 'bx;
+        linebuffer_1_d0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_2_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_2_ce0;
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_1_we0 = grp_sobel_Pipeline_4_fu_220_linebuffer_1_we0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_2_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_ce0;
+        linebuffer_1_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_1_we0;
     end else begin
-        local_in_2_ce0 = 1'b0;
+        linebuffer_1_we0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_2_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_2_we0;
-    end else begin
-        local_in_2_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_3_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_3_address0;
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_2_address0 = grp_sobel_Pipeline_4_fu_220_linebuffer_2_address0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_2_address0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_address0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_3_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_address0;
+        linebuffer_2_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_address0;
     end else begin
-        local_in_3_address0 = 'bx;
+        linebuffer_2_address0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_3_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_3_ce0;
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_2_ce0 = grp_sobel_Pipeline_4_fu_220_linebuffer_2_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_2_ce0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_ce0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_3_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_ce0;
+        linebuffer_2_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_ce0;
     end else begin
-        local_in_3_ce0 = 1'b0;
+        linebuffer_2_ce0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_3_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_3_we0;
+    if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_2_ce1 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_2_ce1;
     end else begin
-        local_in_3_we0 = 1'b0;
+        linebuffer_2_ce1 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_4_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_4_address0;
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_2_d0 = grp_sobel_Pipeline_4_fu_220_linebuffer_2_d0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_4_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_address0;
+        linebuffer_2_d0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_d0;
     end else begin
-        local_in_4_address0 = 'bx;
+        linebuffer_2_d0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_4_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_4_ce0;
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_2_we0 = grp_sobel_Pipeline_4_fu_220_linebuffer_2_we0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_4_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_ce0;
+        linebuffer_2_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_2_we0;
     end else begin
-        local_in_4_ce0 = 1'b0;
+        linebuffer_2_we0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_4_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_4_we0;
-    end else begin
-        local_in_4_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_5_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_5_address0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_3_address0 = grp_sobel_Pipeline_5_fu_230_linebuffer_3_address0;
+    end else if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_3_address0 = grp_sobel_Pipeline_4_fu_220_linebuffer_3_address0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_3_address0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_3_address0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_5_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_address0;
+        linebuffer_3_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_address0;
     end else begin
-        local_in_5_address0 = 'bx;
+        linebuffer_3_address0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_5_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_5_ce0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_3_ce0 = grp_sobel_Pipeline_5_fu_230_linebuffer_3_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_3_ce0 = grp_sobel_Pipeline_4_fu_220_linebuffer_3_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_3_ce0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_3_ce0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_5_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_ce0;
+        linebuffer_3_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_ce0;
     end else begin
-        local_in_5_ce0 = 1'b0;
+        linebuffer_3_ce0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_5_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_5_we0;
-    end else begin
-        local_in_5_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_6_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_6_address0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_3_d0 = grp_sobel_Pipeline_5_fu_230_linebuffer_3_d0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_6_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_address0;
+        linebuffer_3_d0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_d0;
     end else begin
-        local_in_6_address0 = 'bx;
+        linebuffer_3_d0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_6_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_6_ce0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_3_we0 = grp_sobel_Pipeline_5_fu_230_linebuffer_3_we0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_6_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_ce0;
+        linebuffer_3_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_3_we0;
     end else begin
-        local_in_6_ce0 = 1'b0;
+        linebuffer_3_we0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_6_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_6_we0;
-    end else begin
-        local_in_6_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_7_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_7_address0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_4_address0 = grp_sobel_Pipeline_5_fu_230_linebuffer_4_address0;
+    end else if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_4_address0 = grp_sobel_Pipeline_4_fu_220_linebuffer_4_address0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_4_address0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_4_address0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_7_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_address0;
+        linebuffer_4_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_address0;
     end else begin
-        local_in_7_address0 = 'bx;
+        linebuffer_4_address0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_7_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_7_ce0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_4_ce0 = grp_sobel_Pipeline_5_fu_230_linebuffer_4_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_4_ce0 = grp_sobel_Pipeline_4_fu_220_linebuffer_4_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_4_ce0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_4_ce0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_7_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_ce0;
+        linebuffer_4_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_ce0;
     end else begin
-        local_in_7_ce0 = 1'b0;
+        linebuffer_4_ce0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_7_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_7_we0;
-    end else begin
-        local_in_7_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_8_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_8_address0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_4_d0 = grp_sobel_Pipeline_5_fu_230_linebuffer_4_d0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_8_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_address0;
+        linebuffer_4_d0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_d0;
     end else begin
-        local_in_8_address0 = 'bx;
+        linebuffer_4_d0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_8_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_8_ce0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_4_we0 = grp_sobel_Pipeline_5_fu_230_linebuffer_4_we0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_8_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_ce0;
+        linebuffer_4_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_4_we0;
     end else begin
-        local_in_8_ce0 = 1'b0;
+        linebuffer_4_we0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_8_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_8_we0;
-    end else begin
-        local_in_8_we0 = 1'b0;
-    end
-end
-
-always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_address0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_5_address0 = grp_sobel_Pipeline_5_fu_230_linebuffer_5_address0;
+    end else if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_5_address0 = grp_sobel_Pipeline_4_fu_220_linebuffer_5_address0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_5_address0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_5_address0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_address0;
+        linebuffer_5_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_address0;
     end else begin
-        local_in_address0 = 'bx;
+        linebuffer_5_address0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_in_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_in_ce0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_5_ce0 = grp_sobel_Pipeline_5_fu_230_linebuffer_5_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_5_ce0 = grp_sobel_Pipeline_4_fu_220_linebuffer_5_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_5_ce0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_5_ce0;
     end else if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_ce0;
+        linebuffer_5_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_ce0;
     end else begin
-        local_in_ce0 = 1'b0;
+        linebuffer_5_ce0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state11)) begin
-        local_in_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_local_in_we0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_5_d0 = grp_sobel_Pipeline_5_fu_230_linebuffer_5_d0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_5_d0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_d0;
     end else begin
-        local_in_we0 = 1'b0;
+        linebuffer_5_d0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state15)) begin
-        local_out_address0 = grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_local_out_address0;
-    end else if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_out_address0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_address0;
+    if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_5_we0 = grp_sobel_Pipeline_5_fu_230_linebuffer_5_we0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_5_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_5_we0;
     end else begin
-        local_out_address0 = 'bx;
+        linebuffer_5_we0 = 1'b0;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state15)) begin
-        local_out_ce0 = grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_local_out_ce0;
-    end else if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_out_ce0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_ce0;
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_6_address0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_address0;
+    end else if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_6_address0 = grp_sobel_Pipeline_5_fu_230_linebuffer_6_address0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_6_address0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_address0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_6_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_address0;
     end else begin
-        local_out_ce0 = 1'b0;
+        linebuffer_6_address0 = 'bx;
     end
 end
 
 always @ (*) begin
-    if ((1'b1 == ap_CS_fsm_state13)) begin
-        local_out_we0 = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_local_out_we0;
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_6_ce0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_6_ce0 = grp_sobel_Pipeline_5_fu_230_linebuffer_6_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_6_ce0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_6_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_ce0;
     end else begin
-        local_out_we0 = 1'b0;
+        linebuffer_6_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_6_ce1 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_6_ce1;
+    end else begin
+        linebuffer_6_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_6_d0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_d0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_6_d0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_d0;
+    end else begin
+        linebuffer_6_d0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_6_we0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_6_we0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_6_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_6_we0;
+    end else begin
+        linebuffer_6_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_7_address0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_address0;
+    end else if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_7_address0 = grp_sobel_Pipeline_5_fu_230_linebuffer_7_address0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_7_address0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_address0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_7_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_address0;
+    end else begin
+        linebuffer_7_address0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_7_ce0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_7_ce0 = grp_sobel_Pipeline_5_fu_230_linebuffer_7_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_7_ce0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_7_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_ce0;
+    end else begin
+        linebuffer_7_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_7_ce1 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_7_ce1;
+    end else begin
+        linebuffer_7_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_7_d0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_d0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_7_d0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_d0;
+    end else begin
+        linebuffer_7_d0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_7_we0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_7_we0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_7_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_7_we0;
+    end else begin
+        linebuffer_7_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_8_address0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_address0;
+    end else if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_8_address0 = grp_sobel_Pipeline_5_fu_230_linebuffer_8_address0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_8_address0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_address0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_8_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_address0;
+    end else begin
+        linebuffer_8_address0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_8_ce0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state25)) begin
+        linebuffer_8_ce0 = grp_sobel_Pipeline_5_fu_230_linebuffer_8_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_8_ce0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_8_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_ce0;
+    end else begin
+        linebuffer_8_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_8_ce1 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_8_ce1;
+    end else begin
+        linebuffer_8_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_8_d0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_d0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_8_d0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_d0;
+    end else begin
+        linebuffer_8_d0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if (((icmp_ln90_reg_389 == 1'd1) & (1'b1 == ap_CS_fsm_state27))) begin
+        linebuffer_8_we0 = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_linebuffer_8_we0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_8_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_8_we0;
+    end else begin
+        linebuffer_8_we0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_address0 = grp_sobel_Pipeline_4_fu_220_linebuffer_address0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_address0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_address0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_address0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_address0;
+    end else begin
+        linebuffer_address0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_ce0 = grp_sobel_Pipeline_4_fu_220_linebuffer_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_ce0 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_ce0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_ce0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_ce0;
+    end else begin
+        linebuffer_ce0 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state21)) begin
+        linebuffer_ce1 = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_linebuffer_ce1;
+    end else begin
+        linebuffer_ce1 = 1'b0;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_d0 = grp_sobel_Pipeline_4_fu_220_linebuffer_d0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_d0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_d0;
+    end else begin
+        linebuffer_d0 = 'bx;
+    end
+end
+
+always @ (*) begin
+    if ((1'b1 == ap_CS_fsm_state23)) begin
+        linebuffer_we0 = grp_sobel_Pipeline_4_fu_220_linebuffer_we0;
+    end else if ((1'b1 == ap_CS_fsm_state11)) begin
+        linebuffer_we0 = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_linebuffer_we0;
+    end else begin
+        linebuffer_we0 = 1'b0;
     end
 end
 
@@ -1660,40 +2547,44 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state9;
         end
         ap_ST_fsm_state9 : begin
-            ap_NS_fsm = ap_ST_fsm_state10;
+            if (((gmem1_0_AWREADY == 1'b1) & (1'b1 == ap_CS_fsm_state9))) begin
+                ap_NS_fsm = ap_ST_fsm_state10;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state9;
+            end
         end
         ap_ST_fsm_state10 : begin
             ap_NS_fsm = ap_ST_fsm_state11;
         end
         ap_ST_fsm_state11 : begin
-            if (((grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state11))) begin
+            if (((1'b1 == ap_CS_fsm_state11) & (1'b0 == ap_block_state11_on_subcall_done))) begin
                 ap_NS_fsm = ap_ST_fsm_state12;
             end else begin
                 ap_NS_fsm = ap_ST_fsm_state11;
             end
         end
         ap_ST_fsm_state12 : begin
-            ap_NS_fsm = ap_ST_fsm_state13;
+            if (((gmem0_0_ARREADY == 1'b1) & (1'b1 == ap_CS_fsm_state12))) begin
+                ap_NS_fsm = ap_ST_fsm_state13;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state12;
+            end
         end
         ap_ST_fsm_state13 : begin
-            if ((~((gmem1_0_AWREADY == 1'b0) | (grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_done == 1'b0)) & (1'b1 == ap_CS_fsm_state13))) begin
-                ap_NS_fsm = ap_ST_fsm_state14;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state13;
-            end
+            ap_NS_fsm = ap_ST_fsm_state14;
         end
         ap_ST_fsm_state14 : begin
             ap_NS_fsm = ap_ST_fsm_state15;
         end
         ap_ST_fsm_state15 : begin
-            if (((grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state15))) begin
-                ap_NS_fsm = ap_ST_fsm_state16;
-            end else begin
-                ap_NS_fsm = ap_ST_fsm_state15;
-            end
+            ap_NS_fsm = ap_ST_fsm_state16;
         end
         ap_ST_fsm_state16 : begin
-            ap_NS_fsm = ap_ST_fsm_state17;
+            if (((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state16))) begin
+                ap_NS_fsm = ap_ST_fsm_state17;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state16;
+            end
         end
         ap_ST_fsm_state17 : begin
             ap_NS_fsm = ap_ST_fsm_state18;
@@ -1705,10 +2596,85 @@ always @ (*) begin
             ap_NS_fsm = ap_ST_fsm_state20;
         end
         ap_ST_fsm_state20 : begin
-            if (((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state20))) begin
+            if (((icmp_ln54_fu_288_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state20))) begin
+                ap_NS_fsm = ap_ST_fsm_state28;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state21;
+            end
+        end
+        ap_ST_fsm_state21 : begin
+            if (((grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_done == 1'b1) & (icmp_ln90_fu_308_p2 == 1'd0) & (1'b1 == ap_CS_fsm_state21))) begin
+                ap_NS_fsm = ap_ST_fsm_state27;
+            end else if (((grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_done == 1'b1) & (icmp_ln90_fu_308_p2 == 1'd1) & (1'b1 == ap_CS_fsm_state21))) begin
+                ap_NS_fsm = ap_ST_fsm_state22;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state21;
+            end
+        end
+        ap_ST_fsm_state22 : begin
+            ap_NS_fsm = ap_ST_fsm_state23;
+        end
+        ap_ST_fsm_state23 : begin
+            if (((grp_sobel_Pipeline_4_fu_220_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state23))) begin
+                ap_NS_fsm = ap_ST_fsm_state24;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state23;
+            end
+        end
+        ap_ST_fsm_state24 : begin
+            ap_NS_fsm = ap_ST_fsm_state25;
+        end
+        ap_ST_fsm_state25 : begin
+            if (((grp_sobel_Pipeline_5_fu_230_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state25))) begin
+                ap_NS_fsm = ap_ST_fsm_state26;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state25;
+            end
+        end
+        ap_ST_fsm_state26 : begin
+            ap_NS_fsm = ap_ST_fsm_state27;
+        end
+        ap_ST_fsm_state27 : begin
+            if (((1'b1 == ap_CS_fsm_state27) & (1'b0 == ap_block_state27_on_subcall_done))) begin
+                ap_NS_fsm = ap_ST_fsm_state20;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state27;
+            end
+        end
+        ap_ST_fsm_state28 : begin
+            if (((gmem1_0_AWREADY == 1'b1) & (1'b1 == ap_CS_fsm_state28))) begin
+                ap_NS_fsm = ap_ST_fsm_state29;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state28;
+            end
+        end
+        ap_ST_fsm_state29 : begin
+            ap_NS_fsm = ap_ST_fsm_state30;
+        end
+        ap_ST_fsm_state30 : begin
+            if (((grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_done == 1'b1) & (1'b1 == ap_CS_fsm_state30))) begin
+                ap_NS_fsm = ap_ST_fsm_state31;
+            end else begin
+                ap_NS_fsm = ap_ST_fsm_state30;
+            end
+        end
+        ap_ST_fsm_state31 : begin
+            ap_NS_fsm = ap_ST_fsm_state32;
+        end
+        ap_ST_fsm_state32 : begin
+            ap_NS_fsm = ap_ST_fsm_state33;
+        end
+        ap_ST_fsm_state33 : begin
+            ap_NS_fsm = ap_ST_fsm_state34;
+        end
+        ap_ST_fsm_state34 : begin
+            ap_NS_fsm = ap_ST_fsm_state35;
+        end
+        ap_ST_fsm_state35 : begin
+            if (((gmem1_0_BVALID == 1'b1) & (1'b1 == ap_CS_fsm_state35))) begin
                 ap_NS_fsm = ap_ST_fsm_state1;
             end else begin
-                ap_NS_fsm = ap_ST_fsm_state20;
+                ap_NS_fsm = ap_ST_fsm_state35;
             end
         end
         default : begin
@@ -1716,6 +2682,12 @@ always @ (*) begin
         end
     endcase
 end
+
+assign add_ln108_fu_303_p2 = (image_out_read_reg_336 + 64'd261632);
+
+assign add_ln54_1_fu_313_p2 = (y_fu_98 + 9'd1);
+
+assign add_ln54_fu_274_p2 = (image_in_read_reg_344 + 64'd1536);
 
 assign ap_CS_fsm_state1 = ap_CS_fsm[32'd0];
 
@@ -1725,24 +2697,70 @@ assign ap_CS_fsm_state11 = ap_CS_fsm[32'd10];
 
 assign ap_CS_fsm_state12 = ap_CS_fsm[32'd11];
 
-assign ap_CS_fsm_state13 = ap_CS_fsm[32'd12];
-
-assign ap_CS_fsm_state14 = ap_CS_fsm[32'd13];
-
-assign ap_CS_fsm_state15 = ap_CS_fsm[32'd14];
+assign ap_CS_fsm_state16 = ap_CS_fsm[32'd15];
 
 assign ap_CS_fsm_state2 = ap_CS_fsm[32'd1];
 
 assign ap_CS_fsm_state20 = ap_CS_fsm[32'd19];
 
+assign ap_CS_fsm_state21 = ap_CS_fsm[32'd20];
+
+assign ap_CS_fsm_state22 = ap_CS_fsm[32'd21];
+
+assign ap_CS_fsm_state23 = ap_CS_fsm[32'd22];
+
+assign ap_CS_fsm_state24 = ap_CS_fsm[32'd23];
+
+assign ap_CS_fsm_state25 = ap_CS_fsm[32'd24];
+
+assign ap_CS_fsm_state26 = ap_CS_fsm[32'd25];
+
+assign ap_CS_fsm_state27 = ap_CS_fsm[32'd26];
+
+assign ap_CS_fsm_state28 = ap_CS_fsm[32'd27];
+
+assign ap_CS_fsm_state29 = ap_CS_fsm[32'd28];
+
+assign ap_CS_fsm_state30 = ap_CS_fsm[32'd29];
+
+assign ap_CS_fsm_state35 = ap_CS_fsm[32'd34];
+
+assign ap_CS_fsm_state9 = ap_CS_fsm[32'd8];
+
+always @ (*) begin
+    ap_block_state11_on_subcall_done = ((grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_done == 1'b0) | (grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_done == 1'b0));
+end
+
+always @ (*) begin
+    ap_block_state27_on_subcall_done = ((grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_done == 1'b0) & (icmp_ln90_reg_389 == 1'd1));
+end
+
 always @ (*) begin
     ap_rst_n_inv = ~ap_rst_n;
 end
 
-assign grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg;
+assign grp_sobel_Pipeline_4_fu_220_ap_start = grp_sobel_Pipeline_4_fu_220_ap_start_reg;
 
-assign grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start = grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg;
+assign grp_sobel_Pipeline_5_fu_230_ap_start = grp_sobel_Pipeline_5_fu_230_ap_start_reg;
 
-assign grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start = grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg;
+assign grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_start = grp_sobel_Pipeline_VITIS_LOOP_108_7_fu_250_ap_start_reg;
+
+assign grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_start = grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_180_ap_start_reg;
+
+assign grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_start = grp_sobel_Pipeline_VITIS_LOOP_44_3_fu_196_ap_start_reg;
+
+assign grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_start = grp_sobel_Pipeline_VITIS_LOOP_57_5_fu_203_ap_start_reg;
+
+assign grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_start = grp_sobel_Pipeline_VITIS_LOOP_95_6_fu_240_ap_start_reg;
+
+assign icmp_ln54_fu_288_p2 = ((y_fu_98 == 9'd511) ? 1'b1 : 1'b0);
+
+assign icmp_ln90_fu_308_p2 = ((y_fu_98 < 9'd510) ? 1'b1 : 1'b0);
+
+assign tmp_s_fu_294_p3 = {{y_fu_98}, {9'd0}};
+
+always @ (posedge ap_clk) begin
+    tmp_s_reg_378[8:0] <= 9'b000000000;
+end
 
 endmodule //sobel

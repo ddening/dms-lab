@@ -1,0 +1,51 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'sobel'" level="0">
+<item name = "Date">Mon Dec 21 21:39:41 2026
+</item>
+<item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
+<item name = "Project">sobel_hls</item>
+<item name = "Solution">solution1 (Vivado IP Flow Target)</item>
+<item name = "Product family">virtexuplus</item>
+<item name = "Target device">xcu250-figd2104-2L-e</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">3.33 ns, 2.431 ns, 0.90 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">536559, 536559, 1.787 ms, 1.787 ms, 536560, 536560, no</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_35_1_fu_247">sobel_Pipeline_VITIS_LOOP_35_1, 1035, 1035, 3.447 us, 3.447 us, 1026, 1026, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_46_2_fu_256">sobel_Pipeline_VITIS_LOOP_46_2, 514, 514, 1.712 us, 1.712 us, 513, 513, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_63_4_fu_263">sobel_Pipeline_VITIS_LOOP_63_4, 515, 515, 1.715 us, 1.715 us, 513, 513, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_76_5_fu_274">sobel_Pipeline_VITIS_LOOP_76_5, 517, 517, 1.722 us, 1.722 us, 513, 513, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="grp_sobel_Pipeline_VITIS_LOOP_138_6_fu_296">sobel_Pipeline_VITIS_LOOP_138_6, 514, 514, 1.712 us, 1.712 us, 513, 513, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- VITIS_LOOP_60_3">534990, 534990, 1049, -, -, 510, no</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+</profile>

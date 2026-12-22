@@ -1,7 +1,4 @@
 <AutoPilot:project xmlns:AutoPilot="com.autoesl.autopilot.project" projectType="C/C++" name="sobel_hls" ideType="classic" top="sobel">
-    <Simulation argv="">
-        <SimFlow name="csim" setup="false" optimizeCompile="false" clean="false" ldflags="" mflags=""/>
-    </Simulation>
     <files>
         <file name="sobel.cpp" sc="0" tb="false" cflags="" csimflags="" blackbox="false"/>
         <file name="../../golden.pgm" sc="0" tb="1" cflags="-Wno-unknown-pragmas" csimflags="" blackbox="false"/>
@@ -11,5 +8,8 @@
     <solutions>
         <solution name="solution1" status=""/>
     </solutions>
+    <Simulation argv="">
+        <SimFlow name="csim" setup="false" optimizeCompile="false" clean="false" ldflags="" mflags=""/>
+    </Simulation>
 </AutoPilot:project>
 

@@ -13,31 +13,31 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 6
+set cdfgNum 10
 set C_modelName {sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
-dict set ap_memory_interface_dict local_in { MEM_WIDTH 8 MEM_SIZE 29241 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
-dict set ap_memory_interface_dict local_in_1 { MEM_WIDTH 8 MEM_SIZE 29241 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
-dict set ap_memory_interface_dict local_in_2 { MEM_WIDTH 8 MEM_SIZE 29241 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
-dict set ap_memory_interface_dict local_in_3 { MEM_WIDTH 8 MEM_SIZE 29241 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
-dict set ap_memory_interface_dict local_in_4 { MEM_WIDTH 8 MEM_SIZE 29241 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
-dict set ap_memory_interface_dict local_in_5 { MEM_WIDTH 8 MEM_SIZE 29241 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
-dict set ap_memory_interface_dict local_in_6 { MEM_WIDTH 8 MEM_SIZE 29241 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
-dict set ap_memory_interface_dict local_in_7 { MEM_WIDTH 8 MEM_SIZE 29241 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
-dict set ap_memory_interface_dict local_in_8 { MEM_WIDTH 8 MEM_SIZE 29241 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
+dict set ap_memory_interface_dict linebuffer_8 { MEM_WIDTH 8 MEM_SIZE 171 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
+dict set ap_memory_interface_dict linebuffer_7 { MEM_WIDTH 8 MEM_SIZE 171 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
+dict set ap_memory_interface_dict linebuffer_6 { MEM_WIDTH 8 MEM_SIZE 171 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
+dict set ap_memory_interface_dict linebuffer_5 { MEM_WIDTH 8 MEM_SIZE 171 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
+dict set ap_memory_interface_dict linebuffer_4 { MEM_WIDTH 8 MEM_SIZE 171 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
+dict set ap_memory_interface_dict linebuffer_3 { MEM_WIDTH 8 MEM_SIZE 171 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
+dict set ap_memory_interface_dict linebuffer_2 { MEM_WIDTH 8 MEM_SIZE 171 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
+dict set ap_memory_interface_dict linebuffer_1 { MEM_WIDTH 8 MEM_SIZE 171 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
+dict set ap_memory_interface_dict linebuffer { MEM_WIDTH 8 MEM_SIZE 171 MASTER_TYPE BRAM_CTRL MEM_ADDRESS_MODE WORD_ADDRESS PACKAGE_IO port READ_LATENCY 0 }
 set C_modelArgList {
 	{ gmem0 int 8 regular {axi_master 0}  }
 	{ image_in int 64 regular  }
-	{ local_in int 8 regular {array 29241 { 0 } 0 1 }  }
-	{ local_in_1 int 8 regular {array 29241 { 0 } 0 1 }  }
-	{ local_in_2 int 8 regular {array 29241 { 0 } 0 1 }  }
-	{ local_in_3 int 8 regular {array 29241 { 0 } 0 1 }  }
-	{ local_in_4 int 8 regular {array 29241 { 0 } 0 1 }  }
-	{ local_in_5 int 8 regular {array 29241 { 0 } 0 1 }  }
-	{ local_in_6 int 8 regular {array 29241 { 0 } 0 1 }  }
-	{ local_in_7 int 8 regular {array 29241 { 0 } 0 1 }  }
-	{ local_in_8 int 8 regular {array 29241 { 0 } 0 1 }  }
+	{ linebuffer_8 int 8 regular {array 171 { 0 3 } 0 1 }  }
+	{ linebuffer_7 int 8 regular {array 171 { 0 3 } 0 1 }  }
+	{ linebuffer_6 int 8 regular {array 171 { 0 3 } 0 1 }  }
+	{ linebuffer_5 int 8 regular {array 171 { 0 3 } 0 1 }  }
+	{ linebuffer_4 int 8 regular {array 171 { 0 3 } 0 1 }  }
+	{ linebuffer_3 int 8 regular {array 171 { 0 3 } 0 1 }  }
+	{ linebuffer_2 int 8 regular {array 171 { 0 3 } 0 1 }  }
+	{ linebuffer_1 int 8 regular {array 171 { 0 3 } 0 1 }  }
+	{ linebuffer int 8 regular {array 171 { 0 3 } 0 1 }  }
 }
 set hasAXIMCache 0
 set l_AXIML2Cache [list]
@@ -45,15 +45,15 @@ set AXIMCacheInstDict [dict create]
 set C_modelArgMapList {[ 
 	{ "Name" : "gmem0", "interface" : "axi_master", "bitwidth" : 8, "direction" : "READONLY", "bitSlice":[ {"cElement": [{"cName": "image_in","offset": { "type": "dynamic","port_name": "image_in","bundle": "control"},"direction": "READONLY"}]}]} , 
  	{ "Name" : "image_in", "interface" : "wire", "bitwidth" : 64, "direction" : "READONLY"} , 
- 	{ "Name" : "local_in", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "local_in_1", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "local_in_2", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "local_in_3", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "local_in_4", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "local_in_5", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "local_in_6", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "local_in_7", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
- 	{ "Name" : "local_in_8", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} ]}
+ 	{ "Name" : "linebuffer_8", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "linebuffer_7", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "linebuffer_6", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "linebuffer_5", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "linebuffer_4", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "linebuffer_3", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "linebuffer_2", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "linebuffer_1", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} , 
+ 	{ "Name" : "linebuffer", "interface" : "memory", "bitwidth" : 8, "direction" : "WRITEONLY"} ]}
 # RTL Port declarations: 
 set portNum 89
 set portList { 
@@ -110,42 +110,42 @@ set portList {
 	{ m_axi_gmem0_0_BID sc_in sc_lv 1 signal 0 } 
 	{ m_axi_gmem0_0_BUSER sc_in sc_lv 1 signal 0 } 
 	{ image_in sc_in sc_lv 64 signal 1 } 
-	{ local_in_address0 sc_out sc_lv 15 signal 2 } 
-	{ local_in_ce0 sc_out sc_logic 1 signal 2 } 
-	{ local_in_we0 sc_out sc_logic 1 signal 2 } 
-	{ local_in_d0 sc_out sc_lv 8 signal 2 } 
-	{ local_in_1_address0 sc_out sc_lv 15 signal 3 } 
-	{ local_in_1_ce0 sc_out sc_logic 1 signal 3 } 
-	{ local_in_1_we0 sc_out sc_logic 1 signal 3 } 
-	{ local_in_1_d0 sc_out sc_lv 8 signal 3 } 
-	{ local_in_2_address0 sc_out sc_lv 15 signal 4 } 
-	{ local_in_2_ce0 sc_out sc_logic 1 signal 4 } 
-	{ local_in_2_we0 sc_out sc_logic 1 signal 4 } 
-	{ local_in_2_d0 sc_out sc_lv 8 signal 4 } 
-	{ local_in_3_address0 sc_out sc_lv 15 signal 5 } 
-	{ local_in_3_ce0 sc_out sc_logic 1 signal 5 } 
-	{ local_in_3_we0 sc_out sc_logic 1 signal 5 } 
-	{ local_in_3_d0 sc_out sc_lv 8 signal 5 } 
-	{ local_in_4_address0 sc_out sc_lv 15 signal 6 } 
-	{ local_in_4_ce0 sc_out sc_logic 1 signal 6 } 
-	{ local_in_4_we0 sc_out sc_logic 1 signal 6 } 
-	{ local_in_4_d0 sc_out sc_lv 8 signal 6 } 
-	{ local_in_5_address0 sc_out sc_lv 15 signal 7 } 
-	{ local_in_5_ce0 sc_out sc_logic 1 signal 7 } 
-	{ local_in_5_we0 sc_out sc_logic 1 signal 7 } 
-	{ local_in_5_d0 sc_out sc_lv 8 signal 7 } 
-	{ local_in_6_address0 sc_out sc_lv 15 signal 8 } 
-	{ local_in_6_ce0 sc_out sc_logic 1 signal 8 } 
-	{ local_in_6_we0 sc_out sc_logic 1 signal 8 } 
-	{ local_in_6_d0 sc_out sc_lv 8 signal 8 } 
-	{ local_in_7_address0 sc_out sc_lv 15 signal 9 } 
-	{ local_in_7_ce0 sc_out sc_logic 1 signal 9 } 
-	{ local_in_7_we0 sc_out sc_logic 1 signal 9 } 
-	{ local_in_7_d0 sc_out sc_lv 8 signal 9 } 
-	{ local_in_8_address0 sc_out sc_lv 15 signal 10 } 
-	{ local_in_8_ce0 sc_out sc_logic 1 signal 10 } 
-	{ local_in_8_we0 sc_out sc_logic 1 signal 10 } 
-	{ local_in_8_d0 sc_out sc_lv 8 signal 10 } 
+	{ linebuffer_8_address0 sc_out sc_lv 8 signal 2 } 
+	{ linebuffer_8_ce0 sc_out sc_logic 1 signal 2 } 
+	{ linebuffer_8_we0 sc_out sc_logic 1 signal 2 } 
+	{ linebuffer_8_d0 sc_out sc_lv 8 signal 2 } 
+	{ linebuffer_7_address0 sc_out sc_lv 8 signal 3 } 
+	{ linebuffer_7_ce0 sc_out sc_logic 1 signal 3 } 
+	{ linebuffer_7_we0 sc_out sc_logic 1 signal 3 } 
+	{ linebuffer_7_d0 sc_out sc_lv 8 signal 3 } 
+	{ linebuffer_6_address0 sc_out sc_lv 8 signal 4 } 
+	{ linebuffer_6_ce0 sc_out sc_logic 1 signal 4 } 
+	{ linebuffer_6_we0 sc_out sc_logic 1 signal 4 } 
+	{ linebuffer_6_d0 sc_out sc_lv 8 signal 4 } 
+	{ linebuffer_5_address0 sc_out sc_lv 8 signal 5 } 
+	{ linebuffer_5_ce0 sc_out sc_logic 1 signal 5 } 
+	{ linebuffer_5_we0 sc_out sc_logic 1 signal 5 } 
+	{ linebuffer_5_d0 sc_out sc_lv 8 signal 5 } 
+	{ linebuffer_4_address0 sc_out sc_lv 8 signal 6 } 
+	{ linebuffer_4_ce0 sc_out sc_logic 1 signal 6 } 
+	{ linebuffer_4_we0 sc_out sc_logic 1 signal 6 } 
+	{ linebuffer_4_d0 sc_out sc_lv 8 signal 6 } 
+	{ linebuffer_3_address0 sc_out sc_lv 8 signal 7 } 
+	{ linebuffer_3_ce0 sc_out sc_logic 1 signal 7 } 
+	{ linebuffer_3_we0 sc_out sc_logic 1 signal 7 } 
+	{ linebuffer_3_d0 sc_out sc_lv 8 signal 7 } 
+	{ linebuffer_2_address0 sc_out sc_lv 8 signal 8 } 
+	{ linebuffer_2_ce0 sc_out sc_logic 1 signal 8 } 
+	{ linebuffer_2_we0 sc_out sc_logic 1 signal 8 } 
+	{ linebuffer_2_d0 sc_out sc_lv 8 signal 8 } 
+	{ linebuffer_1_address0 sc_out sc_lv 8 signal 9 } 
+	{ linebuffer_1_ce0 sc_out sc_logic 1 signal 9 } 
+	{ linebuffer_1_we0 sc_out sc_logic 1 signal 9 } 
+	{ linebuffer_1_d0 sc_out sc_lv 8 signal 9 } 
+	{ linebuffer_address0 sc_out sc_lv 8 signal 10 } 
+	{ linebuffer_ce0 sc_out sc_logic 1 signal 10 } 
+	{ linebuffer_we0 sc_out sc_logic 1 signal 10 } 
+	{ linebuffer_d0 sc_out sc_lv 8 signal 10 } 
 }
 set NewPortList {[ 
 	{ "name": "ap_clk", "direction": "in", "datatype": "sc_logic", "bitwidth":1, "type": "clock", "bundle":{"name": "ap_clk", "role": "default" }} , 
@@ -201,51 +201,51 @@ set NewPortList {[
  	{ "name": "m_axi_gmem0_0_BID", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem0", "role": "0_BID" }} , 
  	{ "name": "m_axi_gmem0_0_BUSER", "direction": "in", "datatype": "sc_lv", "bitwidth":1, "type": "signal", "bundle":{"name": "gmem0", "role": "0_BUSER" }} , 
  	{ "name": "image_in", "direction": "in", "datatype": "sc_lv", "bitwidth":64, "type": "signal", "bundle":{"name": "image_in", "role": "default" }} , 
- 	{ "name": "local_in_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "local_in", "role": "address0" }} , 
- 	{ "name": "local_in_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in", "role": "ce0" }} , 
- 	{ "name": "local_in_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in", "role": "we0" }} , 
- 	{ "name": "local_in_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "local_in", "role": "d0" }} , 
- 	{ "name": "local_in_1_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "local_in_1", "role": "address0" }} , 
- 	{ "name": "local_in_1_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_1", "role": "ce0" }} , 
- 	{ "name": "local_in_1_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_1", "role": "we0" }} , 
- 	{ "name": "local_in_1_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "local_in_1", "role": "d0" }} , 
- 	{ "name": "local_in_2_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "local_in_2", "role": "address0" }} , 
- 	{ "name": "local_in_2_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_2", "role": "ce0" }} , 
- 	{ "name": "local_in_2_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_2", "role": "we0" }} , 
- 	{ "name": "local_in_2_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "local_in_2", "role": "d0" }} , 
- 	{ "name": "local_in_3_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "local_in_3", "role": "address0" }} , 
- 	{ "name": "local_in_3_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_3", "role": "ce0" }} , 
- 	{ "name": "local_in_3_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_3", "role": "we0" }} , 
- 	{ "name": "local_in_3_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "local_in_3", "role": "d0" }} , 
- 	{ "name": "local_in_4_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "local_in_4", "role": "address0" }} , 
- 	{ "name": "local_in_4_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_4", "role": "ce0" }} , 
- 	{ "name": "local_in_4_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_4", "role": "we0" }} , 
- 	{ "name": "local_in_4_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "local_in_4", "role": "d0" }} , 
- 	{ "name": "local_in_5_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "local_in_5", "role": "address0" }} , 
- 	{ "name": "local_in_5_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_5", "role": "ce0" }} , 
- 	{ "name": "local_in_5_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_5", "role": "we0" }} , 
- 	{ "name": "local_in_5_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "local_in_5", "role": "d0" }} , 
- 	{ "name": "local_in_6_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "local_in_6", "role": "address0" }} , 
- 	{ "name": "local_in_6_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_6", "role": "ce0" }} , 
- 	{ "name": "local_in_6_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_6", "role": "we0" }} , 
- 	{ "name": "local_in_6_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "local_in_6", "role": "d0" }} , 
- 	{ "name": "local_in_7_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "local_in_7", "role": "address0" }} , 
- 	{ "name": "local_in_7_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_7", "role": "ce0" }} , 
- 	{ "name": "local_in_7_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_7", "role": "we0" }} , 
- 	{ "name": "local_in_7_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "local_in_7", "role": "d0" }} , 
- 	{ "name": "local_in_8_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":15, "type": "signal", "bundle":{"name": "local_in_8", "role": "address0" }} , 
- 	{ "name": "local_in_8_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_8", "role": "ce0" }} , 
- 	{ "name": "local_in_8_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "local_in_8", "role": "we0" }} , 
- 	{ "name": "local_in_8_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "local_in_8", "role": "d0" }}  ]}
+ 	{ "name": "linebuffer_8_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_8", "role": "address0" }} , 
+ 	{ "name": "linebuffer_8_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_8", "role": "ce0" }} , 
+ 	{ "name": "linebuffer_8_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_8", "role": "we0" }} , 
+ 	{ "name": "linebuffer_8_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_8", "role": "d0" }} , 
+ 	{ "name": "linebuffer_7_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_7", "role": "address0" }} , 
+ 	{ "name": "linebuffer_7_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_7", "role": "ce0" }} , 
+ 	{ "name": "linebuffer_7_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_7", "role": "we0" }} , 
+ 	{ "name": "linebuffer_7_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_7", "role": "d0" }} , 
+ 	{ "name": "linebuffer_6_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_6", "role": "address0" }} , 
+ 	{ "name": "linebuffer_6_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_6", "role": "ce0" }} , 
+ 	{ "name": "linebuffer_6_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_6", "role": "we0" }} , 
+ 	{ "name": "linebuffer_6_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_6", "role": "d0" }} , 
+ 	{ "name": "linebuffer_5_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_5", "role": "address0" }} , 
+ 	{ "name": "linebuffer_5_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_5", "role": "ce0" }} , 
+ 	{ "name": "linebuffer_5_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_5", "role": "we0" }} , 
+ 	{ "name": "linebuffer_5_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_5", "role": "d0" }} , 
+ 	{ "name": "linebuffer_4_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_4", "role": "address0" }} , 
+ 	{ "name": "linebuffer_4_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_4", "role": "ce0" }} , 
+ 	{ "name": "linebuffer_4_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_4", "role": "we0" }} , 
+ 	{ "name": "linebuffer_4_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_4", "role": "d0" }} , 
+ 	{ "name": "linebuffer_3_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_3", "role": "address0" }} , 
+ 	{ "name": "linebuffer_3_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_3", "role": "ce0" }} , 
+ 	{ "name": "linebuffer_3_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_3", "role": "we0" }} , 
+ 	{ "name": "linebuffer_3_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_3", "role": "d0" }} , 
+ 	{ "name": "linebuffer_2_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_2", "role": "address0" }} , 
+ 	{ "name": "linebuffer_2_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_2", "role": "ce0" }} , 
+ 	{ "name": "linebuffer_2_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_2", "role": "we0" }} , 
+ 	{ "name": "linebuffer_2_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_2", "role": "d0" }} , 
+ 	{ "name": "linebuffer_1_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_1", "role": "address0" }} , 
+ 	{ "name": "linebuffer_1_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_1", "role": "ce0" }} , 
+ 	{ "name": "linebuffer_1_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer_1", "role": "we0" }} , 
+ 	{ "name": "linebuffer_1_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer_1", "role": "d0" }} , 
+ 	{ "name": "linebuffer_address0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer", "role": "address0" }} , 
+ 	{ "name": "linebuffer_ce0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer", "role": "ce0" }} , 
+ 	{ "name": "linebuffer_we0", "direction": "out", "datatype": "sc_logic", "bitwidth":1, "type": "signal", "bundle":{"name": "linebuffer", "role": "we0" }} , 
+ 	{ "name": "linebuffer_d0", "direction": "out", "datatype": "sc_lv", "bitwidth":8, "type": "signal", "bundle":{"name": "linebuffer", "role": "d0" }}  ]}
 
 set RtlHierarchyInfo {[
-	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST", "Parent" : "", "Child" : ["1", "2", "3", "4", "5", "6"],
+	{"ID" : "0", "Level" : "0", "Path" : "`AUTOTB_DUT_INST", "Parent" : "", "Child" : ["1", "2", "3"],
 		"CDFG" : "sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2",
 		"Protocol" : "ap_ctrl_hs",
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "262160", "EstimateLatencyMax" : "262160",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "1551", "EstimateLatencyMax" : "1551",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -258,45 +258,42 @@ set RtlHierarchyInfo {[
 				"BlockSignal" : [
 					{"Name" : "gmem0_blk_n_R", "Type" : "RtlSignal"}]},
 			{"Name" : "image_in", "Type" : "None", "Direction" : "I"},
-			{"Name" : "local_in", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "local_in_1", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "local_in_2", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "local_in_3", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "local_in_4", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "local_in_5", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "local_in_6", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "local_in_7", "Type" : "Memory", "Direction" : "O"},
-			{"Name" : "local_in_8", "Type" : "Memory", "Direction" : "O"}],
+			{"Name" : "linebuffer_8", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "linebuffer_7", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "linebuffer_6", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "linebuffer_5", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "linebuffer_4", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "linebuffer_3", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "linebuffer_2", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "linebuffer_1", "Type" : "Memory", "Direction" : "O"},
+			{"Name" : "linebuffer", "Type" : "Memory", "Direction" : "O"}],
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_32_1_VITIS_LOOP_33_2", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter15", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter15", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter14", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter14", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
 	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.urem_10ns_3ns_2_14_1_U1", "Parent" : "0"},
-	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.urem_10ns_3ns_2_14_1_U2", "Parent" : "0"},
-	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mul_10ns_12ns_21_1_1_U3", "Parent" : "0"},
-	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mul_10ns_12ns_21_1_1_U4", "Parent" : "0"},
-	{"ID" : "5", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mac_muladd_9ns_8ns_9ns_15_4_1_U5", "Parent" : "0"},
-	{"ID" : "6", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.flow_control_loop_pipe_sequential_init_U", "Parent" : "0"}]}
+	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mul_10ns_12ns_21_1_1_U2", "Parent" : "0"},
+	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.flow_control_loop_pipe_sequential_init_U", "Parent" : "0"}]}
 
 
 set ArgLastReadFirstWriteLatency {
 	sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2 {
-		gmem0 {Type I LastRead 14 FirstWrite -1}
+		gmem0 {Type I LastRead 13 FirstWrite -1}
 		image_in {Type I LastRead 0 FirstWrite -1}
-		local_in {Type O LastRead -1 FirstWrite 15}
-		local_in_1 {Type O LastRead -1 FirstWrite 15}
-		local_in_2 {Type O LastRead -1 FirstWrite 15}
-		local_in_3 {Type O LastRead -1 FirstWrite 15}
-		local_in_4 {Type O LastRead -1 FirstWrite 15}
-		local_in_5 {Type O LastRead -1 FirstWrite 15}
-		local_in_6 {Type O LastRead -1 FirstWrite 15}
-		local_in_7 {Type O LastRead -1 FirstWrite 15}
-		local_in_8 {Type O LastRead -1 FirstWrite 15}}}
+		linebuffer_8 {Type O LastRead -1 FirstWrite 14}
+		linebuffer_7 {Type O LastRead -1 FirstWrite 14}
+		linebuffer_6 {Type O LastRead -1 FirstWrite 14}
+		linebuffer_5 {Type O LastRead -1 FirstWrite 14}
+		linebuffer_4 {Type O LastRead -1 FirstWrite 14}
+		linebuffer_3 {Type O LastRead -1 FirstWrite 14}
+		linebuffer_2 {Type O LastRead -1 FirstWrite 14}
+		linebuffer_1 {Type O LastRead -1 FirstWrite 14}
+		linebuffer {Type O LastRead -1 FirstWrite 14}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "262160", "Max" : "262160"}
-	, {"Name" : "Interval", "Min" : "262160", "Max" : "262160"}
+	{"Name" : "Latency", "Min" : "1551", "Max" : "1551"}
+	, {"Name" : "Interval", "Min" : "1551", "Max" : "1551"}
 ]}
 
 set PipelineEnableSignalInfo {[
@@ -306,13 +303,13 @@ set PipelineEnableSignalInfo {[
 set Spec2ImplPortList { 
 	 { m_axi {  { m_axi_gmem0_0_AWVALID VALID 1 1 }  { m_axi_gmem0_0_AWREADY READY 0 1 }  { m_axi_gmem0_0_AWADDR ADDR 1 64 }  { m_axi_gmem0_0_AWID ID 1 1 }  { m_axi_gmem0_0_AWLEN SIZE 1 32 }  { m_axi_gmem0_0_AWSIZE BURST 1 3 }  { m_axi_gmem0_0_AWBURST LOCK 1 2 }  { m_axi_gmem0_0_AWLOCK CACHE 1 2 }  { m_axi_gmem0_0_AWCACHE PROT 1 4 }  { m_axi_gmem0_0_AWPROT QOS 1 3 }  { m_axi_gmem0_0_AWQOS REGION 1 4 }  { m_axi_gmem0_0_AWREGION USER 1 4 }  { m_axi_gmem0_0_AWUSER DATA 1 1 }  { m_axi_gmem0_0_WVALID VALID 1 1 }  { m_axi_gmem0_0_WREADY READY 0 1 }  { m_axi_gmem0_0_WDATA FIFONUM 1 8 }  { m_axi_gmem0_0_WSTRB STRB 1 1 }  { m_axi_gmem0_0_WLAST LAST 1 1 }  { m_axi_gmem0_0_WID ID 1 1 }  { m_axi_gmem0_0_WUSER DATA 1 1 }  { m_axi_gmem0_0_ARVALID VALID 1 1 }  { m_axi_gmem0_0_ARREADY READY 0 1 }  { m_axi_gmem0_0_ARADDR ADDR 1 64 }  { m_axi_gmem0_0_ARID ID 1 1 }  { m_axi_gmem0_0_ARLEN SIZE 1 32 }  { m_axi_gmem0_0_ARSIZE BURST 1 3 }  { m_axi_gmem0_0_ARBURST LOCK 1 2 }  { m_axi_gmem0_0_ARLOCK CACHE 1 2 }  { m_axi_gmem0_0_ARCACHE PROT 1 4 }  { m_axi_gmem0_0_ARPROT QOS 1 3 }  { m_axi_gmem0_0_ARQOS REGION 1 4 }  { m_axi_gmem0_0_ARREGION USER 1 4 }  { m_axi_gmem0_0_ARUSER DATA 1 1 }  { m_axi_gmem0_0_RVALID VALID 0 1 }  { m_axi_gmem0_0_RREADY READY 1 1 }  { m_axi_gmem0_0_RDATA FIFONUM 0 8 }  { m_axi_gmem0_0_RLAST LAST 0 1 }  { m_axi_gmem0_0_RID ID 0 1 }  { m_axi_gmem0_0_RFIFONUM LEN 0 11 }  { m_axi_gmem0_0_RUSER DATA 0 1 }  { m_axi_gmem0_0_RRESP RESP 0 2 }  { m_axi_gmem0_0_BVALID VALID 0 1 }  { m_axi_gmem0_0_BREADY READY 1 1 }  { m_axi_gmem0_0_BRESP RESP 0 2 }  { m_axi_gmem0_0_BID ID 0 1 }  { m_axi_gmem0_0_BUSER DATA 0 1 } } }
 	image_in { ap_none {  { image_in in_data 0 64 } } }
-	local_in { ap_memory {  { local_in_address0 mem_address 1 15 }  { local_in_ce0 mem_ce 1 1 }  { local_in_we0 mem_we 1 1 }  { local_in_d0 mem_din 1 8 } } }
-	local_in_1 { ap_memory {  { local_in_1_address0 mem_address 1 15 }  { local_in_1_ce0 mem_ce 1 1 }  { local_in_1_we0 mem_we 1 1 }  { local_in_1_d0 mem_din 1 8 } } }
-	local_in_2 { ap_memory {  { local_in_2_address0 mem_address 1 15 }  { local_in_2_ce0 mem_ce 1 1 }  { local_in_2_we0 mem_we 1 1 }  { local_in_2_d0 mem_din 1 8 } } }
-	local_in_3 { ap_memory {  { local_in_3_address0 mem_address 1 15 }  { local_in_3_ce0 mem_ce 1 1 }  { local_in_3_we0 mem_we 1 1 }  { local_in_3_d0 mem_din 1 8 } } }
-	local_in_4 { ap_memory {  { local_in_4_address0 mem_address 1 15 }  { local_in_4_ce0 mem_ce 1 1 }  { local_in_4_we0 mem_we 1 1 }  { local_in_4_d0 mem_din 1 8 } } }
-	local_in_5 { ap_memory {  { local_in_5_address0 mem_address 1 15 }  { local_in_5_ce0 mem_ce 1 1 }  { local_in_5_we0 mem_we 1 1 }  { local_in_5_d0 mem_din 1 8 } } }
-	local_in_6 { ap_memory {  { local_in_6_address0 mem_address 1 15 }  { local_in_6_ce0 mem_ce 1 1 }  { local_in_6_we0 mem_we 1 1 }  { local_in_6_d0 mem_din 1 8 } } }
-	local_in_7 { ap_memory {  { local_in_7_address0 mem_address 1 15 }  { local_in_7_ce0 mem_ce 1 1 }  { local_in_7_we0 mem_we 1 1 }  { local_in_7_d0 mem_din 1 8 } } }
-	local_in_8 { ap_memory {  { local_in_8_address0 mem_address 1 15 }  { local_in_8_ce0 mem_ce 1 1 }  { local_in_8_we0 mem_we 1 1 }  { local_in_8_d0 mem_din 1 8 } } }
+	linebuffer_8 { ap_memory {  { linebuffer_8_address0 mem_address 1 8 }  { linebuffer_8_ce0 mem_ce 1 1 }  { linebuffer_8_we0 mem_we 1 1 }  { linebuffer_8_d0 mem_din 1 8 } } }
+	linebuffer_7 { ap_memory {  { linebuffer_7_address0 mem_address 1 8 }  { linebuffer_7_ce0 mem_ce 1 1 }  { linebuffer_7_we0 mem_we 1 1 }  { linebuffer_7_d0 mem_din 1 8 } } }
+	linebuffer_6 { ap_memory {  { linebuffer_6_address0 mem_address 1 8 }  { linebuffer_6_ce0 mem_ce 1 1 }  { linebuffer_6_we0 mem_we 1 1 }  { linebuffer_6_d0 mem_din 1 8 } } }
+	linebuffer_5 { ap_memory {  { linebuffer_5_address0 mem_address 1 8 }  { linebuffer_5_ce0 mem_ce 1 1 }  { linebuffer_5_we0 mem_we 1 1 }  { linebuffer_5_d0 mem_din 1 8 } } }
+	linebuffer_4 { ap_memory {  { linebuffer_4_address0 mem_address 1 8 }  { linebuffer_4_ce0 mem_ce 1 1 }  { linebuffer_4_we0 mem_we 1 1 }  { linebuffer_4_d0 mem_din 1 8 } } }
+	linebuffer_3 { ap_memory {  { linebuffer_3_address0 mem_address 1 8 }  { linebuffer_3_ce0 mem_ce 1 1 }  { linebuffer_3_we0 mem_we 1 1 }  { linebuffer_3_d0 mem_din 1 8 } } }
+	linebuffer_2 { ap_memory {  { linebuffer_2_address0 mem_address 1 8 }  { linebuffer_2_ce0 mem_ce 1 1 }  { linebuffer_2_we0 mem_we 1 1 }  { linebuffer_2_d0 mem_din 1 8 } } }
+	linebuffer_1 { ap_memory {  { linebuffer_1_address0 mem_address 1 8 }  { linebuffer_1_ce0 mem_ce 1 1 }  { linebuffer_1_we0 mem_we 1 1 }  { linebuffer_1_d0 mem_din 1 8 } } }
+	linebuffer { ap_memory {  { linebuffer_address0 mem_address 1 8 }  { linebuffer_ce0 mem_ce 1 1 }  { linebuffer_we0 mem_we 1 1 }  { linebuffer_d0 mem_din 1 8 } } }
 }

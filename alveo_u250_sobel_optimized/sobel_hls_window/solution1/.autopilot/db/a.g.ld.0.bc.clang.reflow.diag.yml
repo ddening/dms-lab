@@ -1,0 +1,638 @@
+--- !Missed
+Pass:            inline
+Name:            NeverInline
+Function:        apatb_sobel_ir
+Args:            
+  - Callee:          'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' not inlined into '
+  - Caller:          apatb_sobel_ir
+  - String:          ' because it should never be inlined (cost=never)'
+...
+--- !Passed
+Pass:            reflow-array-partition
+Name:            ArrayXform
+DebugLoc:        { File: sobel.cpp, Line: 18, Column: 13 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Applying '
+  - String:          array_partition
+  - String:          ' to '''
+  - UOName:          linebuffer
+  - String:          ''':'
+  - String:          ' '
+  - Mode:            Complete
+  - String:          ' partitioning'
+  - String:          ' on dimension '
+  - Dim:             '1'
+  - String:          .
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: sobel.cpp, Line: 35, Column: 19 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '512'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        image_inseq
+  - ArrayName:       image_in
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:35:19'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      load
+    DebugLoc:        { File: sobel.cpp, Line: 41, Column: 36 }
+  - OrigDirection:   read
+  - OrigID:          for.inc.load.7
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: sobel.cpp, Line: 35, Column: 19 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '512'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgepseq
+  - ArrayName:       image_in
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:35:19'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      load
+    DebugLoc:        { File: sobel.cpp, Line: 42, Column: 43 }
+  - OrigDirection:   read
+  - OrigID:          for.inc.load.12
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: sobel.cpp, Line: 46, Column: 22 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Sequential '
+  - Direction:       write
+  - String:          ' of length '
+  - Length:          '512'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        image_outseq
+  - ArrayName:       image_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_46_2
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:46:22'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      store
+    DebugLoc:        { File: sobel.cpp, Line: 52, Column: 15 }
+  - OrigDirection:   write
+  - OrigID:          for.inc20.store.5
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: sobel.cpp, Line: 60, Column: 22 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Sequential '
+  - Direction:       read
+  - String:          ' of length '
+  - Length:          '261120'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgep71seq
+  - ArrayName:       image_in
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_60_3
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:60:22'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      load
+    DebugLoc:        { File: sobel.cpp, Line: 68, Column: 41 }
+  - OrigDirection:   read
+  - OrigID:          for.inc42.load.9
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: sobel.cpp, Line: 76, Column: 26 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Sequential '
+  - Direction:       write
+  - String:          ' of length '
+  - Length:          '510'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgep72seq
+  - ArrayName:       image_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_76_5
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:76:26'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      store
+    DebugLoc:        { File: sobel.cpp, Line: 122, Column: 52 }
+  - OrigDirection:   write
+  - OrigID:          if.then.store.42
+...
+--- !Passed
+Pass:            reflow-burst-inference
+Name:            BurstInferred
+DebugLoc:        { File: sobel.cpp, Line: 138, Column: 23 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Sequential '
+  - Direction:       write
+  - String:          ' of length '
+  - Length:          '512'
+  - String:          ' has been inferred'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        scevgep73seq
+  - ArrayName:       image_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_138_6
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:138:23'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      store
+    DebugLoc:        { File: sobel.cpp, Line: 144, Column: 33 }
+  - OrigDirection:   write
+  - OrigID:          for.inc178.store.6
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            IncompatibleStride
+DebugLoc:        { File: sobel.cpp, Line: 73, Column: 34 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          Stride is incompatible
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      store
+    DebugLoc:        { File: sobel.cpp, Line: 73, Column: 34 }
+  - OrigDirection:   write
+  - OrigID:          VITIS_LOOP_76_5.store.4
+  - ArrayName:       image_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_60_3
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:60:22'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            IncompatibleStride
+DebugLoc:        { File: sobel.cpp, Line: 127, Column: 32 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          Stride is incompatible
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      store
+    DebugLoc:        { File: sobel.cpp, Line: 127, Column: 32 }
+  - OrigDirection:   write
+  - OrigID:          for.inc166.store.10
+  - ArrayName:       image_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_60_3
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:60:22'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            IncompatibleStride
+DebugLoc:        { File: sobel.cpp, Line: 76, Column: 26 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          Stride is incompatible
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: sobel.cpp, Line: 76, Column: 26 }
+  - OrigDirection:   write
+  - OrigID:          scevgep72seq
+  - ArrayName:       image_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_60_3
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:60:22'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: sobel.cpp, Line: 138, Column: 23 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: sobel.cpp, Line: 138, Column: 23 }
+  - OrigDirection:   write
+  - OrigID:          scevgep73seq
+  - ArrayName:       image_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_138_6
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:138:23'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: sobel.cpp, Line: 60, Column: 22 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: sobel.cpp, Line: 60, Column: 22 }
+  - OrigDirection:   read
+  - OrigID:          scevgep71seq
+  - ArrayName:       image_in
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_63_4
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:63:26'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: sobel.cpp, Line: 46, Column: 22 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: sobel.cpp, Line: 46, Column: 22 }
+  - OrigDirection:   write
+  - OrigID:          image_outseq
+  - ArrayName:       image_out
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_46_2
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:46:22'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: sobel.cpp, Line: 35, Column: 19 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: sobel.cpp, Line: 35, Column: 19 }
+  - OrigDirection:   read
+  - OrigID:          image_inseq
+  - ArrayName:       image_in
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:35:19'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-widen
+Name:            GreaterOrEqualThreshold
+DebugLoc:        { File: sobel.cpp, Line: 35, Column: 19 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Could not widen since type '
+  - Type:            i8
+  - String:          ' size is greater than or equal to the max_widen_bitwidth threshold of '
+  - Threshold:       '0'
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: sobel.cpp, Line: 35, Column: 19 }
+  - OrigDirection:   read
+  - OrigID:          scevgepseq
+  - ArrayName:       image_in
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_35_1
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:35:19'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Missed
+Pass:            reflow-burst-inference
+Name:            BurstConflict
+DebugLoc:        { File: sobel.cpp, Line: 35, Column: 19 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Could not burst due to multiple potential '
+  - Direction:       reads
+  - String:          ' to the same bundle in the same region.'
+  - String:          ' _XLX_SEP_ '
+  - OrigAccess:      call
+    DebugLoc:        { File: sobel.cpp, Line: 35, Column: 19 }
+  - OrigDirection:   read
+  - OrigID:          seq
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredVerboseSummary
+DebugLoc:        { File: sobel.cpp, Line: 46, Column: 22 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of length '
+  - Length:          '512'
+  - String:          ' and bit width '
+  - Width:           '8'
+  - String:          ' has been inferred.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq2
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_46_2
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:46:22'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredSummary
+DebugLoc:        { File: sobel.cpp, Line: 46, Column: 22 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of length '
+  - Length:          '512'
+  - String:          ' and bit width '
+  - Width:           '8'
+  - String:          ' in loop '''
+  - LoopName:        VITIS_LOOP_46_2
+  - String:          '''('
+  - LoopLoc:         'sobel.cpp:46:22'
+  - String:          ')'
+  - String:          ' has been inferred on bundle '''
+  - BundleName:      gmem1
+  - String:          '''.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredVerboseSummary
+DebugLoc:        { File: sobel.cpp, Line: 60, Column: 22 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       reads
+  - String:          ' of length '
+  - Length:          '261120'
+  - String:          ' and bit width '
+  - Width:           '8'
+  - String:          ' has been inferred.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq3
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      gmem0
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_60_3
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:60:22'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredSummary
+DebugLoc:        { File: sobel.cpp, Line: 60, Column: 22 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       reads
+  - String:          ' of length '
+  - Length:          '261120'
+  - String:          ' and bit width '
+  - Width:           '8'
+  - String:          ' in loop '''
+  - LoopName:        VITIS_LOOP_60_3
+  - String:          '''('
+  - LoopLoc:         'sobel.cpp:60:22'
+  - String:          ')'
+  - String:          ' has been inferred on bundle '''
+  - BundleName:      gmem0
+  - String:          '''.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredVerboseSummary
+DebugLoc:        { File: sobel.cpp, Line: 138, Column: 23 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of length '
+  - Length:          '512'
+  - String:          ' and bit width '
+  - Width:           '8'
+  - String:          ' has been inferred.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq5
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_138_6
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:138:23'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredSummary
+DebugLoc:        { File: sobel.cpp, Line: 138, Column: 23 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of length '
+  - Length:          '512'
+  - String:          ' and bit width '
+  - Width:           '8'
+  - String:          ' in loop '''
+  - LoopName:        VITIS_LOOP_138_6
+  - String:          '''('
+  - LoopLoc:         'sobel.cpp:138:23'
+  - String:          ')'
+  - String:          ' has been inferred on bundle '''
+  - BundleName:      gmem1
+  - String:          '''.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredVerboseSummary
+DebugLoc:        { File: sobel.cpp, Line: 76, Column: 26 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of length '
+  - Length:          '510'
+  - String:          ' and bit width '
+  - Width:           '8'
+  - String:          ' has been inferred.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+  - String:          ' _XLX_SEP_ '
+  - AccessID:        seq4
+  - ArrayName:       ''
+  - String:          ' '
+  - BundleName:      gmem1
+  - String:          ' '
+  - LoopName:        VITIS_LOOP_76_5
+  - String:          ' '
+  - LoopLoc:         'sobel.cpp:76:26'
+  - String:          ' '
+  - Function:        'sobel(ap_uint<8>*, ap_uint<8>*)'
+    DebugLoc:        { File: sobel.cpp, Line: 7, Column: 0 }
+  - String:          ' '
+...
+--- !Passed
+Pass:            reflow-burst-summary
+Name:            BurstInferredSummary
+DebugLoc:        { File: sobel.cpp, Line: 76, Column: 26 }
+Function:        _Z5sobelP7ap_uintILi8EES1_
+Args:            
+  - String:          'Multiple burst '
+  - Direction:       writes
+  - String:          ' of length '
+  - Length:          '510'
+  - String:          ' and bit width '
+  - Width:           '8'
+  - String:          ' in loop '''
+  - LoopName:        VITIS_LOOP_76_5
+  - String:          '''('
+  - LoopLoc:         'sobel.cpp:76:26'
+  - String:          ')'
+  - String:          ' has been inferred on bundle '''
+  - BundleName:      gmem1
+  - String:          '''.'
+  - String:          ' These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.'
+...

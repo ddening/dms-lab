@@ -22,28 +22,62 @@
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>786493</Best-caseLatency>
-<Average-caseLatency>786493</Average-caseLatency>
-<Worst-caseLatency>786493</Worst-caseLatency>
-<Best-caseRealTimeLatency>2.619 ms</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>2.619 ms</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>2.619 ms</Worst-caseRealTimeLatency>
-<Interval-min>786494</Interval-min>
-<Interval-max>786494</Interval-max>
+<Best-caseLatency>273412</Best-caseLatency>
+<Average-caseLatency>668662</Average-caseLatency>
+<Worst-caseLatency>1063912</Worst-caseLatency>
+<Best-caseRealTimeLatency>0.910 ms</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>2.227 ms</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>3.543 ms</Worst-caseRealTimeLatency>
+<Interval-min>273413</Interval-min>
+<Interval-max>1063913</Interval-max>
 </SummaryOfOverallLatency>
+<SummaryOfLoopLatency>
+<VITIS_LOOP_54_4>
+<Slack>2.43</Slack>
+<TripCount>510</TripCount>
+<Latency>
+<range>
+<min>271320</min>
+<max>1061820</max>
+</range>
+</Latency>
+<AbsoluteTimeLatency>
+<range>
+<min>903495</min>
+<max>3535860</max>
+</range>
+</AbsoluteTimeLatency>
+<IterationLatency>
+<range>
+<min>532</min>
+<max>2082</max>
+</range>
+</IterationLatency>
+<InstanceList>
+</InstanceList>
+</VITIS_LOOP_54_4>
+</SummaryOfLoopLatency>
 <SummaryOfViolations>
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
-<SourceLocation>sobel.cpp:8</SourceLocation>
+<SourceLocation>sobel.cpp:54</SourceLocation>
+<SummaryOfLoopViolations>
+<VITIS_LOOP_54_4>
+<Name>VITIS_LOOP_54_4</Name>
+<IssueType>-</IssueType>
+<ViolationType>-</ViolationType>
+<SourceLocation>sobel.cpp:54</SourceLocation>
+</VITIS_LOOP_54_4>
+</SummaryOfLoopViolations>
 </SummaryOfViolations>
 </PerformanceEstimates>
 
 <AreaEstimates>
 <Resources>
-<BRAM_18K>42</BRAM_18K>
-<DSP>40</DSP>
-<FF>5243</FF>
-<LUT>6234</LUT>
+<BRAM_18K>2</BRAM_18K>
+<DSP>22</DSP>
+<FF>3653</FF>
+<LUT>5766</LUT>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>
