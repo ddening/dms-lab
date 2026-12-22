@@ -206,16 +206,27 @@ The suffix \emph{pragmas} indicates that HLS pragma optimization was applied.
     \label{fig:alveo-resources}
 \end{figure}
 
-\subsection{Discussion}
-The naive implementation separates input transfer, filtering, and output transfer into independent phases.
-It is easy to verify but requires storage for the complete input and output.
-The optimized line-buffer design overlaps streaming data consumption with filtering and uses fewer BRAM blocks.
+\section{Answers to Assignment Questions}
 
-The sliding-window implementation provides the largest architectural improvement: its local storage is independent of the image height.
-For an image with height $H$, the naive design stores the full $W\times H$ frame, while the sliding-window design stores only $3\times W$ pixels.
-Pragma optimization also reduces the critical loop latency and removes DSP usage in the reported sliding-window estimate.
+\subsection{Limiting Resource of the Naive Design}
+\noindent\textbf{Question:} \enquote{What is the limiting resource of this design, e.g., when you want to filter larger images?}\par
+\nopagebreak[3]
+\noindent\textbf{Answer.}
+The limiting resource is on-chip BRAM capacity.
+The naive architecture stores the complete image in local buffers, so its storage requirement grows with the number of image pixels, $W\times H$.
+Increasing both image dimensions therefore increases the storage requirement quadratically.
+For example, the PYNQ default-settings configuration is reported as requiring 1024 BRAM blocks and could not be run because of the available BRAM capacity (Table~\ref{tab:pynq-comparison}).
 
-\subsection{Conclusion}
-The $3\times3$ Sobel filter was implemented in software and in FPGA hardware.
-All hardware variants preserve the same Sobel magnitude approximation and boundary behavior.
-The comparison should be finalized by recording measured PYNQ and U250 execution times and replacing the remaining \texttt{TBD} values.
+\subsection{Bonus Task: Sliding-Window Design}
+\noindent\textbf{Question:} \enquote{Compared to the naive approach, in what metric is this design more efficient?}\par
+\nopagebreak[3]
+\noindent\textbf{Answer.}
+The improvement is BRAM usage. This improvement applies to both experiments on the PYNQ and Xilinx U250 FPGA.
+The reported execution time improves from 2.688\,ms for the pragma-optimized naive design to 2.092\,ms for the pragma-optimized sliding-window design, a reduction of approximately 22\% (Table~\ref{tab:alveo-naive}).
+
+\noindent\textbf{Question:} \enquote{Why is the design more efficient than the naive approach?}\par
+\nopagebreak[3]
+\noindent\textbf{Answer.}
+The naive design stores the full image in local buffers, whereas the sliding-window design keeps only three rows in line buffers.
+For a fixed three-row filter, the local image storage therefore scales with image width, $O(W)$, instead of the full image area, $O(W \cdot H)$.
+As each new row arrives, the design can produce an output row, streaming the computation rather than waiting to buffer and process the entire image.
