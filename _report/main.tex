@@ -1,0 +1,71 @@
+\documentclass[lettersize,journal]{IEEEtran}
+\usepackage{amsmath,amsfonts}
+\usepackage{algorithmic}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage{balance}
+
+% -- BEGIN user defined packages, not from IEEE templatee
+\usepackage[
+  acronym,
+  nonumberlist,   % keine Seitenzahlen je Eintrag
+  nopostdot,
+]{glossaries}
+\input{acronyms}
+
+\usepackage[
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+]{hyperref}
+
+\usepackage{fontawesome5}
+\usepackage{csquotes}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+% -- END usere defined  packages
+
+\begin{document}
+\title{Design of Microelectronics - Lab Report}
+
+\author{\IEEEauthorblockN{Dimitri Dening} \\
+  \IEEEauthorblockA{University of Applied Sciences and Arts (HSBI), Bielefeld, Germany} \\
+  Department of Engineering and Mathematics \\
+  \IEEEauthorblockA{Email: \{dimitri.dening\}@hsbi.de
+    \\ \href{https://github.com/ddening/dms-lab}{\faGithub\ github.com/ddening/dms-lab}
+  }}
+
+%\markboth{Journal of \LaTeX\ Class Files,~Vol.~18, No.~9, September~2020}%
+%{How to Use the IEEEtran \LaTeX \ Templates}
+
+\maketitle
+
+\input{tex/abstract}
+
+\begin{IEEEkeywords}
+  Edge computing, object detection, on-device learning, on-device training, tinyML.
+\end{IEEEkeywords}
+
+
+\input{tex/introduction}
+\input{tex/results.tex}
+
+% \bibliographystyle{IEEEtran}
+% \bibliography{references.bib}
+
+\end{document}
+
+
