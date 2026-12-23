@@ -963,7 +963,7 @@
                 </item>
               </inlineStackInfo>
               <originalName/>
-              <rtlName>mul_9ns_11ns_19_1_1_U62</rtlName>
+              <rtlName>mul_9ns_11ns_19_1_1_U46</rtlName>
               <control>auto</control>
               <opType>mul</opType>
               <implIndex>auto</implIndex>
@@ -1214,7 +1214,7 @@
           <m_isOnCriticalPath>0</m_isOnCriticalPath>
           <m_isLCDNode>0</m_isLCDNode>
           <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>2.43</m_delay>
+          <m_delay>7.30</m_delay>
           <m_topoIndex>25</m_topoIndex>
           <m_clusterGroupNumber>-1</m_clusterGroupNumber>
         </item>
@@ -3758,7 +3758,7 @@
           </second>
         </item>
         <item>
-          <first>mul_9ns_11ns_19_1_1_U62 (mul_9ns_11ns_19_1_1)</first>
+          <first>mul_9ns_11ns_19_1_1_U46 (mul_9ns_11ns_19_1_1)</first>
           <second>
             <count>3</count>
             <item_version>0</item_version>
@@ -4409,7 +4409,7 @@
           </second>
         </item>
         <item>
-          <first>mul_9ns_11ns_19_1_1_U62</first>
+          <first>mul_9ns_11ns_19_1_1_U46</first>
           <second>
             <count>0</count>
             <item_version>0</item_version>
@@ -4420,7 +4420,7 @@
         <count>1</count>
         <item_version>0</item_version>
         <item class_id="40" tracking_level="0" version="0">
-          <first>mul_9ns_11ns_19_1_1_U62 (mul_9ns_11ns_19_1_1)</first>
+          <first>mul_9ns_11ns_19_1_1_U46 (mul_9ns_11ns_19_1_1)</first>
           <second>
             <count>1</count>
             <item_version>0</item_version>

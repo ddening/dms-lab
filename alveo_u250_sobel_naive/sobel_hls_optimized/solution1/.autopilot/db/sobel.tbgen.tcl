@@ -264,7 +264,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "786493", "EstimateLatencyMax" : "786493",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "786485", "EstimateLatencyMax" : "786485",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -302,7 +302,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "262160", "EstimateLatencyMax" : "262160",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "262158", "EstimateLatencyMax" : "262158",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -326,11 +326,11 @@ set RtlHierarchyInfo {[
 			{"Name" : "local_in_8", "Type" : "Memory", "Direction" : "O"}],
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_32_1_VITIS_LOOP_33_2", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter15", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter15", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "12", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139.urem_10ns_3ns_2_14_1_U1", "Parent" : "11"},
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter14", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter14", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+	{"ID" : "12", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139.mul_10ns_12ns_21_1_1_U1", "Parent" : "11"},
 	{"ID" : "13", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139.urem_10ns_3ns_2_14_1_U2", "Parent" : "11"},
 	{"ID" : "14", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139.mul_10ns_12ns_21_1_1_U3", "Parent" : "11"},
-	{"ID" : "15", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139.mul_10ns_12ns_21_1_1_U4", "Parent" : "11"},
+	{"ID" : "15", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139.urem_10ns_3ns_2_14_1_U4", "Parent" : "11"},
 	{"ID" : "16", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139.mac_muladd_9ns_8ns_9ns_15_4_1_U5", "Parent" : "11"},
 	{"ID" : "17", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139.flow_control_loop_pipe_sequential_init_U", "Parent" : "11"},
 	{"ID" : "18", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155", "Parent" : "0", "Child" : ["19", "20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33", "34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47"],
@@ -339,7 +339,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "262165", "EstimateLatencyMax" : "262165",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "262161", "EstimateLatencyMax" : "262161",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -360,9 +360,9 @@ set RtlHierarchyInfo {[
 			{"Name" : "local_in_8", "Type" : "Memory", "Direction" : "I"}],
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_42_3_VITIS_LOOP_43_4", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter20", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter20", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "19", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.mul_64ns_66ns_129_5_1_U20", "Parent" : "18"},
-	{"ID" : "20", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.mul_64ns_66ns_129_5_1_U21", "Parent" : "18"},
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter17", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter17", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+	{"ID" : "19", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.mul_64ns_66ns_129_1_1_U20", "Parent" : "18"},
+	{"ID" : "20", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.mul_64ns_66ns_129_1_1_U21", "Parent" : "18"},
 	{"ID" : "21", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.sparsemux_7_2_8_1_1_U22", "Parent" : "18"},
 	{"ID" : "22", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.sparsemux_7_2_8_1_1_U23", "Parent" : "18"},
 	{"ID" : "23", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.sparsemux_7_2_8_1_1_U24", "Parent" : "18"},
@@ -373,8 +373,8 @@ set RtlHierarchyInfo {[
 	{"ID" : "28", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.sparsemux_7_2_8_1_1_U29", "Parent" : "18"},
 	{"ID" : "29", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.sparsemux_7_2_8_1_1_U30", "Parent" : "18"},
 	{"ID" : "30", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.urem_10ns_3ns_2_14_1_U31", "Parent" : "18"},
-	{"ID" : "31", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.urem_10ns_3ns_2_14_1_U32", "Parent" : "18"},
-	{"ID" : "32", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.mul_10ns_12ns_21_1_1_U33", "Parent" : "18"},
+	{"ID" : "31", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.mul_10ns_12ns_21_1_1_U32", "Parent" : "18"},
+	{"ID" : "32", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.urem_10ns_3ns_2_14_1_U33", "Parent" : "18"},
 	{"ID" : "33", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.mul_10ns_12ns_21_1_1_U34", "Parent" : "18"},
 	{"ID" : "34", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.mul_9ns_9ns_15_1_1_U35", "Parent" : "18"},
 	{"ID" : "35", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155.mul_15s_9ns_15_1_1_U36", "Parent" : "18"},
@@ -396,7 +396,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "262149", "EstimateLatencyMax" : "262149",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "262147", "EstimateLatencyMax" : "262147",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -412,7 +412,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "local_out", "Type" : "Memory", "Direction" : "I"}],
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_79_5_VITIS_LOOP_80_6", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter4", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter4", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter3", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter3", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
 	{"ID" : "49", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169.flow_control_loop_pipe_sequential_init_U", "Parent" : "48"},
 	{"ID" : "50", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.control_s_axi_U", "Parent" : "0"},
 	{"ID" : "51", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.gmem0_m_axi_U", "Parent" : "0"},
@@ -421,24 +421,24 @@ set RtlHierarchyInfo {[
 
 set ArgLastReadFirstWriteLatency {
 	sobel {
-		gmem0 {Type I LastRead 14 FirstWrite -1}
-		gmem1 {Type O LastRead 15 FirstWrite 4}
+		gmem0 {Type I LastRead 13 FirstWrite -1}
+		gmem1 {Type O LastRead 15 FirstWrite 3}
 		image_in {Type I LastRead 0 FirstWrite -1}
 		image_out {Type I LastRead 0 FirstWrite -1}}
 	sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2 {
-		gmem0 {Type I LastRead 14 FirstWrite -1}
+		gmem0 {Type I LastRead 13 FirstWrite -1}
 		image_in {Type I LastRead 0 FirstWrite -1}
-		local_in {Type O LastRead -1 FirstWrite 15}
-		local_in_1 {Type O LastRead -1 FirstWrite 15}
-		local_in_2 {Type O LastRead -1 FirstWrite 15}
-		local_in_3 {Type O LastRead -1 FirstWrite 15}
-		local_in_4 {Type O LastRead -1 FirstWrite 15}
-		local_in_5 {Type O LastRead -1 FirstWrite 15}
-		local_in_6 {Type O LastRead -1 FirstWrite 15}
-		local_in_7 {Type O LastRead -1 FirstWrite 15}
-		local_in_8 {Type O LastRead -1 FirstWrite 15}}
+		local_in {Type O LastRead -1 FirstWrite 14}
+		local_in_1 {Type O LastRead -1 FirstWrite 14}
+		local_in_2 {Type O LastRead -1 FirstWrite 14}
+		local_in_3 {Type O LastRead -1 FirstWrite 14}
+		local_in_4 {Type O LastRead -1 FirstWrite 14}
+		local_in_5 {Type O LastRead -1 FirstWrite 14}
+		local_in_6 {Type O LastRead -1 FirstWrite 14}
+		local_in_7 {Type O LastRead -1 FirstWrite 14}
+		local_in_8 {Type O LastRead -1 FirstWrite 14}}
 	sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4 {
-		local_out {Type O LastRead -1 FirstWrite 20}
+		local_out {Type O LastRead -1 FirstWrite 17}
 		local_in {Type I LastRead 16 FirstWrite -1}
 		local_in_1 {Type I LastRead 16 FirstWrite -1}
 		local_in_2 {Type I LastRead 16 FirstWrite -1}
@@ -449,15 +449,15 @@ set ArgLastReadFirstWriteLatency {
 		local_in_7 {Type I LastRead 16 FirstWrite -1}
 		local_in_8 {Type I LastRead 16 FirstWrite -1}}
 	sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6 {
-		gmem1 {Type O LastRead -1 FirstWrite 4}
+		gmem1 {Type O LastRead -1 FirstWrite 3}
 		image_out {Type I LastRead 0 FirstWrite -1}
-		local_out {Type I LastRead 2 FirstWrite -1}}}
+		local_out {Type I LastRead 1 FirstWrite -1}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "786493", "Max" : "786493"}
-	, {"Name" : "Interval", "Min" : "786494", "Max" : "786494"}
+	{"Name" : "Latency", "Min" : "786485", "Max" : "786485"}
+	, {"Name" : "Interval", "Min" : "786486", "Max" : "786486"}
 ]}
 
 set PipelineEnableSignalInfo {[

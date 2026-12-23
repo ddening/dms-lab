@@ -12,8 +12,8 @@ entity sobel_local_in_RAM_AUTO_1R1W is
     generic(
         MEM_TYPE        : string    := "auto"; 
         DataWidth       : integer   := 8; 
-        AddressWidth    : integer   := 15;
-        AddressRange    : integer   := 29241
+        AddressWidth    : integer   := 18;
+        AddressRange    : integer   := 262144
     ); 
     port (
         address0    : in std_logic_vector(AddressWidth-1 downto 0); 

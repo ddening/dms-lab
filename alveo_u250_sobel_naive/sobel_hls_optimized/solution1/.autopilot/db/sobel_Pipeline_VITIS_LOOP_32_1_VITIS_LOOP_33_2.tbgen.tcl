@@ -245,7 +245,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "262160", "EstimateLatencyMax" : "262160",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "262158", "EstimateLatencyMax" : "262158",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -269,34 +269,34 @@ set RtlHierarchyInfo {[
 			{"Name" : "local_in_8", "Type" : "Memory", "Direction" : "O"}],
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_32_1_VITIS_LOOP_33_2", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter15", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter15", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.urem_10ns_3ns_2_14_1_U1", "Parent" : "0"},
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter14", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter14", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mul_10ns_12ns_21_1_1_U1", "Parent" : "0"},
 	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.urem_10ns_3ns_2_14_1_U2", "Parent" : "0"},
 	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mul_10ns_12ns_21_1_1_U3", "Parent" : "0"},
-	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mul_10ns_12ns_21_1_1_U4", "Parent" : "0"},
+	{"ID" : "4", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.urem_10ns_3ns_2_14_1_U4", "Parent" : "0"},
 	{"ID" : "5", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mac_muladd_9ns_8ns_9ns_15_4_1_U5", "Parent" : "0"},
 	{"ID" : "6", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.flow_control_loop_pipe_sequential_init_U", "Parent" : "0"}]}
 
 
 set ArgLastReadFirstWriteLatency {
 	sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2 {
-		gmem0 {Type I LastRead 14 FirstWrite -1}
+		gmem0 {Type I LastRead 13 FirstWrite -1}
 		image_in {Type I LastRead 0 FirstWrite -1}
-		local_in {Type O LastRead -1 FirstWrite 15}
-		local_in_1 {Type O LastRead -1 FirstWrite 15}
-		local_in_2 {Type O LastRead -1 FirstWrite 15}
-		local_in_3 {Type O LastRead -1 FirstWrite 15}
-		local_in_4 {Type O LastRead -1 FirstWrite 15}
-		local_in_5 {Type O LastRead -1 FirstWrite 15}
-		local_in_6 {Type O LastRead -1 FirstWrite 15}
-		local_in_7 {Type O LastRead -1 FirstWrite 15}
-		local_in_8 {Type O LastRead -1 FirstWrite 15}}}
+		local_in {Type O LastRead -1 FirstWrite 14}
+		local_in_1 {Type O LastRead -1 FirstWrite 14}
+		local_in_2 {Type O LastRead -1 FirstWrite 14}
+		local_in_3 {Type O LastRead -1 FirstWrite 14}
+		local_in_4 {Type O LastRead -1 FirstWrite 14}
+		local_in_5 {Type O LastRead -1 FirstWrite 14}
+		local_in_6 {Type O LastRead -1 FirstWrite 14}
+		local_in_7 {Type O LastRead -1 FirstWrite 14}
+		local_in_8 {Type O LastRead -1 FirstWrite 14}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "262160", "Max" : "262160"}
-	, {"Name" : "Interval", "Min" : "262160", "Max" : "262160"}
+	{"Name" : "Latency", "Min" : "262158", "Max" : "262158"}
+	, {"Name" : "Interval", "Min" : "262158", "Max" : "262158"}
 ]}
 
 set PipelineEnableSignalInfo {[

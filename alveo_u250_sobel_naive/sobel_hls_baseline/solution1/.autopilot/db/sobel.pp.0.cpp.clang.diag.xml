@@ -1,15 +1,15 @@
 <dict>
   <key>main-file</key>
-  <string>/home/ddening1/sobel/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp</string>
+  <string>/home/ddening1/alveo_u250_sobel_naive/run/sobel_baseline/sobel_hls/solution1/.autopilot/db/sobel.pp.0.cpp</string>
   <key>diagnostics</key>
   <array>
     <dict>
       <key>level</key>
       <string>warning</string>
       <key>filename</key>
-      <string>/home/ddening1/sobel/run_hls.tcl</string>
+      <string>/home/ddening1/alveo_u250_sobel_naive/run/sobel_baseline/run_hls.tcl</string>
       <key>line</key>
-      <integer>15</integer>
+      <integer>16</integer>
       <key>column</key>
       <integer>9</integer>
       <key>message</key>

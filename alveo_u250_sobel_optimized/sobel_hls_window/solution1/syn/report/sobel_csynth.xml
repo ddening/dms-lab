@@ -9,8 +9,8 @@
 <ProductFamily>virtexuplus</ProductFamily>
 <Part>xcu250-figd2104-2L-e</Part>
 <TopModelName>sobel</TopModelName>
-<TargetClockPeriod>3.33</TargetClockPeriod>
-<ClockUncertainty>0.90</ClockUncertainty>
+<TargetClockPeriod>10.00</TargetClockPeriod>
+<ClockUncertainty>2.70</ClockUncertainty>
 <FlowTarget>vivado</FlowTarget>
 </UserAssignments>
 
@@ -18,26 +18,26 @@
 <PipelineType>no</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+<EstimatedClockPeriod>7.300</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>536559</Best-caseLatency>
-<Average-caseLatency>536559</Average-caseLatency>
-<Worst-caseLatency>536559</Worst-caseLatency>
-<Best-caseRealTimeLatency>1.787 ms</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>1.787 ms</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>1.787 ms</Worst-caseRealTimeLatency>
-<Interval-min>536560</Interval-min>
-<Interval-max>536560</Interval-max>
+<Best-caseLatency>535539</Best-caseLatency>
+<Average-caseLatency>535539</Average-caseLatency>
+<Worst-caseLatency>535539</Worst-caseLatency>
+<Best-caseRealTimeLatency>5.355 ms</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>5.355 ms</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>5.355 ms</Worst-caseRealTimeLatency>
+<Interval-min>535540</Interval-min>
+<Interval-max>535540</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <VITIS_LOOP_60_3>
-<Slack>2.43</Slack>
+<Slack>7.30</Slack>
 <TripCount>510</TripCount>
-<Latency>534990</Latency>
-<AbsoluteTimeLatency>1781516</AbsoluteTimeLatency>
-<IterationLatency>1049</IterationLatency>
+<Latency>533970</Latency>
+<AbsoluteTimeLatency>5339700</AbsoluteTimeLatency>
+<IterationLatency>1047</IterationLatency>
 <InstanceList>
 </InstanceList>
 </VITIS_LOOP_60_3>
@@ -60,8 +60,8 @@
 <AreaEstimates>
 <Resources>
 <BRAM_18K>5</BRAM_18K>
-<FF>2720</FF>
-<LUT>4093</LUT>
+<FF>2456</FF>
+<LUT>4029</LUT>
 <URAM>0</URAM>
 <DSP>0</DSP>
 </Resources>

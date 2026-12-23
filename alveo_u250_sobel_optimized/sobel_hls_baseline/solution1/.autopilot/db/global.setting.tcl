@@ -1,6 +1,6 @@
 
 set TopModule "sobel"
-set ClockPeriod 3.33
+set ClockPeriod 10
 set ClockList ap_clk
 set AxiliteClockList {}
 set HasVivadoClockPeriod 0

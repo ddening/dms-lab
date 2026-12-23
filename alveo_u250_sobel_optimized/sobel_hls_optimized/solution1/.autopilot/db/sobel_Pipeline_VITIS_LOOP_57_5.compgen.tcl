@@ -1,8 +1,8 @@
 # This script segment is generated automatically by AutoPilot
 
-set name sobel_mul_64ns_66ns_129_5_1
+set name sobel_mul_64ns_66ns_129_1_1
 if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {auto} LATENCY 4 ALLOW_PRAGMA 1
+	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {auto} LATENCY 0 ALLOW_PRAGMA 1
 }
 
 
@@ -45,7 +45,7 @@ eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
     dir I \
     corename linebuffer \
     op interface \
-    ports { linebuffer_address0 { O 8 vector } linebuffer_ce0 { O 1 bit } linebuffer_q0 { I 8 vector } linebuffer_address1 { O 8 vector } linebuffer_ce1 { O 1 bit } linebuffer_q1 { I 8 vector } } \
+    ports { linebuffer_address0 { O 8 vector } linebuffer_ce0 { O 1 bit } linebuffer_q0 { I 8 vector } } \
 } "
 } else {
 puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'linebuffer'"
@@ -64,7 +64,7 @@ eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
     dir I \
     corename linebuffer_1 \
     op interface \
-    ports { linebuffer_1_address0 { O 8 vector } linebuffer_1_ce0 { O 1 bit } linebuffer_1_q0 { I 8 vector } linebuffer_1_address1 { O 8 vector } linebuffer_1_ce1 { O 1 bit } linebuffer_1_q1 { I 8 vector } } \
+    ports { linebuffer_1_address0 { O 8 vector } linebuffer_1_ce0 { O 1 bit } linebuffer_1_q0 { I 8 vector } } \
 } "
 } else {
 puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'linebuffer_1'"
@@ -83,7 +83,7 @@ eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
     dir I \
     corename linebuffer_2 \
     op interface \
-    ports { linebuffer_2_address0 { O 8 vector } linebuffer_2_ce0 { O 1 bit } linebuffer_2_q0 { I 8 vector } linebuffer_2_address1 { O 8 vector } linebuffer_2_ce1 { O 1 bit } linebuffer_2_q1 { I 8 vector } } \
+    ports { linebuffer_2_address0 { O 8 vector } linebuffer_2_ce0 { O 1 bit } linebuffer_2_q0 { I 8 vector } } \
 } "
 } else {
 puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'linebuffer_2'"
@@ -159,7 +159,7 @@ eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
     dir I \
     corename linebuffer_6 \
     op interface \
-    ports { linebuffer_6_address0 { O 8 vector } linebuffer_6_ce0 { O 1 bit } linebuffer_6_q0 { I 8 vector } linebuffer_6_address1 { O 8 vector } linebuffer_6_ce1 { O 1 bit } linebuffer_6_q1 { I 8 vector } } \
+    ports { linebuffer_6_address0 { O 8 vector } linebuffer_6_ce0 { O 1 bit } linebuffer_6_q0 { I 8 vector } } \
 } "
 } else {
 puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'linebuffer_6'"
@@ -178,7 +178,7 @@ eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
     dir I \
     corename linebuffer_7 \
     op interface \
-    ports { linebuffer_7_address0 { O 8 vector } linebuffer_7_ce0 { O 1 bit } linebuffer_7_q0 { I 8 vector } linebuffer_7_address1 { O 8 vector } linebuffer_7_ce1 { O 1 bit } linebuffer_7_q1 { I 8 vector } } \
+    ports { linebuffer_7_address0 { O 8 vector } linebuffer_7_ce0 { O 1 bit } linebuffer_7_q0 { I 8 vector } } \
 } "
 } else {
 puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'linebuffer_7'"
@@ -197,7 +197,7 @@ eval "::AESL_LIB_XILADAPTER::xil_bram_gen { \
     dir I \
     corename linebuffer_8 \
     op interface \
-    ports { linebuffer_8_address0 { O 8 vector } linebuffer_8_ce0 { O 1 bit } linebuffer_8_q0 { I 8 vector } linebuffer_8_address1 { O 8 vector } linebuffer_8_ce1 { O 1 bit } linebuffer_8_q1 { I 8 vector } } \
+    ports { linebuffer_8_address0 { O 8 vector } linebuffer_8_ce0 { O 1 bit } linebuffer_8_q0 { I 8 vector } } \
 } "
 } else {
 puts "@W \[IMPL-110\] Cannot find bus interface model in the library. Ignored generation of bus interface for 'linebuffer_8'"

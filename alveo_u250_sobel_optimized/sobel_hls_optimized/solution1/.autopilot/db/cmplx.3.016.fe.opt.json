@@ -4,7 +4,7 @@
     "calls": "",
     "file": "sobel.cpp",
     "fileloc": 9,
-    "instructions": 386,
+    "instructions": 384,
     "loads": {
       "L": 30
     },
@@ -13,6 +13,6 @@
       "L": 18,
       "T": 2
     },
-    "total_instructions": 386
+    "total_instructions": 384
   }
 }

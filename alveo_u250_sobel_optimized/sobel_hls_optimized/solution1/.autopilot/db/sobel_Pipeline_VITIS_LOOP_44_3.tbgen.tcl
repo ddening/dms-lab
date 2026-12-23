@@ -13,7 +13,7 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 10
+set cdfgNum 8
 set C_modelName {sobel_Pipeline_VITIS_LOOP_44_3}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]

@@ -9,8 +9,8 @@
 <ProductFamily>virtexuplus</ProductFamily>
 <Part>xcu250-figd2104-2L-e</Part>
 <TopModelName>sobel_Pipeline_VITIS_LOOP_95_6</TopModelName>
-<TargetClockPeriod>3.33</TargetClockPeriod>
-<ClockUncertainty>0.90</ClockUncertainty>
+<TargetClockPeriod>10.00</TargetClockPeriod>
+<ClockUncertainty>2.70</ClockUncertainty>
 <FlowTarget>vivado</FlowTarget>
 </UserAssignments>
 
@@ -18,25 +18,25 @@
 <PipelineType>loop auto-rewind stp (delay=0 cycles)</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+<EstimatedClockPeriod>7.300</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
 <Best-caseLatency>515</Best-caseLatency>
 <Average-caseLatency>515</Average-caseLatency>
 <Worst-caseLatency>515</Worst-caseLatency>
-<Best-caseRealTimeLatency>1.715 us</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>1.715 us</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>1.715 us</Worst-caseRealTimeLatency>
+<Best-caseRealTimeLatency>5.150 us</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>5.150 us</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>5.150 us</Worst-caseRealTimeLatency>
 <Interval-min>513</Interval-min>
 <Interval-max>513</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <VITIS_LOOP_95_6>
-<Slack>2.43</Slack>
+<Slack>7.30</Slack>
 <TripCount>512</TripCount>
 <Latency>513</Latency>
-<AbsoluteTimeLatency>1708</AbsoluteTimeLatency>
+<AbsoluteTimeLatency>5130</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
 <PipelineDepth>3</PipelineDepth>
 <InstanceList>

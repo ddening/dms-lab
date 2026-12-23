@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'sobel_Pipeline_VITIS_LOOP_95_6'" level="0">
-<item name = "Date">Thu Dec 17 22:52:17 2026
+<item name = "Date">Wed Dec 23 12:10:46 2026
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">sobel_hls</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">3.33 ns, 2.431 ns, 0.90 ns</column>
+<column name="ap_clk">10.00 ns, 7.300 ns, 2.70 ns</column>
 </table>
 </item>
 </section>
@@ -24,7 +24,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">515, 515, 1.715 us, 1.715 us, 513, 513, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="">515, 515, 5.150 us, 5.150 us, 513, 513, loop auto-rewind stp (delay=0 clock cycles(s))</column>
 </table>
 </item>
 <item name = "Detail">
@@ -64,7 +64,7 @@
 <section name = "" level="1">
 <item name = "Instance"><table name="" hasTotal="1">
 <keys size="7">Instance, Module, BRAM_18K, DSP, FF, LUT, URAM</keys>
-<column name="mul_9ns_11ns_19_1_1_U62">mul_9ns_11ns_19_1_1, 0, 1, 0, 6, 0</column>
+<column name="mul_9ns_11ns_19_1_1_U46">mul_9ns_11ns_19_1_1, 0, 1, 0, 6, 0</column>
 </table>
 </item>
 <item name = "DSP"><table name="" hasTotal="0">

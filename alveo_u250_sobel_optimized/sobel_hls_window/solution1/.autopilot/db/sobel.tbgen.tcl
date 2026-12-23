@@ -264,7 +264,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "536559", "EstimateLatencyMax" : "536559",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "535539", "EstimateLatencyMax" : "535539",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -378,7 +378,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "517", "EstimateLatencyMax" : "517",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "515", "EstimateLatencyMax" : "515",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -408,7 +408,7 @@ set RtlHierarchyInfo {[
 			{"Name" : "p_0_0_044923_out", "Type" : "OVld", "Direction" : "IO"}],
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_76_5", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter4", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter4", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter2", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter2", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
 	{"ID" : "11", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_76_5_fu_274.sparsemux_7_2_8_1_1_U13", "Parent" : "10"},
 	{"ID" : "12", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_76_5_fu_274.sparsemux_7_2_8_1_1_U14", "Parent" : "10"},
 	{"ID" : "13", "Level" : "2", "Path" : "`AUTOTB_DUT_INST.grp_sobel_Pipeline_VITIS_LOOP_76_5_fu_274.sparsemux_7_2_8_1_1_U15", "Parent" : "10"},
@@ -466,7 +466,7 @@ set ArgLastReadFirstWriteLatency {
 		p_0_0_0441_lcssa40 {Type I LastRead 0 FirstWrite -1}
 		p_0_0_0444_lcssa36 {Type I LastRead 0 FirstWrite -1}
 		p_0_0_0447_lcssa32 {Type I LastRead 0 FirstWrite -1}
-		gmem1 {Type O LastRead -1 FirstWrite 4}
+		gmem1 {Type O LastRead -1 FirstWrite 2}
 		empty {Type I LastRead 0 FirstWrite -1}
 		linebuffer {Type I LastRead 0 FirstWrite -1}
 		linebuffer_1 {Type I LastRead 0 FirstWrite -1}
@@ -474,11 +474,11 @@ set ArgLastReadFirstWriteLatency {
 		bottom_1 {Type I LastRead 0 FirstWrite -1}
 		middle {Type I LastRead 0 FirstWrite -1}
 		top {Type I LastRead 0 FirstWrite -1}
-		p_0_0_044228_out {Type O LastRead -1 FirstWrite 3}
+		p_0_0_044228_out {Type O LastRead -1 FirstWrite 1}
 		p_0_0_044327_out {Type IO LastRead 1 FirstWrite 1}
-		p_0_0_044526_out {Type O LastRead -1 FirstWrite 3}
+		p_0_0_044526_out {Type O LastRead -1 FirstWrite 1}
 		p_0_0_044625_out {Type IO LastRead 1 FirstWrite 1}
-		p_0_0_044824_out {Type O LastRead -1 FirstWrite 3}
+		p_0_0_044824_out {Type O LastRead -1 FirstWrite 1}
 		p_0_0_044923_out {Type IO LastRead 1 FirstWrite 1}}
 	sobel_Pipeline_VITIS_LOOP_138_6 {
 		gmem1 {Type O LastRead -1 FirstWrite 1}
@@ -487,8 +487,8 @@ set ArgLastReadFirstWriteLatency {
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "536559", "Max" : "536559"}
-	, {"Name" : "Interval", "Min" : "536560", "Max" : "536560"}
+	{"Name" : "Latency", "Min" : "535539", "Max" : "535539"}
+	, {"Name" : "Interval", "Min" : "535540", "Max" : "535540"}
 ]}
 
 set PipelineEnableSignalInfo {[

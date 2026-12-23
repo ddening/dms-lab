@@ -9,8 +9,8 @@
 <ProductFamily>virtexuplus</ProductFamily>
 <Part>xcu250-figd2104-2L-e</Part>
 <TopModelName>sobel</TopModelName>
-<TargetClockPeriod>3.33</TargetClockPeriod>
-<ClockUncertainty>0.90</ClockUncertainty>
+<TargetClockPeriod>10.00</TargetClockPeriod>
+<ClockUncertainty>2.70</ClockUncertainty>
 <FlowTarget>vivado</FlowTarget>
 </UserAssignments>
 
@@ -18,18 +18,18 @@
 <PipelineType>no</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+<EstimatedClockPeriod>7.300</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>786493</Best-caseLatency>
-<Average-caseLatency>786493</Average-caseLatency>
-<Worst-caseLatency>786493</Worst-caseLatency>
-<Best-caseRealTimeLatency>2.619 ms</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>2.619 ms</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>2.619 ms</Worst-caseRealTimeLatency>
-<Interval-min>786494</Interval-min>
-<Interval-max>786494</Interval-max>
+<Best-caseLatency>786485</Best-caseLatency>
+<Average-caseLatency>786485</Average-caseLatency>
+<Worst-caseLatency>786485</Worst-caseLatency>
+<Best-caseRealTimeLatency>7.865 ms</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>7.865 ms</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>7.865 ms</Worst-caseRealTimeLatency>
+<Interval-min>786486</Interval-min>
+<Interval-max>786486</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfViolations>
 <IssueType>-</IssueType>
@@ -42,8 +42,8 @@
 <Resources>
 <BRAM_18K>42</BRAM_18K>
 <DSP>40</DSP>
-<FF>5087</FF>
-<LUT>6018</LUT>
+<FF>3687</FF>
+<LUT>5520</LUT>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>

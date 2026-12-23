@@ -24,19 +24,19 @@
 | Performance   |                             |              | After transformations are applied to meet performance pragma targets                   |
 |               | (1) loop simplification     | 113          | loop and instruction simplification                                                    |
 |               | (2) parallelization         | 113          | loops are unrolled or pipelined to meet performance targets                            |
-|               | (3) array partition         | 477          | arrays are partitioned to meet performance targets                                     |
-|               | (4) simplification          | 387          | simplification of design after performance transformations                             |
+|               | (3) array partition         | 113          | arrays are partitioned to meet performance targets                                     |
+|               | (4) simplification          | 113          | simplification of design after performance transformations                             |
 |               |                             |              |                                                                                        |
 | HW Transforms |                             |              | After hardware transfomations                                                          |
-|               | (1) lowering                | 393          | initial conversion to HW specific instructions                                         |
-|               | (2) optimizations           | 410          | high level synthesis optimizations                                                     |
+|               | (1) lowering                | 119          | initial conversion to HW specific instructions                                         |
+|               | (2) optimizations           | 133          | high level synthesis optimizations                                                     |
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
 
 * Instructions per Function for each Compilation Phase
 +----------+-------------+--------------+---------------+--------------+-------------+---------------+
 | Function | Location    | Compile/Link | Unroll/Inline | Array/Struct | Performance | HW Transforms |
 +----------+-------------+--------------+---------------+--------------+-------------+---------------+
-|   sobel  | sobel.cpp:8 | 263          | 111           | 113          | 387         | 410           |
+|   sobel  | sobel.cpp:8 | 263          | 111           | 113          | 113         | 133           |
 +----------+-------------+--------------+---------------+--------------+-------------+---------------+
 
 * Design Size Message Settings

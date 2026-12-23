@@ -1,4 +1,8 @@
 <AutoPilot:solution xmlns:AutoPilot="com.autoesl.autopilot.solution">
+    <config>
+        <config_export format="xo"/>
+        <config_compile complex-mul-dsp="0" pipeline_loops="0"/>
+    </config>
     <name>
         <value string="solution1"/>
     </name>
@@ -13,10 +17,7 @@
         <library value="xilinx/virtexuplus/virtexuplus" name="DefaultPlatform"/>
     </libraryList>
     <clockList>
-        <clock name="default" period="3.33" default="false"/>
+        <clock name="default" period="10" default="false"/>
     </clockList>
-    <config>
-        <config_export format="xo"/>
-    </config>
 </AutoPilot:solution>
 

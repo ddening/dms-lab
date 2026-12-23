@@ -196,7 +196,7 @@ attribute shreg_extract : string;
 
 
 begin
-    mul_9ns_11ns_19_1_1_U62 : component sobel_mul_9ns_11ns_19_1_1
+    mul_9ns_11ns_19_1_1_U46 : component sobel_mul_9ns_11ns_19_1_1
     generic map (
         ID => 1,
         NUM_STAGE => 1,

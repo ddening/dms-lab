@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'sobel'
 ================================================================
-* Date:           Thu Dec 17 15:00:11 2026
+* Date:           Wed Dec 23 12:09:43 2026
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        sobel_hls
@@ -17,11 +17,11 @@
 ================================================================
 + Timing: 
     * Summary: 
-    +--------+---------+----------+------------+
-    |  Clock |  Target | Estimated| Uncertainty|
-    +--------+---------+----------+------------+
-    |ap_clk  |  3.33 ns|  2.431 ns|     0.90 ns|
-    +--------+---------+----------+------------+
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
 
 + Latency: 
     * Summary: 
@@ -29,7 +29,7 @@
     |  Latency (cycles) |  Latency (absolute) |     Interval    | Pipeline|
     |   min   |   max   |    min   |    max   |   min  |   max  |   Type  |
     +---------+---------+----------+----------+--------+--------+---------+
-    |   786493|   786493|  2.619 ms|  2.619 ms|  786494|  786494|       no|
+    |   786485|   786485|  7.865 ms|  7.865 ms|  786486|  786486|       no|
     +---------+---------+----------+----------+--------+--------+---------+
 
     + Detail: 
@@ -107,30 +107,30 @@ ST_1 : Operation 30 [1/1] (0.00ns)   --->   "%local_in_7 = alloca i64 1" [sobel.
 ST_1 : Operation 31 [1/1] (0.00ns)   --->   "%local_in_8 = alloca i64 1" [sobel.cpp:19]   --->   Operation 31 'alloca' 'local_in_8' <Predicate = true> <Delay = 0.00> <CoreInst = "RAM_1P_BRAM">   --->   Core 89 'RAM_1P_BRAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 1> <Width = 8> <Depth = 29241> <RAM>
 ST_1 : Operation 32 [1/1] (0.00ns)   --->   "%local_out = alloca i64 1" [sobel.cpp:20]   --->   Operation 32 'alloca' 'local_out' <Predicate = true> <Delay = 0.00>
 
-State 2 <SV = 1> <Delay = 2.43>
+State 2 <SV = 1> <Delay = 7.30>
 ST_2 : Operation 33 [1/1] (0.00ns)   --->   "%gmem0_addr = getelementptr i8 %gmem0, i64 %image_in_read" [sobel.cpp:32]   --->   Operation 33 'getelementptr' 'gmem0_addr' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 34 [8/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 34 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_2 : Operation 34 [8/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 34 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 3 <SV = 2> <Delay = 2.43>
-ST_3 : Operation 35 [7/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 35 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 3 <SV = 2> <Delay = 7.30>
+ST_3 : Operation 35 [7/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 35 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 4 <SV = 3> <Delay = 2.43>
-ST_4 : Operation 36 [6/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 36 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 4 <SV = 3> <Delay = 7.30>
+ST_4 : Operation 36 [6/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 36 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 5 <SV = 4> <Delay = 2.43>
-ST_5 : Operation 37 [5/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 37 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 5 <SV = 4> <Delay = 7.30>
+ST_5 : Operation 37 [5/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 37 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 6 <SV = 5> <Delay = 2.43>
-ST_6 : Operation 38 [4/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 38 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 6 <SV = 5> <Delay = 7.30>
+ST_6 : Operation 38 [4/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 38 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 7 <SV = 6> <Delay = 2.43>
-ST_7 : Operation 39 [3/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 39 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 7 <SV = 6> <Delay = 7.30>
+ST_7 : Operation 39 [3/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 39 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 8 <SV = 7> <Delay = 2.43>
-ST_8 : Operation 40 [2/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 40 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 8 <SV = 7> <Delay = 7.30>
+ST_8 : Operation 40 [2/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 40 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 9 <SV = 8> <Delay = 2.43>
-ST_9 : Operation 41 [1/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 41 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 9 <SV = 8> <Delay = 7.30>
+ST_9 : Operation 41 [1/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i8 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 41 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
 State 10 <SV = 9> <Delay = 0.00>
 ST_10 : Operation 42 [2/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2, i8 %gmem0, i64 %image_in_read, i8 %local_in, i8 %local_in_1, i8 %local_in_2, i8 %local_in_3, i8 %local_in_4, i8 %local_in_5, i8 %local_in_6, i8 %local_in_7, i8 %local_in_8"   --->   Operation 42 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
@@ -141,10 +141,10 @@ ST_11 : Operation 43 [1/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipel
 State 12 <SV = 11> <Delay = 0.00>
 ST_12 : Operation 44 [2/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4, i8 %local_out, i8 %local_in, i8 %local_in_1, i8 %local_in_2, i8 %local_in_3, i8 %local_in_4, i8 %local_in_5, i8 %local_in_6, i8 %local_in_7, i8 %local_in_8"   --->   Operation 44 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
-State 13 <SV = 12> <Delay = 2.43>
+State 13 <SV = 12> <Delay = 7.30>
 ST_13 : Operation 45 [1/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4, i8 %local_out, i8 %local_in, i8 %local_in_1, i8 %local_in_2, i8 %local_in_3, i8 %local_in_4, i8 %local_in_5, i8 %local_in_6, i8 %local_in_7, i8 %local_in_8"   --->   Operation 45 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 ST_13 : Operation 46 [1/1] (0.00ns)   --->   "%gmem1_addr = getelementptr i8 %gmem1, i64 %image_out_read" [sobel.cpp:79]   --->   Operation 46 'getelementptr' 'gmem1_addr' <Predicate = true> <Delay = 0.00>
-ST_13 : Operation 47 [1/1] (2.43ns)   --->   "%empty_21 = writereq i1 @_ssdm_op_WriteReq.m_axi.p1i8, i8 %gmem1_addr, i64 262144" [sobel.cpp:79]   --->   Operation 47 'writereq' 'empty_21' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 9> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 47 [1/1] (7.30ns)   --->   "%empty_21 = writereq i1 @_ssdm_op_WriteReq.m_axi.p1i8, i8 %gmem1_addr, i64 262144" [sobel.cpp:79]   --->   Operation 47 'writereq' 'empty_21' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 9> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
 State 14 <SV = 13> <Delay = 0.00>
 ST_14 : Operation 48 [2/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6, i8 %gmem1, i64 %image_out_read, i8 %local_out"   --->   Operation 48 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
@@ -152,19 +152,19 @@ ST_14 : Operation 48 [2/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipel
 State 15 <SV = 14> <Delay = 0.00>
 ST_15 : Operation 49 [1/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6, i8 %gmem1, i64 %image_out_read, i8 %local_out"   --->   Operation 49 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
-State 16 <SV = 15> <Delay = 2.43>
-ST_16 : Operation 50 [5/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 50 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 16 <SV = 15> <Delay = 7.30>
+ST_16 : Operation 50 [5/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 50 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 17 <SV = 16> <Delay = 2.43>
-ST_17 : Operation 51 [4/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 51 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 17 <SV = 16> <Delay = 7.30>
+ST_17 : Operation 51 [4/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 51 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 18 <SV = 17> <Delay = 2.43>
-ST_18 : Operation 52 [3/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 52 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 18 <SV = 17> <Delay = 7.30>
+ST_18 : Operation 52 [3/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 52 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 19 <SV = 18> <Delay = 2.43>
-ST_19 : Operation 53 [2/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 53 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 19 <SV = 18> <Delay = 7.30>
+ST_19 : Operation 53 [2/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 53 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 20 <SV = 19> <Delay = 2.43>
+State 20 <SV = 19> <Delay = 7.30>
 ST_20 : Operation 54 [1/1] (0.00ns)   --->   "%spectopmodule_ln8 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_10" [sobel.cpp:8]   --->   Operation 54 'spectopmodule' 'spectopmodule_ln8' <Predicate = true> <Delay = 0.00>
 ST_20 : Operation 55 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i8 %gmem0, void @empty_0, i32 0, i32 0, void @empty_1, i32 0, i32 0, void @empty_2, void @empty_9, void @empty_1, i32 16, i32 16, i32 16, i32 16, void @empty_1, void @empty_1, i32 4294967295, i32 0, i32 0"   --->   Operation 55 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_20 : Operation 56 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i8 %gmem0"   --->   Operation 56 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
@@ -184,51 +184,51 @@ ST_20 : Operation 69 [1/1] (0.00ns)   --->   "%specmemcore_ln23 = specmemcore vo
 ST_20 : Operation 70 [1/1] (0.00ns)   --->   "%specmemcore_ln23 = specmemcore void @_ssdm_op_SpecMemCore, i8 %local_in_2, i64 666, i64 18, i64 18446744073709551615" [sobel.cpp:23]   --->   Operation 70 'specmemcore' 'specmemcore_ln23' <Predicate = true> <Delay = 0.00>
 ST_20 : Operation 71 [1/1] (0.00ns)   --->   "%specmemcore_ln23 = specmemcore void @_ssdm_op_SpecMemCore, i8 %local_in_1, i64 666, i64 18, i64 18446744073709551615" [sobel.cpp:23]   --->   Operation 71 'specmemcore' 'specmemcore_ln23' <Predicate = true> <Delay = 0.00>
 ST_20 : Operation 72 [1/1] (0.00ns)   --->   "%specmemcore_ln23 = specmemcore void @_ssdm_op_SpecMemCore, i8 %local_in, i64 666, i64 18, i64 18446744073709551615" [sobel.cpp:23]   --->   Operation 72 'specmemcore' 'specmemcore_ln23' <Predicate = true> <Delay = 0.00>
-ST_20 : Operation 73 [1/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 73 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_20 : Operation 73 [1/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i8 %gmem1_addr" [sobel.cpp:87]   --->   Operation 73 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 ST_20 : Operation 74 [1/1] (0.00ns)   --->   "%ret_ln87 = ret" [sobel.cpp:87]   --->   Operation 74 'ret' 'ret_ln87' <Predicate = true> <Delay = 0.00>
 
 
 ============================================================
 + Verbose Summary: Timing violations
 ============================================================
-Target clock period: 3.330ns, clock uncertainty: 0.899ns.
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
 
  <State 1>: 1.000ns
 The critical path consists of the following:
 	s_axi read operation ('image_out_read') on port 'image_out' [15]  (1.000 ns)
 
- <State 2>: 2.431ns
+ <State 2>: 7.300ns
 The critical path consists of the following:
 	'getelementptr' operation 8 bit ('gmem0_addr', sobel.cpp:32) [36]  (0.000 ns)
-	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (2.431 ns)
+	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (7.300 ns)
 
- <State 3>: 2.431ns
+ <State 3>: 7.300ns
 The critical path consists of the following:
-	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (2.431 ns)
+	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (7.300 ns)
 
- <State 4>: 2.431ns
+ <State 4>: 7.300ns
 The critical path consists of the following:
-	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (2.431 ns)
+	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (7.300 ns)
 
- <State 5>: 2.431ns
+ <State 5>: 7.300ns
 The critical path consists of the following:
-	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (2.431 ns)
+	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (7.300 ns)
 
- <State 6>: 2.431ns
+ <State 6>: 7.300ns
 The critical path consists of the following:
-	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (2.431 ns)
+	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (7.300 ns)
 
- <State 7>: 2.431ns
+ <State 7>: 7.300ns
 The critical path consists of the following:
-	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (2.431 ns)
+	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (7.300 ns)
 
- <State 8>: 2.431ns
+ <State 8>: 7.300ns
 The critical path consists of the following:
-	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (2.431 ns)
+	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (7.300 ns)
 
- <State 9>: 2.431ns
+ <State 9>: 7.300ns
 The critical path consists of the following:
-	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (2.431 ns)
+	bus request operation ('empty', sobel.cpp:32) on port 'gmem0' (sobel.cpp:32) [37]  (7.300 ns)
 
  <State 10>: 0.000ns
 The critical path consists of the following:
@@ -239,10 +239,10 @@ The critical path consists of the following:
  <State 12>: 0.000ns
 The critical path consists of the following:
 
- <State 13>: 2.431ns
+ <State 13>: 7.300ns
 The critical path consists of the following:
 	'getelementptr' operation 8 bit ('gmem1_addr', sobel.cpp:79) [40]  (0.000 ns)
-	bus request operation ('empty_21', sobel.cpp:79) on port 'gmem1' (sobel.cpp:79) [41]  (2.431 ns)
+	bus request operation ('empty_21', sobel.cpp:79) on port 'gmem1' (sobel.cpp:79) [41]  (7.300 ns)
 
  <State 14>: 0.000ns
 The critical path consists of the following:
@@ -250,25 +250,25 @@ The critical path consists of the following:
  <State 15>: 0.000ns
 The critical path consists of the following:
 
- <State 16>: 2.431ns
+ <State 16>: 7.300ns
 The critical path consists of the following:
-	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (2.431 ns)
+	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (7.300 ns)
 
- <State 17>: 2.431ns
+ <State 17>: 7.300ns
 The critical path consists of the following:
-	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (2.431 ns)
+	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (7.300 ns)
 
- <State 18>: 2.431ns
+ <State 18>: 7.300ns
 The critical path consists of the following:
-	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (2.431 ns)
+	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (7.300 ns)
 
- <State 19>: 2.431ns
+ <State 19>: 7.300ns
 The critical path consists of the following:
-	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (2.431 ns)
+	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (7.300 ns)
 
- <State 20>: 2.431ns
+ <State 20>: 7.300ns
 The critical path consists of the following:
-	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (2.431 ns)
+	bus response operation ('empty_22', sobel.cpp:87) on port 'gmem1' (sobel.cpp:87) [43]  (7.300 ns)
 
 
 ============================================================

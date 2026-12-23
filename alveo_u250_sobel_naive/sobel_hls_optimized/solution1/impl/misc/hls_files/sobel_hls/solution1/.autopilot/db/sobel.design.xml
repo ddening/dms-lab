@@ -34,29 +34,29 @@
 </Loops>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>3.33</TargetClockPeriod>
-<ClockUncertainty>0.90</ClockUncertainty>
-<EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+<TargetClockPeriod>10.00</TargetClockPeriod>
+<ClockUncertainty>2.70</ClockUncertainty>
+<EstimatedClockPeriod>7.300</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>262160</Best-caseLatency>
-<Average-caseLatency>262160</Average-caseLatency>
-<Worst-caseLatency>262160</Worst-caseLatency>
-<Best-caseRealTimeLatency>0.873 ms</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>0.873 ms</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>0.873 ms</Worst-caseRealTimeLatency>
+<Best-caseLatency>262158</Best-caseLatency>
+<Average-caseLatency>262158</Average-caseLatency>
+<Worst-caseLatency>262158</Worst-caseLatency>
+<Best-caseRealTimeLatency>2.622 ms</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>2.622 ms</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>2.622 ms</Worst-caseRealTimeLatency>
 <PipelineInitiationInterval>262145</PipelineInitiationInterval>
 <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <VITIS_LOOP_32_1_VITIS_LOOP_33_2>
 <Name>VITIS_LOOP_32_1_VITIS_LOOP_33_2</Name>
-<Slack>2.43</Slack>
+<Slack>7.30</Slack>
 <TripCount>262144</TripCount>
-<Latency>262158</Latency>
-<AbsoluteTimeLatency>0.873 ms</AbsoluteTimeLatency>
+<Latency>262156</Latency>
+<AbsoluteTimeLatency>2.622 ms</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
-<PipelineDepth>16</PipelineDepth>
+<PipelineDepth>14</PipelineDepth>
 <PipelineType>yes</PipelineType>
 <InstanceList>
 </InstanceList>
@@ -81,10 +81,10 @@
 <DSP>3</DSP>
 <AVAIL_DSP>12288</AVAIL_DSP>
 <UTIL_DSP>~0</UTIL_DSP>
-<FF>827</FF>
+<FF>736</FF>
 <AVAIL_FF>3456000</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>656</LUT>
+<LUT>622</LUT>
 <AVAIL_LUT>1728000</AVAIL_LUT>
 <UTIL_LUT>~0</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
@@ -1084,29 +1084,29 @@
 </Loops>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>3.33</TargetClockPeriod>
-<ClockUncertainty>0.90</ClockUncertainty>
-<EstimatedClockPeriod>2.279</EstimatedClockPeriod>
+<TargetClockPeriod>10.00</TargetClockPeriod>
+<ClockUncertainty>2.70</ClockUncertainty>
+<EstimatedClockPeriod>7.269</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>262165</Best-caseLatency>
-<Average-caseLatency>262165</Average-caseLatency>
-<Worst-caseLatency>262165</Worst-caseLatency>
-<Best-caseRealTimeLatency>0.873 ms</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>0.873 ms</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>0.873 ms</Worst-caseRealTimeLatency>
+<Best-caseLatency>262161</Best-caseLatency>
+<Average-caseLatency>262161</Average-caseLatency>
+<Worst-caseLatency>262161</Worst-caseLatency>
+<Best-caseRealTimeLatency>2.622 ms</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>2.622 ms</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>2.622 ms</Worst-caseRealTimeLatency>
 <PipelineInitiationInterval>262145</PipelineInitiationInterval>
 <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <VITIS_LOOP_42_3_VITIS_LOOP_43_4>
 <Name>VITIS_LOOP_42_3_VITIS_LOOP_43_4</Name>
-<Slack>2.43</Slack>
+<Slack>7.30</Slack>
 <TripCount>262144</TripCount>
-<Latency>262163</Latency>
-<AbsoluteTimeLatency>0.873 ms</AbsoluteTimeLatency>
+<Latency>262159</Latency>
+<AbsoluteTimeLatency>2.622 ms</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
-<PipelineDepth>21</PipelineDepth>
+<PipelineDepth>17</PipelineDepth>
 <PipelineType>yes</PipelineType>
 <InstanceList>
 </InstanceList>
@@ -1131,10 +1131,10 @@
 <DSP>37</DSP>
 <AVAIL_DSP>12288</AVAIL_DSP>
 <UTIL_DSP>~0</UTIL_DSP>
-<FF>2630</FF>
+<FF>1342</FF>
 <AVAIL_FF>3456000</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>2724</LUT>
+<LUT>2260</LUT>
 <AVAIL_LUT>1728000</AVAIL_LUT>
 <UTIL_LUT>~0</UTIL_LUT>
 <BRAM_18K>0</BRAM_18K>
@@ -1562,29 +1562,29 @@
 </Loops>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>3.33</TargetClockPeriod>
-<ClockUncertainty>0.90</ClockUncertainty>
-<EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+<TargetClockPeriod>10.00</TargetClockPeriod>
+<ClockUncertainty>2.70</ClockUncertainty>
+<EstimatedClockPeriod>7.300</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>262149</Best-caseLatency>
-<Average-caseLatency>262149</Average-caseLatency>
-<Worst-caseLatency>262149</Worst-caseLatency>
-<Best-caseRealTimeLatency>0.873 ms</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>0.873 ms</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>0.873 ms</Worst-caseRealTimeLatency>
+<Best-caseLatency>262147</Best-caseLatency>
+<Average-caseLatency>262147</Average-caseLatency>
+<Worst-caseLatency>262147</Worst-caseLatency>
+<Best-caseRealTimeLatency>2.621 ms</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>2.621 ms</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>2.621 ms</Worst-caseRealTimeLatency>
 <PipelineInitiationInterval>262145</PipelineInitiationInterval>
 <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <VITIS_LOOP_79_5_VITIS_LOOP_80_6>
 <Name>VITIS_LOOP_79_5_VITIS_LOOP_80_6</Name>
-<Slack>2.43</Slack>
+<Slack>7.30</Slack>
 <TripCount>262144</TripCount>
-<Latency>262147</Latency>
-<AbsoluteTimeLatency>0.873 ms</AbsoluteTimeLatency>
+<Latency>262145</Latency>
+<AbsoluteTimeLatency>2.621 ms</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
-<PipelineDepth>5</PipelineDepth>
+<PipelineDepth>3</PipelineDepth>
 <PipelineType>yes</PipelineType>
 <InstanceList>
 </InstanceList>
@@ -1606,7 +1606,7 @@
 </PerformanceEstimates>
 <AreaEstimates>
 <Resources>
-<FF>74</FF>
+<FF>53</FF>
 <AVAIL_FF>3456000</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
 <LUT>217</LUT>
@@ -2246,18 +2246,18 @@
 <Name>sobel</Name>
 <PerformanceEstimates>
 <SummaryOfTimingAnalysis>
-<TargetClockPeriod>3.33</TargetClockPeriod>
-<ClockUncertainty>0.90</ClockUncertainty>
-<EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+<TargetClockPeriod>10.00</TargetClockPeriod>
+<ClockUncertainty>2.70</ClockUncertainty>
+<EstimatedClockPeriod>7.300</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
-<Best-caseLatency>786493</Best-caseLatency>
-<Average-caseLatency>786493</Average-caseLatency>
-<Worst-caseLatency>786493</Worst-caseLatency>
-<Best-caseRealTimeLatency>2.619 ms</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>2.619 ms</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>2.619 ms</Worst-caseRealTimeLatency>
-<PipelineInitiationInterval>786494</PipelineInitiationInterval>
+<Best-caseLatency>786485</Best-caseLatency>
+<Average-caseLatency>786485</Average-caseLatency>
+<Worst-caseLatency>786485</Worst-caseLatency>
+<Best-caseRealTimeLatency>7.865 ms</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>7.865 ms</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>7.865 ms</Worst-caseRealTimeLatency>
+<PipelineInitiationInterval>786486</PipelineInitiationInterval>
 <PipelineType>no</PipelineType>
 </SummaryOfOverallLatency>
 <SummaryOfViolations>
@@ -2274,10 +2274,10 @@
 <DSP>40</DSP>
 <AVAIL_DSP>12288</AVAIL_DSP>
 <UTIL_DSP>~0</UTIL_DSP>
-<FF>5087</FF>
+<FF>3687</FF>
 <AVAIL_FF>3456000</AVAIL_FF>
 <UTIL_FF>~0</UTIL_FF>
-<LUT>6018</LUT>
+<LUT>5520</LUT>
 <AVAIL_LUT>1728000</AVAIL_LUT>
 <UTIL_LUT>~0</UTIL_LUT>
 <URAM>0</URAM>

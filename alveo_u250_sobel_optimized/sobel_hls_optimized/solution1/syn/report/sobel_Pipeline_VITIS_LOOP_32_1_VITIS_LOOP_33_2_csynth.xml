@@ -9,8 +9,8 @@
 <ProductFamily>virtexuplus</ProductFamily>
 <Part>xcu250-figd2104-2L-e</Part>
 <TopModelName>sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2</TopModelName>
-<TargetClockPeriod>3.33</TargetClockPeriod>
-<ClockUncertainty>0.90</ClockUncertainty>
+<TargetClockPeriod>10.00</TargetClockPeriod>
+<ClockUncertainty>2.70</ClockUncertainty>
 <FlowTarget>vivado</FlowTarget>
 </UserAssignments>
 
@@ -18,27 +18,27 @@
 <PipelineType>loop auto-rewind stp (delay=0 cycles)</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+<EstimatedClockPeriod>7.300</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>1551</Best-caseLatency>
-<Average-caseLatency>1551</Average-caseLatency>
-<Worst-caseLatency>1551</Worst-caseLatency>
-<Best-caseRealTimeLatency>5.165 us</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>5.165 us</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>5.165 us</Worst-caseRealTimeLatency>
+<Best-caseLatency>1550</Best-caseLatency>
+<Average-caseLatency>1550</Average-caseLatency>
+<Worst-caseLatency>1550</Worst-caseLatency>
+<Best-caseRealTimeLatency>15.500 us</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>15.500 us</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>15.500 us</Worst-caseRealTimeLatency>
 <Interval-min>1537</Interval-min>
 <Interval-max>1537</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <VITIS_LOOP_32_1_VITIS_LOOP_33_2>
-<Slack>2.43</Slack>
+<Slack>7.30</Slack>
 <TripCount>1536</TripCount>
-<Latency>1549</Latency>
-<AbsoluteTimeLatency>5158</AbsoluteTimeLatency>
+<Latency>1548</Latency>
+<AbsoluteTimeLatency>15480</AbsoluteTimeLatency>
 <PipelineII>1</PipelineII>
-<PipelineDepth>15</PipelineDepth>
+<PipelineDepth>14</PipelineDepth>
 <InstanceList>
 </InstanceList>
 </VITIS_LOOP_32_1_VITIS_LOOP_33_2>
@@ -61,8 +61,8 @@
 <AreaEstimates>
 <Resources>
 <DSP>1</DSP>
-<FF>492</FF>
-<LUT>424</LUT>
+<FF>479</FF>
+<LUT>440</LUT>
 <BRAM_18K>0</BRAM_18K>
 <URAM>0</URAM>
 </Resources>

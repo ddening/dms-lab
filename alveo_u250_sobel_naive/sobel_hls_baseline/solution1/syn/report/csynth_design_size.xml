@@ -20,19 +20,19 @@
             <column name="Performance">, , After transformations are applied to meet performance pragma targets</column>
             <column name="">(1) loop simplification, 113, loop and instruction simplification</column>
             <column name="">(2) parallelization, 113, loops are unrolled or pipelined to meet performance targets</column>
-            <column name="">(3) array partition, 477, arrays are partitioned to meet performance targets</column>
-            <column name="">(4) simplification, 387, simplification of design after performance transformations</column>
+            <column name="">(3) array partition, 113, arrays are partitioned to meet performance targets</column>
+            <column name="">(4) simplification, 113, simplification of design after performance transformations</column>
             <column name="">, , </column>
             <column name="HW Transforms">, , After hardware transfomations</column>
-            <column name="">(1) lowering, 393, initial conversion to HW specific instructions</column>
-            <column name="">(2) optimizations, 410, high level synthesis optimizations</column>
+            <column name="">(1) lowering, 119, initial conversion to HW specific instructions</column>
+            <column name="">(2) optimizations, 133, high level synthesis optimizations</column>
         </table>
     </item>
     <item name="Instructions per Function for each Compilation Phase">
         <hiertable>
             <header size="7" col0="Function" col1="Location" col2="Compile/Link" col3="Unroll/Inline" col4="Array/Struct" col5="Performance" col6="HW Transforms"/>
             <rows>
-                <row id="0" col0="sobel" col1="sobel.cpp:8" col2="263" col3="111" col4="113" col5="387" col6="410"/>
+                <row id="0" col0="sobel" col1="sobel.cpp:8" col2="263" col3="111" col4="113" col5="113" col6="133"/>
             </rows>
             <notes/>
         </hiertable>

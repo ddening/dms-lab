@@ -9,8 +9,8 @@
 <ProductFamily>virtexuplus</ProductFamily>
 <Part>xcu250-figd2104-2L-e</Part>
 <TopModelName>sobel</TopModelName>
-<TargetClockPeriod>3.33</TargetClockPeriod>
-<ClockUncertainty>0.90</ClockUncertainty>
+<TargetClockPeriod>10.00</TargetClockPeriod>
+<ClockUncertainty>2.70</ClockUncertainty>
 <FlowTarget>vivado</FlowTarget>
 </UserAssignments>
 
@@ -18,43 +18,61 @@
 <PipelineType>no</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+<EstimatedClockPeriod>7.300</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>273412</Best-caseLatency>
-<Average-caseLatency>668662</Average-caseLatency>
-<Worst-caseLatency>1063912</Worst-caseLatency>
-<Best-caseRealTimeLatency>0.910 ms</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>2.227 ms</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>3.543 ms</Worst-caseRealTimeLatency>
-<Interval-min>273413</Interval-min>
-<Interval-max>1063913</Interval-max>
+<Best-caseLatency>269331</Best-caseLatency>
+<Average-caseLatency>923661</Average-caseLatency>
+<Worst-caseLatency>1577481</Worst-caseLatency>
+<Best-caseRealTimeLatency>2.693 ms</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>9.237 ms</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>15.775 ms</Worst-caseRealTimeLatency>
+<Interval-min>269332</Interval-min>
+<Interval-max>1577482</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
 <VITIS_LOOP_54_4>
-<Slack>2.43</Slack>
+<Slack>7.30</Slack>
 <TripCount>510</TripCount>
 <Latency>
 <range>
-<min>271320</min>
-<max>1061820</max>
+<min>267240</min>
+<max>1575390</max>
 </range>
 </Latency>
 <AbsoluteTimeLatency>
 <range>
-<min>903495</min>
-<max>3535860</max>
+<min>2672400</min>
+<max>15753900</max>
 </range>
 </AbsoluteTimeLatency>
 <IterationLatency>
 <range>
-<min>532</min>
-<max>2082</max>
+<min>524</min>
+<max>3089</max>
 </range>
 </IterationLatency>
 <InstanceList>
 </InstanceList>
+<VITIS_LOOP_54_4.1>
+<Slack>7.30</Slack>
+<TripCount>512</TripCount>
+<Latency>1024</Latency>
+<AbsoluteTimeLatency>10240</AbsoluteTimeLatency>
+<IterationLatency>2</IterationLatency>
+<InstanceList>
+</InstanceList>
+</VITIS_LOOP_54_4.1>
+<VITIS_LOOP_54_4.2>
+<Slack>7.30</Slack>
+<TripCount>512</TripCount>
+<Latency>1024</Latency>
+<AbsoluteTimeLatency>10240</AbsoluteTimeLatency>
+<IterationLatency>2</IterationLatency>
+<InstanceList>
+</InstanceList>
+</VITIS_LOOP_54_4.2>
 </VITIS_LOOP_54_4>
 </SummaryOfLoopLatency>
 <SummaryOfViolations>
@@ -67,6 +85,18 @@
 <IssueType>-</IssueType>
 <ViolationType>-</ViolationType>
 <SourceLocation>sobel.cpp:54</SourceLocation>
+<VITIS_LOOP_54_4.1>
+<Name>VITIS_LOOP_54_4.1</Name>
+<IssueType>-</IssueType>
+<ViolationType>-</ViolationType>
+<SourceLocation>-</SourceLocation>
+</VITIS_LOOP_54_4.1>
+<VITIS_LOOP_54_4.2>
+<Name>VITIS_LOOP_54_4.2</Name>
+<IssueType>-</IssueType>
+<ViolationType>-</ViolationType>
+<SourceLocation>-</SourceLocation>
+</VITIS_LOOP_54_4.2>
 </VITIS_LOOP_54_4>
 </SummaryOfLoopViolations>
 </SummaryOfViolations>
@@ -76,8 +106,8 @@
 <Resources>
 <BRAM_18K>2</BRAM_18K>
 <DSP>22</DSP>
-<FF>3653</FF>
-<LUT>5766</LUT>
+<FF>2674</FF>
+<LUT>5244</LUT>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>

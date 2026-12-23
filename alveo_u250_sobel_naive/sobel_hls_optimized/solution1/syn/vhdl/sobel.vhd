@@ -151,7 +151,7 @@ end;
 architecture behav of sobel is 
     attribute CORE_GENERATION_INFO : STRING;
     attribute CORE_GENERATION_INFO of behav : architecture is
-    "sobel_sobel,hls_ip_2024_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcu250-figd2104-2L-e,HLS_INPUT_CLOCK=3.330000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=2.430900,HLS_SYN_LAT=786493,HLS_SYN_TPT=none,HLS_SYN_MEM=42,HLS_SYN_DSP=0,HLS_SYN_FF=5087,HLS_SYN_LUT=6018,HLS_VERSION=2024_2}";
+    "sobel_sobel,hls_ip_2024_2,{HLS_INPUT_TYPE=cxx,HLS_INPUT_FLOAT=0,HLS_INPUT_FIXED=0,HLS_INPUT_PART=xcu250-figd2104-2L-e,HLS_INPUT_CLOCK=10.000000,HLS_INPUT_ARCH=others,HLS_SYN_CLOCK=7.300000,HLS_SYN_LAT=786485,HLS_SYN_TPT=none,HLS_SYN_MEM=42,HLS_SYN_DSP=0,HLS_SYN_FF=3687,HLS_SYN_LUT=5520,HLS_VERSION=2024_2}";
     constant ap_const_logic_1 : STD_LOGIC := '1';
     constant ap_const_logic_0 : STD_LOGIC := '0';
     constant ap_ST_fsm_state1 : STD_LOGIC_VECTOR (19 downto 0) := "00000000000000000001";
@@ -181,6 +181,7 @@ architecture behav of sobel is
     constant ap_const_lv32_13 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000010011";
     constant C_S_AXI_DATA_WIDTH : INTEGER := 32;
     constant C_M_AXI_DATA_WIDTH : INTEGER := 32;
+    constant ap_const_lv32_8 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001000";
     constant ap_const_lv32_9 : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001001";
     constant ap_const_lv32_A : STD_LOGIC_VECTOR (31 downto 0) := "00000000000000000000000000001010";
     constant ap_const_lv8_0 : STD_LOGIC_VECTOR (7 downto 0) := "00000000";
@@ -416,19 +417,22 @@ architecture behav of sobel is
     signal gmem1_0_BVALID : STD_LOGIC;
     signal gmem1_0_BREADY : STD_LOGIC;
     signal grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg : STD_LOGIC := '0';
+    signal ap_CS_fsm_state9 : STD_LOGIC;
+    attribute fsm_encoding of ap_CS_fsm_state9 : signal is "none";
+    signal ap_NS_fsm : STD_LOGIC_VECTOR (19 downto 0);
+    signal ap_NS_fsm_state10 : STD_LOGIC;
     signal ap_CS_fsm_state10 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state10 : signal is "none";
     signal ap_CS_fsm_state11 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state11 : signal is "none";
     signal grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg : STD_LOGIC := '0';
-    signal ap_CS_fsm_state12 : STD_LOGIC;
-    attribute fsm_encoding of ap_CS_fsm_state12 : signal is "none";
+    signal ap_NS_fsm_state12 : STD_LOGIC;
     signal grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg : STD_LOGIC := '0';
+    signal ap_NS_fsm_state14 : STD_LOGIC;
     signal ap_CS_fsm_state14 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state14 : signal is "none";
     signal ap_CS_fsm_state15 : STD_LOGIC;
     attribute fsm_encoding of ap_CS_fsm_state15 : signal is "none";
-    signal ap_NS_fsm : STD_LOGIC_VECTOR (19 downto 0);
     signal ap_ST_fsm_state1_blk : STD_LOGIC;
     signal ap_ST_fsm_state2_blk : STD_LOGIC;
     signal ap_ST_fsm_state3_blk : STD_LOGIC;
@@ -1467,7 +1471,7 @@ begin
             if (ap_rst_n_inv = '1') then
                 grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg <= ap_const_logic_0;
             else
-                if ((ap_const_logic_1 = ap_CS_fsm_state10)) then 
+                if (((ap_const_logic_1 = ap_NS_fsm_state10) and (ap_const_logic_1 = ap_CS_fsm_state9))) then 
                     grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg <= ap_const_logic_1;
                 elsif ((grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_ready = ap_const_logic_1)) then 
                     grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_start_reg <= ap_const_logic_0;
@@ -1483,7 +1487,7 @@ begin
             if (ap_rst_n_inv = '1') then
                 grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg <= ap_const_logic_0;
             else
-                if ((ap_const_logic_1 = ap_CS_fsm_state12)) then 
+                if (((ap_const_logic_1 = ap_NS_fsm_state12) and (ap_const_logic_1 = ap_CS_fsm_state11))) then 
                     grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg <= ap_const_logic_1;
                 elsif ((grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_ready = ap_const_logic_1)) then 
                     grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155_ap_start_reg <= ap_const_logic_0;
@@ -1499,7 +1503,7 @@ begin
             if (ap_rst_n_inv = '1') then
                 grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg <= ap_const_logic_0;
             else
-                if ((ap_const_logic_1 = ap_CS_fsm_state14)) then 
+                if (((ap_const_logic_1 = ap_NS_fsm_state14) and (ap_const_logic_1 = ap_CS_fsm_state13))) then 
                     grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg <= ap_const_logic_1;
                 elsif ((grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_ready = ap_const_logic_1)) then 
                     grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169_ap_start_reg <= ap_const_logic_0;
@@ -1592,12 +1596,15 @@ begin
     ap_CS_fsm_state1 <= ap_CS_fsm(0);
     ap_CS_fsm_state10 <= ap_CS_fsm(9);
     ap_CS_fsm_state11 <= ap_CS_fsm(10);
-    ap_CS_fsm_state12 <= ap_CS_fsm(11);
     ap_CS_fsm_state13 <= ap_CS_fsm(12);
     ap_CS_fsm_state14 <= ap_CS_fsm(13);
     ap_CS_fsm_state15 <= ap_CS_fsm(14);
     ap_CS_fsm_state2 <= ap_CS_fsm(1);
     ap_CS_fsm_state20 <= ap_CS_fsm(19);
+    ap_CS_fsm_state9 <= ap_CS_fsm(8);
+    ap_NS_fsm_state10 <= ap_NS_fsm(9);
+    ap_NS_fsm_state12 <= ap_NS_fsm(11);
+    ap_NS_fsm_state14 <= ap_NS_fsm(13);
     ap_ST_fsm_state10_blk <= ap_const_logic_0;
 
     ap_ST_fsm_state11_blk_assign_proc : process(grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139_ap_done)

@@ -29,14 +29,14 @@
 |               |                             |              |                                                                                        |
 | HW Transforms |                             |              | After hardware transfomations                                                          |
 |               | (1) lowering                | 366          | initial conversion to HW specific instructions                                         |
-|               | (2) optimizations           | 386          | high level synthesis optimizations                                                     |
+|               | (2) optimizations           | 384          | high level synthesis optimizations                                                     |
 +---------------+-----------------------------+--------------+----------------------------------------------------------------------------------------+
 
 * Instructions per Function for each Compilation Phase
 +----------+-------------+--------------+---------------+--------------+-------------+---------------+
 | Function | Location    | Compile/Link | Unroll/Inline | Array/Struct | Performance | HW Transforms |
 +----------+-------------+--------------+---------------+--------------+-------------+---------------+
-|   sobel  | sobel.cpp:9 | 342          | 150           | 357          | 356         | 386           |
+|   sobel  | sobel.cpp:9 | 342          | 150           | 357          | 356         | 384           |
 +----------+-------------+--------------+---------------+--------------+-------------+---------------+
 
 * Design Size Message Settings

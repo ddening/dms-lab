@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'sobel'
 ================================================================
-* Date:           Thu Dec 17 15:00:11 2026
+* Date:           Wed Dec 23 12:09:44 2026
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        sobel_hls
@@ -17,11 +17,11 @@
 ================================================================
 + Timing: 
     * Summary: 
-    +--------+---------+----------+------------+
-    |  Clock |  Target | Estimated| Uncertainty|
-    +--------+---------+----------+------------+
-    |ap_clk  |  3.33 ns|  2.431 ns|     0.90 ns|
-    +--------+---------+----------+------------+
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
 
 + Latency: 
     * Summary: 
@@ -29,7 +29,7 @@
     |  Latency (cycles) |  Latency (absolute) |     Interval    | Pipeline|
     |   min   |   max   |    min   |    max   |   min  |   max  |   Type  |
     +---------+---------+----------+----------+--------+--------+---------+
-    |   786493|   786493|  2.619 ms|  2.619 ms|  786494|  786494|       no|
+    |   786485|   786485|  7.865 ms|  7.865 ms|  786486|  786486|       no|
     +---------+---------+----------+----------+--------+--------+---------+
 
     + Detail: 
@@ -38,9 +38,9 @@
         |                                                           |                                                |  Latency (cycles) |  Latency (absolute) |     Interval    |                    Pipeline                    |
         |                          Instance                         |                     Module                     |   min   |   max   |    min   |    max   |   min  |   max  |                      Type                      |
         +-----------------------------------------------------------+------------------------------------------------+---------+---------+----------+----------+--------+--------+------------------------------------------------+
-        |grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139  |sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2  |   262160|   262160|  0.873 ms|  0.873 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
-        |grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155  |sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4  |   262165|   262165|  0.873 ms|  0.873 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
-        |grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169  |sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6  |   262149|   262149|  0.873 ms|  0.873 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139  |sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2  |   262158|   262158|  2.622 ms|  2.622 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155  |sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4  |   262161|   262161|  2.622 ms|  2.622 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169  |sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6  |   262147|   262147|  2.621 ms|  2.621 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
         +-----------------------------------------------------------+------------------------------------------------+---------+---------+----------+----------+--------+--------+------------------------------------------------+
 
         * Loop: 
@@ -58,12 +58,12 @@
 |DSP                  |        -|      -|        -|        -|     -|
 |Expression           |        -|      -|        -|        -|     -|
 |FIFO                 |        -|      -|        -|        -|     -|
-|Instance             |        2|     40|     4936|     5403|     0|
+|Instance             |        2|     40|     3536|     4905|     0|
 |Memory               |       40|      -|        0|        0|     0|
 |Multiplexer          |        -|      -|        0|      615|     -|
 |Register             |        -|      -|      151|        -|     -|
 +---------------------+---------+-------+---------+---------+------+
-|Total                |       42|     40|     5087|     6018|     0|
+|Total                |       42|     40|     3687|     5520|     0|
 +---------------------+---------+-------+---------+---------+------+
 |Available SLR        |     1344|   3072|   864000|   432000|   320|
 +---------------------+---------+-------+---------+---------+------+
@@ -82,11 +82,11 @@
     |control_s_axi_U                                            |control_s_axi                                   |        0|   0|   176|   296|    0|
     |gmem0_m_axi_U                                              |gmem0_m_axi                                     |        1|   0|   640|   770|    0|
     |gmem1_m_axi_U                                              |gmem1_m_axi                                     |        1|   0|   589|   740|    0|
-    |grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139  |sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2  |        0|   3|   827|   656|    0|
-    |grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155  |sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4  |        0|  37|  2630|  2724|    0|
-    |grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169  |sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6  |        0|   0|    74|   217|    0|
+    |grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139  |sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2  |        0|   3|   736|   622|    0|
+    |grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155  |sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4  |        0|  37|  1342|  2260|    0|
+    |grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169  |sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6  |        0|   0|    53|   217|    0|
     +-----------------------------------------------------------+------------------------------------------------+---------+----+------+------+-----+
-    |Total                                                      |                                                |        2|  40|  4936|  5403|    0|
+    |Total                                                      |                                                |        2|  40|  3536|  4905|    0|
     +-----------------------------------------------------------+------------------------------------------------+---------+----+------+------+-----+
 
     * DSP: 
@@ -370,30 +370,30 @@ ST_1 : Operation 30 [1/1] (1.24ns)   --->   "%local_in_7 = alloca i64 1" [sobel.
 ST_1 : Operation 31 [1/1] (1.24ns)   --->   "%local_in_8 = alloca i64 1" [sobel.cpp:19]   --->   Operation 31 'alloca' 'local_in_8' <Predicate = true> <Delay = 1.24> <CoreInst = "RAM_1P_BRAM">   --->   Core 89 'RAM_1P_BRAM' <Latency = 1> <II = 1> <Delay = 1.24> <Storage> <Opcode : 'load' 'store'> <Ports = 1> <Width = 8> <Depth = 29241> <RAM>
 ST_1 : Operation 32 [1/1] (1.24ns)   --->   "%local_out = alloca i64 1" [sobel.cpp:20]   --->   Operation 32 'alloca' 'local_out' <Predicate = true> <Delay = 1.24>
 
-State 2 <SV = 1> <Delay = 2.43>
+State 2 <SV = 1> <Delay = 7.30>
 ST_2 : Operation 33 [1/1] (0.00ns)   --->   "%gmem0_addr = getelementptr i8 %gmem0, i64 %image_in_read" [sobel.cpp:32]   --->   Operation 33 'getelementptr' 'gmem0_addr' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 34 [8/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 34 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_2 : Operation 34 [8/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 34 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 3 <SV = 2> <Delay = 2.43>
-ST_3 : Operation 35 [7/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 35 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 3 <SV = 2> <Delay = 7.30>
+ST_3 : Operation 35 [7/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 35 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 4 <SV = 3> <Delay = 2.43>
-ST_4 : Operation 36 [6/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 36 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 4 <SV = 3> <Delay = 7.30>
+ST_4 : Operation 36 [6/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 36 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 5 <SV = 4> <Delay = 2.43>
-ST_5 : Operation 37 [5/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 37 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 5 <SV = 4> <Delay = 7.30>
+ST_5 : Operation 37 [5/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 37 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 6 <SV = 5> <Delay = 2.43>
-ST_6 : Operation 38 [4/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 38 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 6 <SV = 5> <Delay = 7.30>
+ST_6 : Operation 38 [4/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 38 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 7 <SV = 6> <Delay = 2.43>
-ST_7 : Operation 39 [3/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 39 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 7 <SV = 6> <Delay = 7.30>
+ST_7 : Operation 39 [3/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 39 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 8 <SV = 7> <Delay = 2.43>
-ST_8 : Operation 40 [2/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 40 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 8 <SV = 7> <Delay = 7.30>
+ST_8 : Operation 40 [2/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 40 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 9 <SV = 8> <Delay = 2.43>
-ST_9 : Operation 41 [1/8] (2.43ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 41 'readreq' 'empty' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 9 <SV = 8> <Delay = 7.30>
+ST_9 : Operation 41 [1/8] (7.30ns)   --->   "%empty = readreq i1 @_ssdm_op_ReadReq.m_axi.p1i8, i64 %gmem0_addr, i64 262144" [sobel.cpp:32]   --->   Operation 41 'readreq' 'empty' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 6> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
 State 10 <SV = 9> <Delay = 0.00>
 ST_10 : Operation 42 [2/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2, i8 %gmem0, i64 %image_in_read, i8 %local_in, i8 %local_in_1, i8 %local_in_2, i8 %local_in_3, i8 %local_in_4, i8 %local_in_5, i8 %local_in_6, i8 %local_in_7, i8 %local_in_8"   --->   Operation 42 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
@@ -404,10 +404,10 @@ ST_11 : Operation 43 [1/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipel
 State 12 <SV = 11> <Delay = 0.00>
 ST_12 : Operation 44 [2/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4, i8 %local_out, i8 %local_in, i8 %local_in_1, i8 %local_in_2, i8 %local_in_3, i8 %local_in_4, i8 %local_in_5, i8 %local_in_6, i8 %local_in_7, i8 %local_in_8"   --->   Operation 44 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
-State 13 <SV = 12> <Delay = 2.43>
+State 13 <SV = 12> <Delay = 7.30>
 ST_13 : Operation 45 [1/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4, i8 %local_out, i8 %local_in, i8 %local_in_1, i8 %local_in_2, i8 %local_in_3, i8 %local_in_4, i8 %local_in_5, i8 %local_in_6, i8 %local_in_7, i8 %local_in_8"   --->   Operation 45 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 ST_13 : Operation 46 [1/1] (0.00ns)   --->   "%gmem1_addr = getelementptr i8 %gmem1, i64 %image_out_read" [sobel.cpp:79]   --->   Operation 46 'getelementptr' 'gmem1_addr' <Predicate = true> <Delay = 0.00>
-ST_13 : Operation 47 [1/1] (2.43ns)   --->   "%empty_21 = writereq i1 @_ssdm_op_WriteReq.m_axi.p1i8, i64 %gmem1_addr, i64 262144" [sobel.cpp:79]   --->   Operation 47 'writereq' 'empty_21' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 9> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_13 : Operation 47 [1/1] (7.30ns)   --->   "%empty_21 = writereq i1 @_ssdm_op_WriteReq.m_axi.p1i8, i64 %gmem1_addr, i64 262144" [sobel.cpp:79]   --->   Operation 47 'writereq' 'empty_21' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 9> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
 State 14 <SV = 13> <Delay = 0.00>
 ST_14 : Operation 48 [2/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6, i8 %gmem1, i64 %image_out_read, i8 %local_out"   --->   Operation 48 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
@@ -415,19 +415,19 @@ ST_14 : Operation 48 [2/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipel
 State 15 <SV = 14> <Delay = 0.00>
 ST_15 : Operation 49 [1/2] (0.00ns)   --->   "%call_ln0 = call void @sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6, i8 %gmem1, i64 %image_out_read, i8 %local_out"   --->   Operation 49 'call' 'call_ln0' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
 
-State 16 <SV = 15> <Delay = 2.43>
-ST_16 : Operation 50 [5/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 50 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 16 <SV = 15> <Delay = 7.30>
+ST_16 : Operation 50 [5/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 50 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 17 <SV = 16> <Delay = 2.43>
-ST_17 : Operation 51 [4/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 51 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 17 <SV = 16> <Delay = 7.30>
+ST_17 : Operation 51 [4/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 51 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 18 <SV = 17> <Delay = 2.43>
-ST_18 : Operation 52 [3/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 52 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 18 <SV = 17> <Delay = 7.30>
+ST_18 : Operation 52 [3/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 52 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 19 <SV = 18> <Delay = 2.43>
-ST_19 : Operation 53 [2/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 53 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 19 <SV = 18> <Delay = 7.30>
+ST_19 : Operation 53 [2/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 53 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 
-State 20 <SV = 19> <Delay = 2.43>
+State 20 <SV = 19> <Delay = 7.30>
 ST_20 : Operation 54 [1/1] (0.00ns)   --->   "%spectopmodule_ln8 = spectopmodule void @_ssdm_op_SpecTopModule, void @empty_10" [sobel.cpp:8]   --->   Operation 54 'spectopmodule' 'spectopmodule_ln8' <Predicate = true> <Delay = 0.00>
 ST_20 : Operation 55 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i8 %gmem0, void @empty_0, i32 0, i32 0, void @empty_1, i32 0, i32 0, void @empty_2, void @empty_9, void @empty_1, i32 16, i32 16, i32 16, i32 16, void @empty_1, void @empty_1, i32 4294967295, i32 0, i32 0"   --->   Operation 55 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
 ST_20 : Operation 56 [1/1] (0.00ns)   --->   "%specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i8 %gmem0"   --->   Operation 56 'specbitsmap' 'specbitsmap_ln0' <Predicate = true> <Delay = 0.00>
@@ -447,7 +447,7 @@ ST_20 : Operation 69 [1/1] (0.00ns)   --->   "%specmemcore_ln23 = specmemcore vo
 ST_20 : Operation 70 [1/1] (0.00ns)   --->   "%specmemcore_ln23 = specmemcore void @_ssdm_op_SpecMemCore, i8 %local_in_2, i64 666, i64 18, i64 18446744073709551615" [sobel.cpp:23]   --->   Operation 70 'specmemcore' 'specmemcore_ln23' <Predicate = true> <Delay = 0.00>
 ST_20 : Operation 71 [1/1] (0.00ns)   --->   "%specmemcore_ln23 = specmemcore void @_ssdm_op_SpecMemCore, i8 %local_in_1, i64 666, i64 18, i64 18446744073709551615" [sobel.cpp:23]   --->   Operation 71 'specmemcore' 'specmemcore_ln23' <Predicate = true> <Delay = 0.00>
 ST_20 : Operation 72 [1/1] (0.00ns)   --->   "%specmemcore_ln23 = specmemcore void @_ssdm_op_SpecMemCore, i8 %local_in, i64 666, i64 18, i64 18446744073709551615" [sobel.cpp:23]   --->   Operation 72 'specmemcore' 'specmemcore_ln23' <Predicate = true> <Delay = 0.00>
-ST_20 : Operation 73 [1/5] (2.43ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 73 'writeresp' 'empty_22' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_20 : Operation 73 [1/5] (7.30ns)   --->   "%empty_22 = writeresp i1 @_ssdm_op_WriteResp.m_axi.p1i8, i64 %gmem1_addr" [sobel.cpp:87]   --->   Operation 73 'writeresp' 'empty_22' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 ST_20 : Operation 74 [1/1] (0.00ns)   --->   "%ret_ln87 = ret" [sobel.cpp:87]   --->   Operation 74 'ret' 'ret_ln87' <Predicate = true> <Delay = 0.00>
 
 
@@ -1248,9 +1248,9 @@ ret_ln87          (ret          ) [ 000000000000000000000]
 |----------|-----------------------------------------------------------|---------|---------|---------|---------|
 | Operation|                      Functional Unit                      |   DSP   |  Delay  |    FF   |   LUT   |
 |----------|-----------------------------------------------------------|---------|---------|---------|---------|
-|          | grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139 |    3    |  1.548  |   762   |   557   |
-|   call   | grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155 |    37   |  5.985  |   3184  |   2522  |
-|          | grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169 |    0    |  0.387  |    92   |   157   |
+|          | grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139 |    3    |  1.548  |   750   |   557   |
+|   call   | grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155 |    37   |  5.211  |   1787  |   2106  |
+|          | grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169 |    0    |  0.387  |   138   |   157   |
 |----------|-----------------------------------------------------------|---------|---------|---------|---------|
 |   read   |                 image_out_read_read_fu_112                |    0    |    0    |    0    |    0    |
 |          |                 image_in_read_read_fu_118                 |    0    |    0    |    0    |    0    |
@@ -1259,7 +1259,7 @@ ret_ln87          (ret          ) [ 000000000000000000000]
 |----------|-----------------------------------------------------------|---------|---------|---------|---------|
 | writeresp|                    grp_writeresp_fu_131                   |    0    |    0    |    0    |    0    |
 |----------|-----------------------------------------------------------|---------|---------|---------|---------|
-|   Total  |                                                           |    40   |   7.92  |   4038  |   3236  |
+|   Total  |                                                           |    40   |  7.146  |   2675  |   2820  |
 |----------|-----------------------------------------------------------|---------|---------|---------|---------|
 
 Memories:
@@ -1309,10 +1309,10 @@ Memories:
 +-----------+--------+--------+--------+--------+--------+--------+
 |           |  BRAM  |   DSP  |  Delay |   FF   |   LUT  |  URAM  |
 +-----------+--------+--------+--------+--------+--------+--------+
-|  Function |    -   |   40   |    7   |  4038  |  3236  |    -   |
+|  Function |    -   |   40   |    7   |  2675  |  2820  |    -   |
 |   Memory  |   40   |    -   |    -   |    0   |    0   |    0   |
 |Multiplexer|    -   |    -   |    1   |    0   |   18   |    -   |
 |  Register |    -   |    -   |    -   |   144  |    -   |    -   |
 +-----------+--------+--------+--------+--------+--------+--------+
-|   Total   |   40   |   40   |    9   |  4182  |  3254  |    0   |
+|   Total   |   40   |   40   |    8   |  2819  |  2838  |    0   |
 +-----------+--------+--------+--------+--------+--------+--------+

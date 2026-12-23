@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'sobel_Pipeline_VITIS_LOOP_63_4'
 ================================================================
-* Date:           Mon Dec 21 21:39:41 2026
+* Date:           Wed Dec 23 12:10:47 2026
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        sobel_hls
@@ -17,11 +17,11 @@
 ================================================================
 + Timing: 
     * Summary: 
-    +--------+---------+----------+------------+
-    |  Clock |  Target | Estimated| Uncertainty|
-    +--------+---------+----------+------------+
-    |ap_clk  |  3.33 ns|  2.431 ns|     0.90 ns|
-    +--------+---------+----------+------------+
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
 
 + Latency: 
     * Summary: 
@@ -29,7 +29,7 @@
     |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
     |   min   |   max   |    min   |    max   | min | max |                      Type                      |
     +---------+---------+----------+----------+-----+-----+------------------------------------------------+
-    |      515|      515|  1.715 us|  1.715 us|  513|  513|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    |      515|      515|  5.150 us|  5.150 us|  513|  513|  loop auto-rewind stp (delay=0 clock cycles(s))|
     +---------+---------+----------+----------+-----+-----+------------------------------------------------+
 
     + Detail: 
@@ -102,8 +102,8 @@ ST_1 : Operation 18 [1/1] (0.43ns)   --->   "%switch_ln68 = switch i2 %bottom_1_
 ST_1 : Operation 19 [1/1] (0.38ns)   --->   "%store_ln63 = store i10 %add_ln63, i10 %x" [sobel.cpp:63]   --->   Operation 19 'store' 'store_ln63' <Predicate = (!icmp_ln63)> <Delay = 0.38>
 ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%br_ln63 = br void %for.inc42" [sobel.cpp:63]   --->   Operation 20 'br' 'br_ln63' <Predicate = (!icmp_ln63)> <Delay = 0.00>
 
-State 2 <SV = 1> <Delay = 2.43>
-ST_2 : Operation 21 [1/1] (2.43ns)   --->   "%gmem0_addr_read = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [sobel.cpp:68]   --->   Operation 21 'read' 'gmem0_addr_read' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 2 <SV = 1> <Delay = 7.30>
+ST_2 : Operation 21 [1/1] (7.30ns)   --->   "%gmem0_addr_read = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [sobel.cpp:68]   --->   Operation 21 'read' 'gmem0_addr_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 ST_2 : Operation 35 [1/1] (0.38ns)   --->   "%ret_ln0 = ret"   --->   Operation 35 'ret' 'ret_ln0' <Predicate = (icmp_ln63)> <Delay = 0.38>
 
 State 3 <SV = 2> <Delay = 1.17>
@@ -125,7 +125,7 @@ ST_3 : Operation 34 [1/1] (0.00ns)   --->   "%br_ln68 = br void %arrayidx4131.ex
 ============================================================
 + Verbose Summary: Timing violations
 ============================================================
-Target clock period: 3.330ns, clock uncertainty: 0.899ns.
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
 
  <State 1>: 1.499ns
 The critical path consists of the following:
@@ -134,9 +134,9 @@ The critical path consists of the following:
 	'add' operation 10 bit ('add_ln63', sobel.cpp:63) [17]  (0.725 ns)
 	'store' operation 0 bit ('store_ln63', sobel.cpp:63) of variable 'add_ln63', sobel.cpp:63 on local variable 'x', sobel.cpp:63 [40]  (0.387 ns)
 
- <State 2>: 2.431ns
+ <State 2>: 7.300ns
 The critical path consists of the following:
-	bus read operation ('gmem0_addr_read', sobel.cpp:68) on port 'gmem0' (sobel.cpp:68) [25]  (2.431 ns)
+	bus read operation ('gmem0_addr_read', sobel.cpp:68) on port 'gmem0' (sobel.cpp:68) [25]  (7.300 ns)
 
  <State 3>: 1.171ns
 The critical path consists of the following:

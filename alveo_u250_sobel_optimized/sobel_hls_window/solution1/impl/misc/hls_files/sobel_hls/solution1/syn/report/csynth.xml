@@ -7,34 +7,34 @@
         <ProductFamily>virtexuplus</ProductFamily>
         <Part>xcu250-figd2104-2L-e</Part>
         <TopModelName>sobel</TopModelName>
-        <TargetClockPeriod>3.33</TargetClockPeriod>
-        <ClockUncertainty>0.90</ClockUncertainty>
+        <TargetClockPeriod>10.00</TargetClockPeriod>
+        <ClockUncertainty>2.70</ClockUncertainty>
         <FlowTarget>vivado</FlowTarget>
     </UserAssignments>
     <PerformanceEstimates>
         <PipelineType>no</PipelineType>
         <SummaryOfTimingAnalysis>
             <unit>ns</unit>
-            <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+            <EstimatedClockPeriod>7.300</EstimatedClockPeriod>
         </SummaryOfTimingAnalysis>
         <SummaryOfOverallLatency>
             <unit>clock cycles</unit>
-            <Best-caseLatency>536559</Best-caseLatency>
-            <Average-caseLatency>536559</Average-caseLatency>
-            <Worst-caseLatency>536559</Worst-caseLatency>
-            <Best-caseRealTimeLatency>1.787 ms</Best-caseRealTimeLatency>
-            <Average-caseRealTimeLatency>1.787 ms</Average-caseRealTimeLatency>
-            <Worst-caseRealTimeLatency>1.787 ms</Worst-caseRealTimeLatency>
-            <Interval-min>536560</Interval-min>
-            <Interval-max>536560</Interval-max>
+            <Best-caseLatency>535539</Best-caseLatency>
+            <Average-caseLatency>535539</Average-caseLatency>
+            <Worst-caseLatency>535539</Worst-caseLatency>
+            <Best-caseRealTimeLatency>5.355 ms</Best-caseRealTimeLatency>
+            <Average-caseRealTimeLatency>5.355 ms</Average-caseRealTimeLatency>
+            <Worst-caseRealTimeLatency>5.355 ms</Worst-caseRealTimeLatency>
+            <Interval-min>535540</Interval-min>
+            <Interval-max>535540</Interval-max>
         </SummaryOfOverallLatency>
         <SummaryOfLoopLatency>
             <VITIS_LOOP_60_3>
-                <Slack>2.43</Slack>
+                <Slack>7.30</Slack>
                 <TripCount>510</TripCount>
-                <Latency>534990</Latency>
-                <AbsoluteTimeLatency>1781516</AbsoluteTimeLatency>
-                <IterationLatency>1049</IterationLatency>
+                <Latency>533970</Latency>
+                <AbsoluteTimeLatency>5339700</AbsoluteTimeLatency>
+                <IterationLatency>1047</IterationLatency>
                 <InstanceList/>
             </VITIS_LOOP_60_3>
         </SummaryOfLoopLatency>
@@ -55,8 +55,8 @@
     <AreaEstimates>
         <Resources>
             <BRAM_18K>5</BRAM_18K>
-            <FF>2720</FF>
-            <LUT>4093</LUT>
+            <FF>2456</FF>
+            <LUT>4029</LUT>
             <URAM>0</URAM>
             <DSP>0</DSP>
         </Resources>
@@ -1400,7 +1400,7 @@
                     <ModuleName>sobel_Pipeline_VITIS_LOOP_76_5</ModuleName>
                     <IsCompInst>true</IsCompInst>
                     <ID>274</ID>
-                    <BindInstances>icmp_ln76_fu_242_p2 add_ln76_fu_248_p2 sparsemux_7_2_8_1_1_U13 sparsemux_7_2_8_1_1_U14 sparsemux_7_2_8_1_1_U15 icmp_ln102_fu_277_p2 add_ln105_fu_402_p2 add_ln105_1_fu_412_p2 sub_ln106_fu_422_p2 add_ln109_fu_452_p2 sub_ln109_fu_462_p2 add_ln110_fu_468_p2 sub_ln112_fu_562_p2 abs_gx_fu_568_p3 sub_ln113_fu_588_p2 abs_gy_fu_594_p3 add_ln122_fu_612_p2 g_fu_616_p2 icmp_ln117_fu_632_p2 select_ln122_fu_638_p3</BindInstances>
+                    <BindInstances>icmp_ln76_fu_242_p2 add_ln76_fu_248_p2 sparsemux_7_2_8_1_1_U13 sparsemux_7_2_8_1_1_U14 sparsemux_7_2_8_1_1_U15 icmp_ln102_fu_277_p2 add_ln105_fu_418_p2 add_ln105_1_fu_428_p2 sub_ln106_fu_438_p2 add_ln109_fu_484_p2 sub_ln109_fu_494_p2 add_ln110_fu_500_p2 sub_ln112_fu_534_p2 abs_gx_fu_540_p3 sub_ln113_fu_564_p2 abs_gy_fu_570_p3 add_ln122_fu_586_p2 g_fu_592_p2 icmp_ln117_fu_608_p2 select_ln122_fu_614_p3</BindInstances>
                 </Instance>
                 <Instance>
                     <InstName>grp_sobel_Pipeline_VITIS_LOOP_138_6_fu_296</InstName>
@@ -1421,27 +1421,27 @@
             </Loops>
             <PerformanceEstimates>
                 <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>7.300</EstimatedClockPeriod>
                 </SummaryOfTimingAnalysis>
                 <SummaryOfOverallLatency>
                     <Best-caseLatency>1035</Best-caseLatency>
                     <Average-caseLatency>1035</Average-caseLatency>
                     <Worst-caseLatency>1035</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>3.447 us</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>3.447 us</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>3.447 us</Worst-caseRealTimeLatency>
+                    <Best-caseRealTimeLatency>10.350 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>10.350 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>10.350 us</Worst-caseRealTimeLatency>
                     <PipelineInitiationInterval>1026</PipelineInitiationInterval>
                     <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
                 </SummaryOfOverallLatency>
                 <SummaryOfLoopLatency>
                     <VITIS_LOOP_35_1>
                         <Name>VITIS_LOOP_35_1</Name>
-                        <Slack>2.43</Slack>
+                        <Slack>7.30</Slack>
                         <TripCount>512</TripCount>
                         <Latency>1033</Latency>
-                        <AbsoluteTimeLatency>3.440 us</AbsoluteTimeLatency>
+                        <AbsoluteTimeLatency>10.330 us</AbsoluteTimeLatency>
                         <PipelineII>2</PipelineII>
                         <PipelineDepth>12</PipelineDepth>
                         <PipelineType>yes</PipelineType>
@@ -1495,27 +1495,27 @@
             </Loops>
             <PerformanceEstimates>
                 <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>7.300</EstimatedClockPeriod>
                 </SummaryOfTimingAnalysis>
                 <SummaryOfOverallLatency>
                     <Best-caseLatency>514</Best-caseLatency>
                     <Average-caseLatency>514</Average-caseLatency>
                     <Worst-caseLatency>514</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>1.712 us</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>1.712 us</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>1.712 us</Worst-caseRealTimeLatency>
+                    <Best-caseRealTimeLatency>5.140 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>5.140 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>5.140 us</Worst-caseRealTimeLatency>
                     <PipelineInitiationInterval>513</PipelineInitiationInterval>
                     <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
                 </SummaryOfOverallLatency>
                 <SummaryOfLoopLatency>
                     <VITIS_LOOP_46_2>
                         <Name>VITIS_LOOP_46_2</Name>
-                        <Slack>2.43</Slack>
+                        <Slack>7.30</Slack>
                         <TripCount>512</TripCount>
                         <Latency>512</Latency>
-                        <AbsoluteTimeLatency>1.705 us</AbsoluteTimeLatency>
+                        <AbsoluteTimeLatency>5.120 us</AbsoluteTimeLatency>
                         <PipelineII>1</PipelineII>
                         <PipelineDepth>2</PipelineDepth>
                         <PipelineType>yes</PipelineType>
@@ -1567,27 +1567,27 @@
             </Loops>
             <PerformanceEstimates>
                 <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>7.300</EstimatedClockPeriod>
                 </SummaryOfTimingAnalysis>
                 <SummaryOfOverallLatency>
                     <Best-caseLatency>515</Best-caseLatency>
                     <Average-caseLatency>515</Average-caseLatency>
                     <Worst-caseLatency>515</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>1.715 us</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>1.715 us</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>1.715 us</Worst-caseRealTimeLatency>
+                    <Best-caseRealTimeLatency>5.150 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>5.150 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>5.150 us</Worst-caseRealTimeLatency>
                     <PipelineInitiationInterval>513</PipelineInitiationInterval>
                     <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
                 </SummaryOfOverallLatency>
                 <SummaryOfLoopLatency>
                     <VITIS_LOOP_63_4>
                         <Name>VITIS_LOOP_63_4</Name>
-                        <Slack>2.43</Slack>
+                        <Slack>7.30</Slack>
                         <TripCount>512</TripCount>
                         <Latency>513</Latency>
-                        <AbsoluteTimeLatency>1.708 us</AbsoluteTimeLatency>
+                        <AbsoluteTimeLatency>5.130 us</AbsoluteTimeLatency>
                         <PipelineII>1</PipelineII>
                         <PipelineDepth>3</PipelineDepth>
                         <PipelineType>yes</PipelineType>
@@ -1639,29 +1639,29 @@
             </Loops>
             <PerformanceEstimates>
                 <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>7.300</EstimatedClockPeriod>
                 </SummaryOfTimingAnalysis>
                 <SummaryOfOverallLatency>
-                    <Best-caseLatency>517</Best-caseLatency>
-                    <Average-caseLatency>517</Average-caseLatency>
-                    <Worst-caseLatency>517</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>1.722 us</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>1.722 us</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>1.722 us</Worst-caseRealTimeLatency>
+                    <Best-caseLatency>515</Best-caseLatency>
+                    <Average-caseLatency>515</Average-caseLatency>
+                    <Worst-caseLatency>515</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>5.150 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>5.150 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>5.150 us</Worst-caseRealTimeLatency>
                     <PipelineInitiationInterval>513</PipelineInitiationInterval>
                     <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
                 </SummaryOfOverallLatency>
                 <SummaryOfLoopLatency>
                     <VITIS_LOOP_76_5>
                         <Name>VITIS_LOOP_76_5</Name>
-                        <Slack>2.43</Slack>
+                        <Slack>7.30</Slack>
                         <TripCount>512</TripCount>
-                        <Latency>515</Latency>
-                        <AbsoluteTimeLatency>1.715 us</AbsoluteTimeLatency>
+                        <Latency>513</Latency>
+                        <AbsoluteTimeLatency>5.130 us</AbsoluteTimeLatency>
                         <PipelineII>1</PipelineII>
-                        <PipelineDepth>5</PipelineDepth>
+                        <PipelineDepth>3</PipelineDepth>
                         <PipelineType>yes</PipelineType>
                         <InstanceList/>
                     </VITIS_LOOP_76_5>
@@ -1682,10 +1682,10 @@
             </PerformanceEstimates>
             <AreaEstimates>
                 <Resources>
-                    <FF>314</FF>
+                    <FF>50</FF>
                     <AVAIL_FF>3456000</AVAIL_FF>
                     <UTIL_FF>~0</UTIL_FF>
-                    <LUT>525</LUT>
+                    <LUT>461</LUT>
                     <AVAIL_LUT>1728000</AVAIL_LUT>
                     <UTIL_LUT>~0</UTIL_LUT>
                     <BRAM_18K>0</BRAM_18K>
@@ -1706,20 +1706,20 @@
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U14" SOURCE="sobel.cpp:94" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_1" VISIBLE="false"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U15" SOURCE="sobel.cpp:98" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_2" VISIBLE="false"/>
                 <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln102_fu_277_p2" SOURCE="sobel.cpp:102" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln102" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln105_fu_402_p2" SOURCE="sobel.cpp:105" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln105" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln105_1_fu_412_p2" SOURCE="sobel.cpp:105" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln105_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln106_fu_422_p2" SOURCE="sobel.cpp:106" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln106" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln109_fu_452_p2" SOURCE="sobel.cpp:109" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln109" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln109_fu_462_p2" SOURCE="sobel.cpp:109" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln109" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln110_fu_468_p2" SOURCE="sobel.cpp:110" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln110" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln112_fu_562_p2" SOURCE="sobel.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln112" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="select" PRAGMA="" RTLNAME="abs_gx_fu_568_p3" SOURCE="sobel.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="abs_gx" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln113_fu_588_p2" SOURCE="sobel.cpp:113" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln113" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="select" PRAGMA="" RTLNAME="abs_gy_fu_594_p3" SOURCE="sobel.cpp:113" STORAGESUBTYPE="" URAM="0" VARIABLE="abs_gy" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_fu_612_p2" SOURCE="sobel.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="g_fu_616_p2" SOURCE="sobel.cpp:115" STORAGESUBTYPE="" URAM="0" VARIABLE="g" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op setne" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="setne" PRAGMA="" RTLNAME="icmp_ln117_fu_632_p2" SOURCE="sobel.cpp:117" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln117" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="select" PRAGMA="" RTLNAME="select_ln122_fu_638_p3" SOURCE="sobel.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln122" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln105_fu_418_p2" SOURCE="sobel.cpp:105" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln105" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln105_1_fu_428_p2" SOURCE="sobel.cpp:105" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln105_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln106_fu_438_p2" SOURCE="sobel.cpp:106" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln106" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln109_fu_484_p2" SOURCE="sobel.cpp:109" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln109" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln109_fu_494_p2" SOURCE="sobel.cpp:109" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln109" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln110_fu_500_p2" SOURCE="sobel.cpp:110" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln110" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln112_fu_534_p2" SOURCE="sobel.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln112" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="select" PRAGMA="" RTLNAME="abs_gx_fu_540_p3" SOURCE="sobel.cpp:112" STORAGESUBTYPE="" URAM="0" VARIABLE="abs_gx" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln113_fu_564_p2" SOURCE="sobel.cpp:113" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln113" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="select" PRAGMA="" RTLNAME="abs_gy_fu_570_p3" SOURCE="sobel.cpp:113" STORAGESUBTYPE="" URAM="0" VARIABLE="abs_gy" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln122_fu_586_p2" SOURCE="sobel.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln122" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="add" PRAGMA="" RTLNAME="g_fu_592_p2" SOURCE="sobel.cpp:115" STORAGESUBTYPE="" URAM="0" VARIABLE="g" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op setne" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="setne" PRAGMA="" RTLNAME="icmp_ln117_fu_608_p2" SOURCE="sobel.cpp:117" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln117" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_76_5" OPTYPE="select" PRAGMA="" RTLNAME="select_ln122_fu_614_p3" SOURCE="sobel.cpp:122" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln122" VISIBLE="false"/>
             </BindNodes>
         </Module>
         <Module>
@@ -1729,27 +1729,27 @@
             </Loops>
             <PerformanceEstimates>
                 <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>7.300</EstimatedClockPeriod>
                 </SummaryOfTimingAnalysis>
                 <SummaryOfOverallLatency>
                     <Best-caseLatency>514</Best-caseLatency>
                     <Average-caseLatency>514</Average-caseLatency>
                     <Worst-caseLatency>514</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>1.712 us</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>1.712 us</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>1.712 us</Worst-caseRealTimeLatency>
+                    <Best-caseRealTimeLatency>5.140 us</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>5.140 us</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>5.140 us</Worst-caseRealTimeLatency>
                     <PipelineInitiationInterval>513</PipelineInitiationInterval>
                     <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
                 </SummaryOfOverallLatency>
                 <SummaryOfLoopLatency>
                     <VITIS_LOOP_138_6>
                         <Name>VITIS_LOOP_138_6</Name>
-                        <Slack>2.43</Slack>
+                        <Slack>7.30</Slack>
                         <TripCount>512</TripCount>
                         <Latency>512</Latency>
-                        <AbsoluteTimeLatency>1.705 us</AbsoluteTimeLatency>
+                        <AbsoluteTimeLatency>5.120 us</AbsoluteTimeLatency>
                         <PipelineII>1</PipelineII>
                         <PipelineDepth>2</PipelineDepth>
                         <PipelineType>yes</PipelineType>
@@ -1801,29 +1801,29 @@
             </Loops>
             <PerformanceEstimates>
                 <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>7.300</EstimatedClockPeriod>
                 </SummaryOfTimingAnalysis>
                 <SummaryOfOverallLatency>
-                    <Best-caseLatency>536559</Best-caseLatency>
-                    <Average-caseLatency>536559</Average-caseLatency>
-                    <Worst-caseLatency>536559</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>1.787 ms</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>1.787 ms</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>1.787 ms</Worst-caseRealTimeLatency>
-                    <PipelineInitiationInterval>536560</PipelineInitiationInterval>
+                    <Best-caseLatency>535539</Best-caseLatency>
+                    <Average-caseLatency>535539</Average-caseLatency>
+                    <Worst-caseLatency>535539</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>5.355 ms</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>5.355 ms</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>5.355 ms</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>535540</PipelineInitiationInterval>
                     <PipelineType>no</PipelineType>
                 </SummaryOfOverallLatency>
                 <SummaryOfLoopLatency>
                     <VITIS_LOOP_60_3>
                         <Name>VITIS_LOOP_60_3</Name>
-                        <Slack>2.43</Slack>
+                        <Slack>7.30</Slack>
                         <TripCount>510</TripCount>
-                        <Latency>534990</Latency>
-                        <AbsoluteTimeLatency>1.782 ms</AbsoluteTimeLatency>
-                        <IterationLatency>1049</IterationLatency>
-                        <PipelineDepth>1049</PipelineDepth>
+                        <Latency>533970</Latency>
+                        <AbsoluteTimeLatency>5.340 ms</AbsoluteTimeLatency>
+                        <IterationLatency>1047</IterationLatency>
+                        <PipelineDepth>1047</PipelineDepth>
                         <PipelineType>no</PipelineType>
                         <InstanceList>
                             <Instance>grp_sobel_Pipeline_VITIS_LOOP_63_4_fu_263</Instance>
@@ -1850,10 +1850,10 @@
                     <BRAM_18K>5</BRAM_18K>
                     <AVAIL_BRAM>5376</AVAIL_BRAM>
                     <UTIL_BRAM>~0</UTIL_BRAM>
-                    <FF>2720</FF>
+                    <FF>2456</FF>
                     <AVAIL_FF>3456000</AVAIL_FF>
                     <UTIL_FF>~0</UTIL_FF>
-                    <LUT>4099</LUT>
+                    <LUT>4035</LUT>
                     <AVAIL_LUT>1728000</AVAIL_LUT>
                     <UTIL_LUT>~0</UTIL_LUT>
                     <URAM>0</URAM>
@@ -1887,6 +1887,7 @@
     </ModuleInformation>
     <FIFOInformation/>
     <UserConfigCommands>
+        <config_compile pipeline_loops="0"/>
         <config_export format="xo"/>
     </UserConfigCommands>
     <Args>

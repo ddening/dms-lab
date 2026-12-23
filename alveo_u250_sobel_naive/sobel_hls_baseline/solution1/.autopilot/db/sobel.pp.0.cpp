@@ -5717,7 +5717,7 @@ __attribute__((sdx_kernel("sobel", 0))) void sobel(
 
 
 __attribute__((sdx_kernel("sobel", 0))) void sobel(ap_uint<8>* image_in, ap_uint<8>* image_out) {
-#line 15 "/home/ddening1/sobel/run_hls.tcl"
+#line 16 "/home/ddening1/alveo_u250_sobel_naive/run/sobel_baseline/run_hls.tcl"
 #pragma HLSDIRECTIVE TOP name=sobel
 # 8 "sobel.cpp"
 

@@ -7,40 +7,158 @@
         <ProductFamily>virtexuplus</ProductFamily>
         <Part>xcu250-figd2104-2L-e</Part>
         <TopModelName>sobel</TopModelName>
-        <TargetClockPeriod>3.33</TargetClockPeriod>
-        <ClockUncertainty>0.90</ClockUncertainty>
+        <TargetClockPeriod>10.00</TargetClockPeriod>
+        <ClockUncertainty>2.70</ClockUncertainty>
         <FlowTarget>vivado</FlowTarget>
     </UserAssignments>
     <PerformanceEstimates>
         <PipelineType>no</PipelineType>
         <SummaryOfTimingAnalysis>
             <unit>ns</unit>
-            <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+            <EstimatedClockPeriod>7.300</EstimatedClockPeriod>
         </SummaryOfTimingAnalysis>
         <SummaryOfOverallLatency>
             <unit>clock cycles</unit>
-            <Best-caseLatency>786493</Best-caseLatency>
-            <Average-caseLatency>786493</Average-caseLatency>
-            <Worst-caseLatency>786493</Worst-caseLatency>
-            <Best-caseRealTimeLatency>2.619 ms</Best-caseRealTimeLatency>
-            <Average-caseRealTimeLatency>2.619 ms</Average-caseRealTimeLatency>
-            <Worst-caseRealTimeLatency>2.619 ms</Worst-caseRealTimeLatency>
-            <Interval-min>786494</Interval-min>
-            <Interval-max>786494</Interval-max>
+            <Best-caseLatency>2100241</Best-caseLatency>
+            <Average-caseLatency>2624529</Average-caseLatency>
+            <Worst-caseLatency>3148817</Worst-caseLatency>
+            <Best-caseRealTimeLatency>21.002 ms</Best-caseRealTimeLatency>
+            <Average-caseRealTimeLatency>26.245 ms</Average-caseRealTimeLatency>
+            <Worst-caseRealTimeLatency>31.488 ms</Worst-caseRealTimeLatency>
+            <Interval-min>2100242</Interval-min>
+            <Interval-max>3148818</Interval-max>
         </SummaryOfOverallLatency>
+        <SummaryOfLoopLatency>
+            <VITIS_LOOP_32_1>
+                <Slack>7.30</Slack>
+                <TripCount>512</TripCount>
+                <Latency>787456</Latency>
+                <AbsoluteTimeLatency>7874560</AbsoluteTimeLatency>
+                <IterationLatency>1538</IterationLatency>
+                <InstanceList/>
+                <VITIS_LOOP_33_2>
+                    <Slack>7.30</Slack>
+                    <TripCount>512</TripCount>
+                    <Latency>1536</Latency>
+                    <AbsoluteTimeLatency>15360</AbsoluteTimeLatency>
+                    <IterationLatency>3</IterationLatency>
+                    <InstanceList/>
+                </VITIS_LOOP_33_2>
+            </VITIS_LOOP_32_1>
+            <VITIS_LOOP_42_3>
+                <Slack>7.30</Slack>
+                <TripCount>512</TripCount>
+                <Latency>
+                    <range>
+                        <min>525312</min>
+                        <max>1573888</max>
+                    </range>
+                </Latency>
+                <AbsoluteTimeLatency>
+                    <range>
+                        <min>5253120</min>
+                        <max>15738880</max>
+                    </range>
+                </AbsoluteTimeLatency>
+                <IterationLatency>
+                    <range>
+                        <min>1026</min>
+                        <max>3074</max>
+                    </range>
+                </IterationLatency>
+                <InstanceList/>
+                <VITIS_LOOP_43_4>
+                    <Slack>7.30</Slack>
+                    <TripCount>512</TripCount>
+                    <Latency>
+                        <range>
+                            <min>1024</min>
+                            <max>3072</max>
+                        </range>
+                    </Latency>
+                    <AbsoluteTimeLatency>
+                        <range>
+                            <min>10240</min>
+                            <max>30720</max>
+                        </range>
+                    </AbsoluteTimeLatency>
+                    <IterationLatency>
+                        <range>
+                            <min>2</min>
+                            <max>6</max>
+                        </range>
+                    </IterationLatency>
+                    <InstanceList/>
+                </VITIS_LOOP_43_4>
+            </VITIS_LOOP_42_3>
+            <VITIS_LOOP_79_5>
+                <Slack>7.30</Slack>
+                <TripCount>512</TripCount>
+                <Latency>787456</Latency>
+                <AbsoluteTimeLatency>7874560</AbsoluteTimeLatency>
+                <IterationLatency>1538</IterationLatency>
+                <InstanceList/>
+                <VITIS_LOOP_80_6>
+                    <Slack>7.30</Slack>
+                    <TripCount>512</TripCount>
+                    <Latency>1536</Latency>
+                    <AbsoluteTimeLatency>15360</AbsoluteTimeLatency>
+                    <IterationLatency>3</IterationLatency>
+                    <InstanceList/>
+                </VITIS_LOOP_80_6>
+            </VITIS_LOOP_79_5>
+        </SummaryOfLoopLatency>
         <SummaryOfViolations>
             <IssueType>-</IssueType>
             <ViolationType>-</ViolationType>
-            <SourceLocation>sobel.cpp:8</SourceLocation>
+            <SourceLocation>sobel.cpp:32</SourceLocation>
+            <SummaryOfLoopViolations>
+                <VITIS_LOOP_32_1>
+                    <Name>VITIS_LOOP_32_1</Name>
+                    <IssueType>-</IssueType>
+                    <ViolationType>-</ViolationType>
+                    <SourceLocation>sobel.cpp:32</SourceLocation>
+                    <VITIS_LOOP_33_2>
+                        <Name>VITIS_LOOP_33_2</Name>
+                        <IssueType>-</IssueType>
+                        <ViolationType>-</ViolationType>
+                        <SourceLocation>sobel.cpp:33</SourceLocation>
+                    </VITIS_LOOP_33_2>
+                </VITIS_LOOP_32_1>
+                <VITIS_LOOP_42_3>
+                    <Name>VITIS_LOOP_42_3</Name>
+                    <IssueType>-</IssueType>
+                    <ViolationType>-</ViolationType>
+                    <SourceLocation>sobel.cpp:42</SourceLocation>
+                    <VITIS_LOOP_43_4>
+                        <Name>VITIS_LOOP_43_4</Name>
+                        <IssueType>-</IssueType>
+                        <ViolationType>-</ViolationType>
+                        <SourceLocation>sobel.cpp:43</SourceLocation>
+                    </VITIS_LOOP_43_4>
+                </VITIS_LOOP_42_3>
+                <VITIS_LOOP_79_5>
+                    <Name>VITIS_LOOP_79_5</Name>
+                    <IssueType>-</IssueType>
+                    <ViolationType>-</ViolationType>
+                    <SourceLocation>sobel.cpp:79</SourceLocation>
+                    <VITIS_LOOP_80_6>
+                        <Name>VITIS_LOOP_80_6</Name>
+                        <IssueType>-</IssueType>
+                        <ViolationType>-</ViolationType>
+                        <SourceLocation>sobel.cpp:80</SourceLocation>
+                    </VITIS_LOOP_80_6>
+                </VITIS_LOOP_79_5>
+            </SummaryOfLoopViolations>
         </SummaryOfViolations>
     </PerformanceEstimates>
     <AreaEstimates>
         <Resources>
-            <BRAM_18K>42</BRAM_18K>
-            <DSP>40</DSP>
-            <FF>5243</FF>
-            <LUT>6234</LUT>
+            <BRAM_18K>10</BRAM_18K>
+            <FF>2025</FF>
+            <LUT>2992</LUT>
             <URAM>0</URAM>
+            <DSP>0</DSP>
         </Resources>
         <AvailableResources>
             <BRAM_18K>5376</BRAM_18K>
@@ -1353,402 +1471,228 @@
         </RtlPorts>
     </InterfaceSummary>
     <RTLDesignHierarchy>
-        <TopModule MAX_DEPTH="3">
+        <TopModule MAX_DEPTH="2">
             <ModuleName>sobel</ModuleName>
-            <InstancesList>
-                <Instance>
-                    <InstName>grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_131</InstName>
-                    <ModuleName>sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2</ModuleName>
-                    <IsCompInst>true</IsCompInst>
-                    <ID>131</ID>
-                    <BindInstances>icmp_ln32_fu_244_p2 add_ln32_1_fu_250_p2 add_ln32_fu_298_p2 icmp_ln33_fu_264_p2 select_ln32_fu_270_p3 select_ln32_1_fu_304_p3 mul_10ns_12ns_21_1_1_U4 mac_muladd_9ns_8ns_9ns_15_4_1_U5 urem_10ns_3ns_2_14_1_U2 mul_10ns_12ns_21_1_1_U3 mac_muladd_9ns_8ns_9ns_15_4_1_U5 urem_10ns_3ns_2_14_1_U1 add_ln33_fu_284_p2</BindInstances>
-                </Instance>
-                <Instance>
-                    <InstName>grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_147</InstName>
-                    <ModuleName>sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4</ModuleName>
-                    <IsCompInst>true</IsCompInst>
-                    <ID>147</ID>
-                    <BindInstances>icmp_ln42_fu_1002_p2 add_ln42_fu_1008_p2 icmp_ln43_fu_1025_p2 select_ln42_fu_1031_p3 indvars_iv_next19_mid1_fu_1039_p2 indvars_iv_next1938_fu_1045_p2 select_ln42_1_fu_1051_p3 select_ln42_2_fu_1059_p3 mul_10ns_12ns_21_1_1_U34 mul_9ns_9ns_15_1_1_U37 urem_10ns_3ns_2_14_1_U31 empty_fu_1177_p2 mul_64ns_66ns_129_5_1_U20 mul_15s_9ns_15_1_1_U35 mul_10ns_12ns_21_1_1_U33 mul_9ns_9ns_15_1_1_U36 add_ln50_fu_1269_p2 mul_10ns_12ns_21_1_1_U38 add_ln60_fu_1354_p2 add_ln63_1_fu_1372_p2 urem_10ns_3ns_2_14_1_U32 icmp_ln8_fu_1087_p2 icmp_ln8_1_fu_1093_p2 or_ln8_fu_1099_p2 icmp_ln8_2_fu_1105_p2 icmp_ln8_3_fu_1111_p2 or_ln8_1_fu_1117_p2 add_ln52_fu_1190_p2 mul_64ns_66ns_129_5_1_U21 add_ln52_1_fu_1294_p2 add_ln53_fu_1390_p2 add_ln54_2_fu_1311_p2 sparsemux_7_2_8_1_1_U22 sparsemux_7_2_8_1_1_U23 sparsemux_7_2_8_1_1_U24 sparsemux_7_2_8_1_1_U40 sparsemux_7_2_8_1_1_U42 sparsemux_7_2_8_1_1_U43 sparsemux_7_2_8_1_1_U44 sparsemux_7_2_8_1_1_U45 sparsemux_7_2_8_1_1_U22 sparsemux_7_2_8_1_1_U23 sparsemux_7_2_8_1_1_U24 sparsemux_7_2_8_1_1_U41 add_ln55_fu_1245_p2 mul_10ns_12ns_21_1_1_U39 add_ln55_1_fu_1448_p2 add_ln56_fu_1466_p2 add_ln57_fu_1484_p2 sparsemux_7_2_8_1_1_U25 sparsemux_7_2_8_1_1_U26 sparsemux_7_2_8_1_1_U27 sparsemux_7_2_8_1_1_U46 sparsemux_7_2_8_1_1_U25 sparsemux_7_2_8_1_1_U26 sparsemux_7_2_8_1_1_U27 sparsemux_7_2_8_1_1_U47 sparsemux_7_2_8_1_1_U25 sparsemux_7_2_8_1_1_U26 sparsemux_7_2_8_1_1_U27 sparsemux_7_2_8_1_1_U48 add_ln54_fu_1641_p2 add_ln54_1_fu_1728_p2 sub_ln55_fu_1738_p2 sparsemux_7_2_8_1_1_U28 sparsemux_7_2_8_1_1_U29 sparsemux_7_2_8_1_1_U30 sparsemux_7_2_8_1_1_U49 sparsemux_7_2_8_1_1_U28 sparsemux_7_2_8_1_1_U29 sparsemux_7_2_8_1_1_U30 sparsemux_7_2_8_1_1_U50 sub_ln61_fu_1685_p2 sub_ln66_fu_1833_p2 abs_gx_fu_1838_p3 sub_ln67_fu_1852_p2 abs_gy_fu_1857_p3 add_ln73_fu_1871_p2 g_fu_1877_p2 icmp_ln70_fu_1893_p2 select_ln73_fu_1899_p3 add_ln43_fu_1123_p2</BindInstances>
-                </Instance>
-                <Instance>
-                    <InstName>grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_161</InstName>
-                    <ModuleName>sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6</ModuleName>
-                    <IsCompInst>true</IsCompInst>
-                    <ID>161</ID>
-                    <BindInstances>icmp_ln79_fu_117_p2 add_ln79_1_fu_123_p2 add_ln79_fu_146_p2 icmp_ln80_fu_152_p2 select_ln79_fu_158_p3 select_ln79_1_fu_166_p3 add_ln84_fu_190_p2 add_ln80_fu_196_p2</BindInstances>
-                </Instance>
-            </InstancesList>
-            <BindInstances>local_in_U local_in_1_U local_in_2_U local_in_3_U local_in_4_U local_in_5_U local_in_6_U local_in_7_U local_in_8_U local_out_U control_s_axi_U gmem0_m_axi_U gmem1_m_axi_U</BindInstances>
+            <BindInstances>local_in_U local_out_U icmp_ln32_fu_329_p2 add_ln32_fu_335_p2 icmp_ln33_fu_358_p2 add_ln33_fu_364_p2 add_ln37_fu_374_p2 icmp_ln42_fu_390_p2 indvars_iv_next19_fu_396_p2 empty_23_fu_418_p2 icmp_ln43_fu_450_p2 add_ln43_fu_456_p2 add_ln60_fu_466_p2 add_ln63_1_fu_476_p2 add_ln50_fu_486_p2 icmp_ln8_fu_500_p2 icmp_ln8_1_fu_506_p2 or_ln8_fu_512_p2 icmp_ln8_2_fu_518_p2 icmp_ln8_3_fu_523_p2 or_ln8_1_fu_528_p2 add_ln52_fu_534_p2 add_ln52_1_fu_544_p2 add_ln53_fu_554_p2 add_ln54_2_fu_564_p2 add_ln55_fu_573_p2 add_ln56_fu_578_p2 add_ln57_fu_583_p2 add_ln54_fu_627_p2 add_ln54_1_fu_637_p2 sub_ln55_fu_680_p2 sub_ln61_fu_643_p2 sub_ln66_fu_768_p2 abs_gx_fu_773_p3 sub_ln67_fu_795_p2 abs_gy_fu_801_p3 add_ln73_fu_817_p2 g_fu_823_p2 icmp_ln70_fu_839_p2 select_ln73_fu_845_p3 icmp_ln79_fu_856_p2 add_ln79_fu_862_p2 icmp_ln80_fu_880_p2 add_ln80_fu_886_p2 add_ln84_fu_896_p2 control_s_axi_U gmem0_m_axi_U gmem1_m_axi_U</BindInstances>
         </TopModule>
     </RTLDesignHierarchy>
     <ModuleInformation>
         <Module>
-            <Name>sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2</Name>
+            <Name>sobel</Name>
             <Loops>
-                <VITIS_LOOP_32_1_VITIS_LOOP_33_2/>
+                <VITIS_LOOP_32_1>
+                    <VITIS_LOOP_33_2/>
+                </VITIS_LOOP_32_1>
+                <VITIS_LOOP_42_3>
+                    <VITIS_LOOP_43_4/>
+                </VITIS_LOOP_42_3>
+                <VITIS_LOOP_79_5>
+                    <VITIS_LOOP_80_6/>
+                </VITIS_LOOP_79_5>
             </Loops>
             <PerformanceEstimates>
                 <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
+                    <TargetClockPeriod>10.00</TargetClockPeriod>
+                    <ClockUncertainty>2.70</ClockUncertainty>
+                    <EstimatedClockPeriod>7.300</EstimatedClockPeriod>
                 </SummaryOfTimingAnalysis>
                 <SummaryOfOverallLatency>
-                    <Best-caseLatency>262160</Best-caseLatency>
-                    <Average-caseLatency>262160</Average-caseLatency>
-                    <Worst-caseLatency>262160</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>0.873 ms</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>0.873 ms</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>0.873 ms</Worst-caseRealTimeLatency>
-                    <PipelineInitiationInterval>262145</PipelineInitiationInterval>
-                    <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
+                    <Best-caseLatency>2100241</Best-caseLatency>
+                    <Average-caseLatency>2624529</Average-caseLatency>
+                    <Worst-caseLatency>3148817</Worst-caseLatency>
+                    <Best-caseRealTimeLatency>21.002 ms</Best-caseRealTimeLatency>
+                    <Average-caseRealTimeLatency>26.245 ms</Average-caseRealTimeLatency>
+                    <Worst-caseRealTimeLatency>31.488 ms</Worst-caseRealTimeLatency>
+                    <PipelineInitiationInterval>2100242 ~ 3148818</PipelineInitiationInterval>
+                    <PipelineType>no</PipelineType>
                 </SummaryOfOverallLatency>
                 <SummaryOfLoopLatency>
-                    <VITIS_LOOP_32_1_VITIS_LOOP_33_2>
-                        <Name>VITIS_LOOP_32_1_VITIS_LOOP_33_2</Name>
-                        <Slack>2.43</Slack>
-                        <TripCount>262144</TripCount>
-                        <Latency>262158</Latency>
-                        <AbsoluteTimeLatency>0.873 ms</AbsoluteTimeLatency>
-                        <PipelineII>1</PipelineII>
-                        <PipelineDepth>16</PipelineDepth>
-                        <PipelineType>yes</PipelineType>
+                    <VITIS_LOOP_32_1>
+                        <Name>VITIS_LOOP_32_1</Name>
+                        <Slack>7.30</Slack>
+                        <TripCount>512</TripCount>
+                        <Latency>787456</Latency>
+                        <AbsoluteTimeLatency>7.875 ms</AbsoluteTimeLatency>
+                        <IterationLatency>1538</IterationLatency>
+                        <PipelineDepth>1538</PipelineDepth>
+                        <PipelineType>no</PipelineType>
                         <InstanceList/>
-                    </VITIS_LOOP_32_1_VITIS_LOOP_33_2>
+                        <VITIS_LOOP_33_2>
+                            <Name>VITIS_LOOP_33_2</Name>
+                            <Slack>7.30</Slack>
+                            <TripCount>512</TripCount>
+                            <Latency>1536</Latency>
+                            <AbsoluteTimeLatency>15.360 us</AbsoluteTimeLatency>
+                            <IterationLatency>3</IterationLatency>
+                            <PipelineDepth>3</PipelineDepth>
+                            <PipelineType>no</PipelineType>
+                            <InstanceList/>
+                        </VITIS_LOOP_33_2>
+                    </VITIS_LOOP_32_1>
+                    <VITIS_LOOP_42_3>
+                        <Name>VITIS_LOOP_42_3</Name>
+                        <Slack>7.30</Slack>
+                        <TripCount>512</TripCount>
+                        <Latency>525312 ~ 1573888</Latency>
+                        <AbsoluteTimeLatency>5.253 ms ~ 15.739 ms</AbsoluteTimeLatency>
+                        <IterationLatency>
+                            <range>
+                                <min>1026</min>
+                                <max>3074</max>
+                            </range>
+                        </IterationLatency>
+                        <PipelineDepth>1026 ~ 3074</PipelineDepth>
+                        <PipelineType>no</PipelineType>
+                        <InstanceList/>
+                        <VITIS_LOOP_43_4>
+                            <Name>VITIS_LOOP_43_4</Name>
+                            <Slack>7.30</Slack>
+                            <TripCount>512</TripCount>
+                            <Latency>1024 ~ 3072</Latency>
+                            <AbsoluteTimeLatency>10.240 us ~ 30.720 us</AbsoluteTimeLatency>
+                            <IterationLatency>
+                                <range>
+                                    <min>2</min>
+                                    <max>6</max>
+                                </range>
+                            </IterationLatency>
+                            <PipelineDepth>2 ~ 6</PipelineDepth>
+                            <PipelineType>no</PipelineType>
+                            <InstanceList/>
+                        </VITIS_LOOP_43_4>
+                    </VITIS_LOOP_42_3>
+                    <VITIS_LOOP_79_5>
+                        <Name>VITIS_LOOP_79_5</Name>
+                        <Slack>7.30</Slack>
+                        <TripCount>512</TripCount>
+                        <Latency>787456</Latency>
+                        <AbsoluteTimeLatency>7.875 ms</AbsoluteTimeLatency>
+                        <IterationLatency>1538</IterationLatency>
+                        <PipelineDepth>1538</PipelineDepth>
+                        <PipelineType>no</PipelineType>
+                        <InstanceList/>
+                        <VITIS_LOOP_80_6>
+                            <Name>VITIS_LOOP_80_6</Name>
+                            <Slack>7.30</Slack>
+                            <TripCount>512</TripCount>
+                            <Latency>1536</Latency>
+                            <AbsoluteTimeLatency>15.360 us</AbsoluteTimeLatency>
+                            <IterationLatency>3</IterationLatency>
+                            <PipelineDepth>3</PipelineDepth>
+                            <PipelineType>no</PipelineType>
+                            <InstanceList/>
+                        </VITIS_LOOP_80_6>
+                    </VITIS_LOOP_79_5>
                 </SummaryOfLoopLatency>
                 <SummaryOfViolations>
                     <IssueType>-</IssueType>
                     <ViolationType>-</ViolationType>
-                    <SourceLocation>sobel.cpp:33</SourceLocation>
+                    <SourceLocation>sobel.cpp:32</SourceLocation>
                     <SummaryOfLoopViolations>
-                        <VITIS_LOOP_32_1_VITIS_LOOP_33_2>
-                            <Name>VITIS_LOOP_32_1_VITIS_LOOP_33_2</Name>
+                        <VITIS_LOOP_32_1>
+                            <Name>VITIS_LOOP_32_1</Name>
                             <IssueType>-</IssueType>
                             <ViolationType>-</ViolationType>
                             <SourceLocation>sobel.cpp:32</SourceLocation>
-                        </VITIS_LOOP_32_1_VITIS_LOOP_33_2>
-                    </SummaryOfLoopViolations>
-                </SummaryOfViolations>
-            </PerformanceEstimates>
-            <AreaEstimates>
-                <Resources>
-                    <DSP>3</DSP>
-                    <AVAIL_DSP>12288</AVAIL_DSP>
-                    <UTIL_DSP>~0</UTIL_DSP>
-                    <FF>827</FF>
-                    <AVAIL_FF>3456000</AVAIL_FF>
-                    <UTIL_FF>~0</UTIL_FF>
-                    <LUT>656</LUT>
-                    <AVAIL_LUT>1728000</AVAIL_LUT>
-                    <UTIL_LUT>~0</UTIL_LUT>
-                    <BRAM_18K>0</BRAM_18K>
-                    <AVAIL_BRAM>5376</AVAIL_BRAM>
-                    <UTIL_BRAM>0</UTIL_BRAM>
-                    <URAM>0</URAM>
-                    <AVAIL_URAM>1280</AVAIL_URAM>
-                    <UTIL_URAM>0</UTIL_URAM>
-                </Resources>
-            </AreaEstimates>
-            <BindNodes>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln32_fu_244_p2" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln32" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln32_1_fu_250_p2" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln32_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln32_fu_298_p2" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln32" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln33_fu_264_p2" SOURCE="sobel.cpp:33" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln33" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="select" PRAGMA="" RTLNAME="select_ln32_fu_270_p3" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln32" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="select" PRAGMA="" RTLNAME="select_ln32_1_fu_304_p3" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln32_1" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="mul" PRAGMA="" RTLNAME="mul_10ns_12ns_21_1_1_U4" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln32" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="mul" PRAGMA="" RTLNAME="mac_muladd_9ns_8ns_9ns_15_4_1_U5" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln32_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op urem" DSP="0" ID="" IMPL="auto" LATENCY="13" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="urem" PRAGMA="" RTLNAME="urem_10ns_3ns_2_14_1_U2" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="urem_ln32" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="mul" PRAGMA="" RTLNAME="mul_10ns_12ns_21_1_1_U3" SOURCE="sobel.cpp:33" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln33" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="1" ID="" IMPL="dsp_slice" LATENCY="3" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="add" PRAGMA="" RTLNAME="mac_muladd_9ns_8ns_9ns_15_4_1_U5" SOURCE="sobel.cpp:37" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln37" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op urem" DSP="0" ID="" IMPL="auto" LATENCY="13" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="urem" PRAGMA="" RTLNAME="urem_10ns_3ns_2_14_1_U1" SOURCE="sobel.cpp:33" STORAGESUBTYPE="" URAM="0" VARIABLE="urem_ln33" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_32_1_VITIS_LOOP_33_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln33_fu_284_p2" SOURCE="sobel.cpp:33" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln33" VISIBLE="true"/>
-            </BindNodes>
-        </Module>
-        <Module>
-            <Name>sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4</Name>
-            <Loops>
-                <VITIS_LOOP_42_3_VITIS_LOOP_43_4/>
-            </Loops>
-            <PerformanceEstimates>
-                <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.325</EstimatedClockPeriod>
-                </SummaryOfTimingAnalysis>
-                <SummaryOfOverallLatency>
-                    <Best-caseLatency>262165</Best-caseLatency>
-                    <Average-caseLatency>262165</Average-caseLatency>
-                    <Worst-caseLatency>262165</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>0.873 ms</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>0.873 ms</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>0.873 ms</Worst-caseRealTimeLatency>
-                    <PipelineInitiationInterval>262145</PipelineInitiationInterval>
-                    <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
-                </SummaryOfOverallLatency>
-                <SummaryOfLoopLatency>
-                    <VITIS_LOOP_42_3_VITIS_LOOP_43_4>
-                        <Name>VITIS_LOOP_42_3_VITIS_LOOP_43_4</Name>
-                        <Slack>2.43</Slack>
-                        <TripCount>262144</TripCount>
-                        <Latency>262163</Latency>
-                        <AbsoluteTimeLatency>0.873 ms</AbsoluteTimeLatency>
-                        <PipelineII>1</PipelineII>
-                        <PipelineDepth>21</PipelineDepth>
-                        <PipelineType>yes</PipelineType>
-                        <InstanceList/>
-                    </VITIS_LOOP_42_3_VITIS_LOOP_43_4>
-                </SummaryOfLoopLatency>
-                <SummaryOfViolations>
-                    <IssueType>-</IssueType>
-                    <ViolationType>-</ViolationType>
-                    <SourceLocation>sobel.cpp:43</SourceLocation>
-                    <SummaryOfLoopViolations>
-                        <VITIS_LOOP_42_3_VITIS_LOOP_43_4>
-                            <Name>VITIS_LOOP_42_3_VITIS_LOOP_43_4</Name>
+                            <VITIS_LOOP_33_2>
+                                <Name>VITIS_LOOP_33_2</Name>
+                                <IssueType>-</IssueType>
+                                <ViolationType>-</ViolationType>
+                                <SourceLocation>sobel.cpp:33</SourceLocation>
+                            </VITIS_LOOP_33_2>
+                        </VITIS_LOOP_32_1>
+                        <VITIS_LOOP_42_3>
+                            <Name>VITIS_LOOP_42_3</Name>
                             <IssueType>-</IssueType>
                             <ViolationType>-</ViolationType>
                             <SourceLocation>sobel.cpp:42</SourceLocation>
-                        </VITIS_LOOP_42_3_VITIS_LOOP_43_4>
-                    </SummaryOfLoopViolations>
-                </SummaryOfViolations>
-            </PerformanceEstimates>
-            <AreaEstimates>
-                <Resources>
-                    <DSP>37</DSP>
-                    <AVAIL_DSP>12288</AVAIL_DSP>
-                    <UTIL_DSP>~0</UTIL_DSP>
-                    <FF>2786</FF>
-                    <AVAIL_FF>3456000</AVAIL_FF>
-                    <UTIL_FF>~0</UTIL_FF>
-                    <LUT>2859</LUT>
-                    <AVAIL_LUT>1728000</AVAIL_LUT>
-                    <UTIL_LUT>~0</UTIL_LUT>
-                    <BRAM_18K>0</BRAM_18K>
-                    <AVAIL_BRAM>5376</AVAIL_BRAM>
-                    <UTIL_BRAM>0</UTIL_BRAM>
-                    <URAM>0</URAM>
-                    <AVAIL_URAM>1280</AVAIL_URAM>
-                    <UTIL_URAM>0</UTIL_URAM>
-                </Resources>
-            </AreaEstimates>
-            <BindNodes>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln42_fu_1002_p2" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln42" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln42_fu_1008_p2" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln42" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln43_fu_1025_p2" SOURCE="sobel.cpp:43" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln43" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="select" PRAGMA="" RTLNAME="select_ln42_fu_1031_p3" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln42" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="indvars_iv_next19_mid1_fu_1039_p2" SOURCE="" STORAGESUBTYPE="" URAM="0" VARIABLE="indvars_iv_next19_mid1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="indvars_iv_next1938_fu_1045_p2" SOURCE="" STORAGESUBTYPE="" URAM="0" VARIABLE="indvars_iv_next1938" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="select" PRAGMA="" RTLNAME="select_ln42_1_fu_1051_p3" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln42_1" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="select" PRAGMA="" RTLNAME="select_ln42_2_fu_1059_p3" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln42_2" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_10ns_12ns_21_1_1_U34" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln42" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_9ns_9ns_15_1_1_U37" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln42_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op urem" DSP="0" ID="" IMPL="auto" LATENCY="13" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="urem" PRAGMA="" RTLNAME="urem_10ns_3ns_2_14_1_U31" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="urem_ln42" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="empty_fu_1177_p2" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="empty" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="16" ID="" IMPL="auto" LATENCY="4" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_64ns_66ns_129_5_1_U20" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="mul25" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_15s_9ns_15_1_1_U35" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln52" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_10ns_12ns_21_1_1_U33" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="mul22" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_9ns_9ns_15_1_1_U36" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln54" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln50_fu_1269_p2" SOURCE="sobel.cpp:50" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln50" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_10ns_12ns_21_1_1_U38" SOURCE="sobel.cpp:43" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln43" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln60_fu_1354_p2" SOURCE="sobel.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln60" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln63_1_fu_1372_p2" SOURCE="sobel.cpp:63" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln63_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op urem" DSP="0" ID="" IMPL="auto" LATENCY="13" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="urem" PRAGMA="" RTLNAME="urem_10ns_3ns_2_14_1_U32" SOURCE="sobel.cpp:43" STORAGESUBTYPE="" URAM="0" VARIABLE="urem_ln43" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln8_fu_1087_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln8" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln8_1_fu_1093_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln8_1" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="or" PRAGMA="" RTLNAME="or_ln8_fu_1099_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln8" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln8_2_fu_1105_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln8_2" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln8_3_fu_1111_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln8_3" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="or" PRAGMA="" RTLNAME="or_ln8_1_fu_1117_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln8_1" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln52_fu_1190_p2" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln52" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="16" ID="" IMPL="auto" LATENCY="4" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_64ns_66ns_129_5_1_U21" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln52_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln52_1_fu_1294_p2" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln52_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln53_fu_1390_p2" SOURCE="sobel.cpp:53" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln53" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln54_2_fu_1311_p2" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln54_2" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U22" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U23" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_1" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U24" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_2" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U40" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_3" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U42" SOURCE="sobel.cpp:53" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_4" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U43" SOURCE="sobel.cpp:53" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_5" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U44" SOURCE="sobel.cpp:53" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_6" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U45" SOURCE="sobel.cpp:53" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_7" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U22" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_8" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U23" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_9" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U24" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_s" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U41" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_10" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln55_fu_1245_p2" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln55" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op mul" DSP="1" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="mul" PRAGMA="" RTLNAME="mul_10ns_12ns_21_1_1_U39" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="mul_ln55" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln55_1_fu_1448_p2" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln55_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln56_fu_1466_p2" SOURCE="sobel.cpp:56" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln56" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln57_fu_1484_p2" SOURCE="sobel.cpp:57" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln57" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U25" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_11" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U26" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_12" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U27" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_13" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U46" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_14" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U25" SOURCE="sobel.cpp:56" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_15" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U26" SOURCE="sobel.cpp:56" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_16" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U27" SOURCE="sobel.cpp:56" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_17" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U47" SOURCE="sobel.cpp:56" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_18" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U25" SOURCE="sobel.cpp:57" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_19" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U26" SOURCE="sobel.cpp:57" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_20" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U27" SOURCE="sobel.cpp:57" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_21" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U48" SOURCE="sobel.cpp:57" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_22" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln54_fu_1641_p2" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln54" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln54_1_fu_1728_p2" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln54_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln55_fu_1738_p2" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln55" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U28" SOURCE="sobel.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_23" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U29" SOURCE="sobel.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_24" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U30" SOURCE="sobel.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_25" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U49" SOURCE="sobel.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_26" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U28" SOURCE="sobel.cpp:63" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_27" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U29" SOURCE="sobel.cpp:63" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_28" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U30" SOURCE="sobel.cpp:63" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_29" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sparsemux" DSP="0" ID="" IMPL="onehotencoding_realdef" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sparsemux" PRAGMA="" RTLNAME="sparsemux_7_2_8_1_1_U50" SOURCE="sobel.cpp:63" STORAGESUBTYPE="" URAM="0" VARIABLE="tmp_30" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln61_fu_1685_p2" SOURCE="sobel.cpp:61" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln61" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln66_fu_1833_p2" SOURCE="sobel.cpp:66" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln66" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="select" PRAGMA="" RTLNAME="abs_gx_fu_1838_p3" SOURCE="sobel.cpp:66" STORAGESUBTYPE="" URAM="0" VARIABLE="abs_gx" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln67_fu_1852_p2" SOURCE="sobel.cpp:67" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln67" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="select" PRAGMA="" RTLNAME="abs_gy_fu_1857_p3" SOURCE="sobel.cpp:67" STORAGESUBTYPE="" URAM="0" VARIABLE="abs_gy" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln73_fu_1871_p2" SOURCE="sobel.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln73" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="g_fu_1877_p2" SOURCE="sobel.cpp:68" STORAGESUBTYPE="" URAM="0" VARIABLE="g" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op setne" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="setne" PRAGMA="" RTLNAME="icmp_ln70_fu_1893_p2" SOURCE="sobel.cpp:70" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln70" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="select" PRAGMA="" RTLNAME="select_ln73_fu_1899_p3" SOURCE="sobel.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln73" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3_VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln43_fu_1123_p2" SOURCE="sobel.cpp:43" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln43" VISIBLE="true"/>
-            </BindNodes>
-        </Module>
-        <Module>
-            <Name>sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6</Name>
-            <Loops>
-                <VITIS_LOOP_79_5_VITIS_LOOP_80_6/>
-            </Loops>
-            <PerformanceEstimates>
-                <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
-                </SummaryOfTimingAnalysis>
-                <SummaryOfOverallLatency>
-                    <Best-caseLatency>262149</Best-caseLatency>
-                    <Average-caseLatency>262149</Average-caseLatency>
-                    <Worst-caseLatency>262149</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>0.873 ms</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>0.873 ms</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>0.873 ms</Worst-caseRealTimeLatency>
-                    <PipelineInitiationInterval>262145</PipelineInitiationInterval>
-                    <PipelineType>loop auto-rewind stp (delay=0 clock cycles(s))</PipelineType>
-                </SummaryOfOverallLatency>
-                <SummaryOfLoopLatency>
-                    <VITIS_LOOP_79_5_VITIS_LOOP_80_6>
-                        <Name>VITIS_LOOP_79_5_VITIS_LOOP_80_6</Name>
-                        <Slack>2.43</Slack>
-                        <TripCount>262144</TripCount>
-                        <Latency>262147</Latency>
-                        <AbsoluteTimeLatency>0.873 ms</AbsoluteTimeLatency>
-                        <PipelineII>1</PipelineII>
-                        <PipelineDepth>5</PipelineDepth>
-                        <PipelineType>yes</PipelineType>
-                        <InstanceList/>
-                    </VITIS_LOOP_79_5_VITIS_LOOP_80_6>
-                </SummaryOfLoopLatency>
-                <SummaryOfViolations>
-                    <IssueType>-</IssueType>
-                    <ViolationType>-</ViolationType>
-                    <SourceLocation>sobel.cpp:80</SourceLocation>
-                    <SummaryOfLoopViolations>
-                        <VITIS_LOOP_79_5_VITIS_LOOP_80_6>
-                            <Name>VITIS_LOOP_79_5_VITIS_LOOP_80_6</Name>
+                            <VITIS_LOOP_43_4>
+                                <Name>VITIS_LOOP_43_4</Name>
+                                <IssueType>-</IssueType>
+                                <ViolationType>-</ViolationType>
+                                <SourceLocation>sobel.cpp:43</SourceLocation>
+                            </VITIS_LOOP_43_4>
+                        </VITIS_LOOP_42_3>
+                        <VITIS_LOOP_79_5>
+                            <Name>VITIS_LOOP_79_5</Name>
                             <IssueType>-</IssueType>
                             <ViolationType>-</ViolationType>
                             <SourceLocation>sobel.cpp:79</SourceLocation>
-                        </VITIS_LOOP_79_5_VITIS_LOOP_80_6>
+                            <VITIS_LOOP_80_6>
+                                <Name>VITIS_LOOP_80_6</Name>
+                                <IssueType>-</IssueType>
+                                <ViolationType>-</ViolationType>
+                                <SourceLocation>sobel.cpp:80</SourceLocation>
+                            </VITIS_LOOP_80_6>
+                        </VITIS_LOOP_79_5>
                     </SummaryOfLoopViolations>
                 </SummaryOfViolations>
             </PerformanceEstimates>
             <AreaEstimates>
                 <Resources>
-                    <FF>74</FF>
+                    <BRAM_18K>10</BRAM_18K>
+                    <AVAIL_BRAM>5376</AVAIL_BRAM>
+                    <UTIL_BRAM>~0</UTIL_BRAM>
+                    <FF>2025</FF>
                     <AVAIL_FF>3456000</AVAIL_FF>
                     <UTIL_FF>~0</UTIL_FF>
-                    <LUT>217</LUT>
+                    <LUT>2992</LUT>
                     <AVAIL_LUT>1728000</AVAIL_LUT>
                     <UTIL_LUT>~0</UTIL_LUT>
-                    <BRAM_18K>0</BRAM_18K>
-                    <AVAIL_BRAM>5376</AVAIL_BRAM>
-                    <UTIL_BRAM>0</UTIL_BRAM>
+                    <URAM>0</URAM>
+                    <AVAIL_URAM>1280</AVAIL_URAM>
+                    <UTIL_URAM>0</UTIL_URAM>
                     <DSP>0</DSP>
                     <AVAIL_DSP>12288</AVAIL_DSP>
                     <UTIL_DSP>0</UTIL_DSP>
-                    <URAM>0</URAM>
-                    <AVAIL_URAM>1280</AVAIL_URAM>
-                    <UTIL_URAM>0</UTIL_URAM>
                 </Resources>
             </AreaEstimates>
             <BindNodes>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_79_5_VITIS_LOOP_80_6" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln79_fu_117_p2" SOURCE="sobel.cpp:79" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln79" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_79_5_VITIS_LOOP_80_6" OPTYPE="add" PRAGMA="" RTLNAME="add_ln79_1_fu_123_p2" SOURCE="sobel.cpp:79" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln79_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_79_5_VITIS_LOOP_80_6" OPTYPE="add" PRAGMA="" RTLNAME="add_ln79_fu_146_p2" SOURCE="sobel.cpp:79" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln79" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_79_5_VITIS_LOOP_80_6" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln80_fu_152_p2" SOURCE="sobel.cpp:80" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln80" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_79_5_VITIS_LOOP_80_6" OPTYPE="select" PRAGMA="" RTLNAME="select_ln79_fu_158_p3" SOURCE="sobel.cpp:79" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln79" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_79_5_VITIS_LOOP_80_6" OPTYPE="select" PRAGMA="" RTLNAME="select_ln79_1_fu_166_p3" SOURCE="sobel.cpp:79" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln79_1" VISIBLE="false"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_79_5_VITIS_LOOP_80_6" OPTYPE="add" PRAGMA="" RTLNAME="add_ln84_fu_190_p2" SOURCE="sobel.cpp:84" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln84" VISIBLE="true"/>
-                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_79_5_VITIS_LOOP_80_6" OPTYPE="add" PRAGMA="" RTLNAME="add_ln80_fu_196_p2" SOURCE="sobel.cpp:80" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln80" VISIBLE="true"/>
-            </BindNodes>
-        </Module>
-        <Module>
-            <Name>sobel</Name>
-            <PerformanceEstimates>
-                <SummaryOfTimingAnalysis>
-                    <TargetClockPeriod>3.33</TargetClockPeriod>
-                    <ClockUncertainty>0.90</ClockUncertainty>
-                    <EstimatedClockPeriod>2.431</EstimatedClockPeriod>
-                </SummaryOfTimingAnalysis>
-                <SummaryOfOverallLatency>
-                    <Best-caseLatency>786493</Best-caseLatency>
-                    <Average-caseLatency>786493</Average-caseLatency>
-                    <Worst-caseLatency>786493</Worst-caseLatency>
-                    <Best-caseRealTimeLatency>2.619 ms</Best-caseRealTimeLatency>
-                    <Average-caseRealTimeLatency>2.619 ms</Average-caseRealTimeLatency>
-                    <Worst-caseRealTimeLatency>2.619 ms</Worst-caseRealTimeLatency>
-                    <PipelineInitiationInterval>786494</PipelineInitiationInterval>
-                    <PipelineType>no</PipelineType>
-                </SummaryOfOverallLatency>
-                <SummaryOfViolations>
-                    <IssueType>-</IssueType>
-                    <ViolationType>-</ViolationType>
-                    <SourceLocation>sobel.cpp:8</SourceLocation>
-                </SummaryOfViolations>
-            </PerformanceEstimates>
-            <AreaEstimates>
-                <Resources>
-                    <BRAM_18K>42</BRAM_18K>
-                    <AVAIL_BRAM>5376</AVAIL_BRAM>
-                    <UTIL_BRAM>~0</UTIL_BRAM>
-                    <DSP>40</DSP>
-                    <AVAIL_DSP>12288</AVAIL_DSP>
-                    <UTIL_DSP>~0</UTIL_DSP>
-                    <FF>5243</FF>
-                    <AVAIL_FF>3456000</AVAIL_FF>
-                    <UTIL_FF>~0</UTIL_FF>
-                    <LUT>6234</LUT>
-                    <AVAIL_LUT>1728000</AVAIL_LUT>
-                    <UTIL_LUT>~0</UTIL_LUT>
-                    <URAM>0</URAM>
-                    <AVAIL_URAM>1280</AVAIL_URAM>
-                    <UTIL_URAM>0</UTIL_URAM>
-                </Resources>
-            </AreaEstimates>
-            <BindNodes>
-                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 29241 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in" VISIBLE="true"/>
-                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_1_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 29241 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in_1" VISIBLE="true"/>
-                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_2_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 29241 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in_2" VISIBLE="true"/>
-                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_3_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 29241 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in_3" VISIBLE="true"/>
-                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_4_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 29241 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in_4" VISIBLE="true"/>
-                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_5_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 29241 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in_5" VISIBLE="true"/>
-                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_6_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 29241 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in_6" VISIBLE="true"/>
-                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_7_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 29241 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in_7" VISIBLE="true"/>
-                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_8_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 29241 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in_8" VISIBLE="true"/>
+                <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_2p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_2p" PRAGMA="" RTLNAME="local_in_U" SOURCE="sobel.cpp:19" STORAGESIZE="8 262144 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_2p array" URAM="0" VARIABLE="local_in" VISIBLE="true"/>
                 <BindNode BINDTYPE="storage" BRAM="4" BUNDLEDNAME="" DISPNAME="bind_storage ram_1p" DSP="0" ID="" IMPL="auto" LATENCY="1" LOOP="" OPTYPE="ram_1p" PRAGMA="" RTLNAME="local_out_U" SOURCE="sobel.cpp:20" STORAGESIZE="8 262144 1" STORAGESUBTYPE="" STORAGEUSAGE="ram_1p array" URAM="0" VARIABLE="local_out" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_32_1" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln32_fu_329_p2" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln32" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_32_1" OPTYPE="add" PRAGMA="" RTLNAME="add_ln32_fu_335_p2" SOURCE="sobel.cpp:32" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln32" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_33_2" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln33_fu_358_p2" SOURCE="sobel.cpp:33" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln33" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_33_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln33_fu_364_p2" SOURCE="sobel.cpp:33" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln33" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_33_2" OPTYPE="add" PRAGMA="" RTLNAME="add_ln37_fu_374_p2" SOURCE="sobel.cpp:37" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln37" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_42_3" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln42_fu_390_p2" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln42" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3" OPTYPE="add" PRAGMA="" RTLNAME="indvars_iv_next19_fu_396_p2" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="indvars_iv_next19" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_42_3" OPTYPE="add" PRAGMA="" RTLNAME="empty_23_fu_418_p2" SOURCE="sobel.cpp:42" STORAGESUBTYPE="" URAM="0" VARIABLE="empty_23" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln43_fu_450_p2" SOURCE="sobel.cpp:43" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln43" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln43_fu_456_p2" SOURCE="sobel.cpp:43" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln43" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln60_fu_466_p2" SOURCE="sobel.cpp:60" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln60" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln63_1_fu_476_p2" SOURCE="sobel.cpp:63" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln63_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln50_fu_486_p2" SOURCE="sobel.cpp:50" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln50" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln8_fu_500_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln8" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln8_1_fu_506_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln8_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="or" PRAGMA="" RTLNAME="or_ln8_fu_512_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln8" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln8_2_fu_518_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln8_2" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln8_3_fu_523_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln8_3" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op or" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="or" PRAGMA="" RTLNAME="or_ln8_1_fu_528_p2" SOURCE="sobel.cpp:8" STORAGESUBTYPE="" URAM="0" VARIABLE="or_ln8_1" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln52_fu_534_p2" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln52" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln52_1_fu_544_p2" SOURCE="sobel.cpp:52" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln52_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln53_fu_554_p2" SOURCE="sobel.cpp:53" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln53" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln54_2_fu_564_p2" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln54_2" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln55_fu_573_p2" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln55" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln56_fu_578_p2" SOURCE="sobel.cpp:56" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln56" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln57_fu_583_p2" SOURCE="sobel.cpp:57" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln57" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln54_fu_627_p2" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln54" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln54_1_fu_637_p2" SOURCE="sobel.cpp:54" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln54_1" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln55_fu_680_p2" SOURCE="sobel.cpp:55" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln55" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln61_fu_643_p2" SOURCE="sobel.cpp:61" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln61" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln66_fu_768_p2" SOURCE="sobel.cpp:66" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln66" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="select" PRAGMA="" RTLNAME="abs_gx_fu_773_p3" SOURCE="sobel.cpp:66" STORAGESUBTYPE="" URAM="0" VARIABLE="abs_gx" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op sub" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="sub" PRAGMA="" RTLNAME="sub_ln67_fu_795_p2" SOURCE="sobel.cpp:67" STORAGESUBTYPE="" URAM="0" VARIABLE="sub_ln67" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="select" PRAGMA="" RTLNAME="abs_gy_fu_801_p3" SOURCE="sobel.cpp:67" STORAGESUBTYPE="" URAM="0" VARIABLE="abs_gy" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="add_ln73_fu_817_p2" SOURCE="sobel.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln73" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="add" PRAGMA="" RTLNAME="g_fu_823_p2" SOURCE="sobel.cpp:68" STORAGESUBTYPE="" URAM="0" VARIABLE="g" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op setne" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="setne" PRAGMA="" RTLNAME="icmp_ln70_fu_839_p2" SOURCE="sobel.cpp:70" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln70" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op select" DSP="0" ID="" IMPL="auto_sel" LATENCY="0" LOOP="VITIS_LOOP_43_4" OPTYPE="select" PRAGMA="" RTLNAME="select_ln73_fu_845_p3" SOURCE="sobel.cpp:73" STORAGESUBTYPE="" URAM="0" VARIABLE="select_ln73" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_79_5" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln79_fu_856_p2" SOURCE="sobel.cpp:79" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln79" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_79_5" OPTYPE="add" PRAGMA="" RTLNAME="add_ln79_fu_862_p2" SOURCE="sobel.cpp:79" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln79" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op seteq" DSP="0" ID="" IMPL="auto" LATENCY="0" LOOP="VITIS_LOOP_80_6" OPTYPE="seteq" PRAGMA="" RTLNAME="icmp_ln80_fu_880_p2" SOURCE="sobel.cpp:80" STORAGESUBTYPE="" URAM="0" VARIABLE="icmp_ln80" VISIBLE="false"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_80_6" OPTYPE="add" PRAGMA="" RTLNAME="add_ln80_fu_886_p2" SOURCE="sobel.cpp:80" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln80" VISIBLE="true"/>
+                <BindNode BINDTYPE="op" BRAM="0" BUNDLEDNAME="" DISPNAME="bind_op add" DSP="0" ID="" IMPL="fabric" LATENCY="0" LOOP="VITIS_LOOP_80_6" OPTYPE="add" PRAGMA="" RTLNAME="add_ln84_fu_896_p2" SOURCE="sobel.cpp:84" STORAGESUBTYPE="" URAM="0" VARIABLE="add_ln84" VISIBLE="true"/>
                 <BindNode BINDTYPE="adapter" BRAM="0" BUNDLEDNAME="control" DISPNAME="bind_adapter " DSP="0" ID="" IMPL="" LATENCY="" LOOP="" OPTYPE="" PRAGMA="" RTLNAME="control_s_axi_U" SOURCE="" STORAGESIZE="" STORAGESUBTYPE="s_axilite" STORAGEUSAGE="interface" URAM="0" VARIABLE=""/>
                 <BindNode BINDTYPE="adapter" BRAM="1" BUNDLEDNAME="gmem0" DISPNAME="bind_adapter " DSP="0" ID="" IMPL="" LATENCY="" LOOP="" OPTYPE="" PRAGMA="" RTLNAME="gmem0_m_axi_U" SOURCE="" STORAGESIZE="" STORAGESUBTYPE="m_axi" STORAGEUSAGE="interface" URAM="0" VARIABLE=""/>
                 <BindNode BINDTYPE="adapter" BRAM="1" BUNDLEDNAME="gmem1" DISPNAME="bind_adapter " DSP="0" ID="" IMPL="" LATENCY="" LOOP="" OPTYPE="" PRAGMA="" RTLNAME="gmem1_m_axi_U" SOURCE="" STORAGESIZE="" STORAGESUBTYPE="m_axi" STORAGEUSAGE="interface" URAM="0" VARIABLE=""/>
@@ -1757,6 +1701,7 @@
     </ModuleInformation>
     <FIFOInformation/>
     <UserConfigCommands>
+        <config_compile pipeline_loops="0"/>
         <config_export format="xo"/>
     </UserConfigCommands>
     <Args>

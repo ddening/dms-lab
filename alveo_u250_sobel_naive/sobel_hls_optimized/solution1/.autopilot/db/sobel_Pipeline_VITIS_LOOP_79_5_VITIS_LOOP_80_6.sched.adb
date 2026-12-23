@@ -130,7 +130,7 @@
 						<id>4</id>
 						<name>x</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>80</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -138,7 +138,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item class_id="10" tracking_level="0" version="0">
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second class_id="11" tracking_level="0" version="0">
 									<count>1</count>
 									<item_version>0</item_version>
@@ -186,7 +186,7 @@
 						<id>5</id>
 						<name>y</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -194,7 +194,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -370,7 +370,7 @@
 						<id>10</id>
 						<name>y_write_ln79</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -378,7 +378,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -427,7 +427,7 @@
 						<id>11</id>
 						<name>x_write_ln80</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>80</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -435,7 +435,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -526,7 +526,7 @@
 						<id>14</id>
 						<name>indvar_flatten13_load</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -534,7 +534,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -583,7 +583,7 @@
 						<id>16</id>
 						<name>icmp_ln79</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -591,7 +591,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -640,7 +640,7 @@
 						<id>17</id>
 						<name>add_ln79_1</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -648,7 +648,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -697,7 +697,7 @@
 						<id>18</id>
 						<name>br_ln79</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -705,7 +705,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -755,7 +755,7 @@
 						<id>20</id>
 						<name>x_load</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>80</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -763,7 +763,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -802,7 +802,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.00</m_delay>
-				<m_topoIndex>15</m_topoIndex>
+				<m_topoIndex>13</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_17">
@@ -812,7 +812,7 @@
 						<id>21</id>
 						<name>y_load</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -820,7 +820,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -859,7 +859,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.00</m_delay>
-				<m_topoIndex>16</m_topoIndex>
+				<m_topoIndex>14</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_18">
@@ -869,7 +869,7 @@
 						<id>22</id>
 						<name>gmem1_addr</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -877,7 +877,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -916,7 +916,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.00</m_delay>
-				<m_topoIndex>13</m_topoIndex>
+				<m_topoIndex>15</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_19">
@@ -926,7 +926,7 @@
 						<id>23</id>
 						<name>add_ln79</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -934,7 +934,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -973,7 +973,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.72</m_delay>
-				<m_topoIndex>17</m_topoIndex>
+				<m_topoIndex>16</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_20">
@@ -983,7 +983,7 @@
 						<id>26</id>
 						<name>icmp_ln80</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>80</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -991,7 +991,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1030,7 +1030,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.72</m_delay>
-				<m_topoIndex>18</m_topoIndex>
+				<m_topoIndex>17</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_21">
@@ -1040,7 +1040,7 @@
 						<id>27</id>
 						<name>select_ln79</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1048,7 +1048,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1088,7 +1088,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.30</m_delay>
-				<m_topoIndex>19</m_topoIndex>
+				<m_topoIndex>18</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_22">
@@ -1098,7 +1098,7 @@
 						<id>28</id>
 						<name>select_ln79_1</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1106,7 +1106,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1146,7 +1146,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.30</m_delay>
-				<m_topoIndex>20</m_topoIndex>
+				<m_topoIndex>19</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_23">
@@ -1156,7 +1156,7 @@
 						<id>29</id>
 						<name>trunc_ln84</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>84</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1164,7 +1164,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1202,7 +1202,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.00</m_delay>
-				<m_topoIndex>21</m_topoIndex>
+				<m_topoIndex>20</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_24">
@@ -1212,7 +1212,7 @@
 						<id>30</id>
 						<name>tmp_s</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>84</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1220,7 +1220,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1260,7 +1260,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.00</m_delay>
-				<m_topoIndex>22</m_topoIndex>
+				<m_topoIndex>21</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_25">
@@ -1270,7 +1270,7 @@
 						<id>31</id>
 						<name>zext_ln84</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>84</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1278,7 +1278,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1316,7 +1316,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.00</m_delay>
-				<m_topoIndex>23</m_topoIndex>
+				<m_topoIndex>22</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_26">
@@ -1326,7 +1326,7 @@
 						<id>32</id>
 						<name>add_ln84</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>84</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1334,7 +1334,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1373,7 +1373,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.79</m_delay>
-				<m_topoIndex>24</m_topoIndex>
+				<m_topoIndex>23</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_27">
@@ -1383,7 +1383,7 @@
 						<id>33</id>
 						<name>zext_ln84_1</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>84</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1391,7 +1391,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1429,7 +1429,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.00</m_delay>
-				<m_topoIndex>28</m_topoIndex>
+				<m_topoIndex>24</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_28">
@@ -1439,7 +1439,7 @@
 						<id>34</id>
 						<name>local_out_addr</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>84</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1447,7 +1447,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1487,7 +1487,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.00</m_delay>
-				<m_topoIndex>29</m_topoIndex>
+				<m_topoIndex>25</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_29">
@@ -1497,7 +1497,7 @@
 						<id>36</id>
 						<name>local_out_load</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>84</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1505,7 +1505,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1543,7 +1543,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>1.24</m_delay>
-				<m_topoIndex>30</m_topoIndex>
+				<m_topoIndex>26</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_30">
@@ -1553,7 +1553,7 @@
 						<id>37</id>
 						<name>gmem1_addr_write_ln84</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>84</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1561,7 +1561,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1601,7 +1601,7 @@
 				<m_isOnCriticalPath>0</m_isOnCriticalPath>
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
-				<m_delay>2.43</m_delay>
+				<m_delay>7.30</m_delay>
 				<m_topoIndex>32</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
@@ -1612,7 +1612,7 @@
 						<id>38</id>
 						<name>add_ln80</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>80</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1620,7 +1620,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1659,7 +1659,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.72</m_delay>
-				<m_topoIndex>25</m_topoIndex>
+				<m_topoIndex>27</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_32">
@@ -1669,7 +1669,7 @@
 						<id>39</id>
 						<name>indvar_flatten13_write_ln79</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1677,7 +1677,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1718,7 +1718,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.38</m_delay>
-				<m_topoIndex>14</m_topoIndex>
+				<m_topoIndex>28</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_33">
@@ -1728,7 +1728,7 @@
 						<id>40</id>
 						<name>y_write_ln79</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>79</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1736,7 +1736,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1777,7 +1777,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.38</m_delay>
-				<m_topoIndex>26</m_topoIndex>
+				<m_topoIndex>29</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_34">
@@ -1787,7 +1787,7 @@
 						<id>41</id>
 						<name>x_write_ln80</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>80</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1795,7 +1795,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -1836,7 +1836,7 @@
 				<m_isLCDNode>0</m_isLCDNode>
 				<m_isStartOfPath>0</m_isStartOfPath>
 				<m_delay>0.38</m_delay>
-				<m_topoIndex>27</m_topoIndex>
+				<m_topoIndex>30</m_topoIndex>
 				<m_clusterGroupNumber>-1</m_clusterGroupNumber>
 			</item>
 			<item class_id_reference="9" object_id="_35">
@@ -1846,7 +1846,7 @@
 						<id>42</id>
 						<name>br_ln80</name>
 						<fileName>sobel.cpp</fileName>
-						<fileDirectory>/home/ddening1/sobel_naive/sobel_optimized</fileDirectory>
+						<fileDirectory>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</fileDirectory>
 						<lineNumber>80</lineNumber>
 						<contextFuncName>sobel</contextFuncName>
 						<contextNormFuncName>sobel</contextNormFuncName>
@@ -1854,7 +1854,7 @@
 							<count>1</count>
 							<item_version>0</item_version>
 							<item>
-								<first>/home/ddening1/sobel_naive/sobel_optimized</first>
+								<first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
 								<second>
 									<count>1</count>
 									<item_version>0</item_version>
@@ -2919,8 +2919,8 @@
 			<mDepth>-1</mDepth>
 			<mMinTripCount>-1</mMinTripCount>
 			<mMaxTripCount>-1</mMaxTripCount>
-			<mMinLatency>262149</mMinLatency>
-			<mMaxLatency>262149</mMaxLatency>
+			<mMinLatency>262147</mMinLatency>
+			<mMaxLatency>262147</mMaxLatency>
 			<mIsDfPipe>0</mIsDfPipe>
 			<mDfPipe class_id="-1"></mDfPipe>
 		</item>
@@ -2963,11 +2963,11 @@
 				<item>43</item>
 			</basic_blocks>
 			<mII>1</mII>
-			<mDepth>5</mDepth>
+			<mDepth>3</mDepth>
 			<mMinTripCount>262144</mMinTripCount>
 			<mMaxTripCount>262144</mMaxTripCount>
-			<mMinLatency>262147</mMinLatency>
-			<mMaxLatency>262147</mMaxLatency>
+			<mMinLatency>262145</mMinLatency>
+			<mMaxLatency>262145</mMaxLatency>
 			<mIsDfPipe>0</mIsDfPipe>
 			<mDfPipe class_id="-1"></mDfPipe>
 		</item>
@@ -3059,28 +3059,28 @@
 		<item>
 			<first>14</first>
 			<second>
-				<first>0</first>
+				<first>1</first>
 				<second>0</second>
 			</second>
 		</item>
 		<item>
 			<first>16</first>
 			<second>
-				<first>0</first>
+				<first>1</first>
 				<second>0</second>
 			</second>
 		</item>
 		<item>
 			<first>17</first>
 			<second>
-				<first>0</first>
+				<first>1</first>
 				<second>0</second>
 			</second>
 		</item>
 		<item>
 			<first>18</first>
 			<second>
-				<first>0</first>
+				<first>1</first>
 				<second>0</second>
 			</second>
 		</item>
@@ -3101,7 +3101,7 @@
 		<item>
 			<first>22</first>
 			<second>
-				<first>0</first>
+				<first>1</first>
 				<second>0</second>
 			</second>
 		</item>
@@ -3164,28 +3164,28 @@
 		<item>
 			<first>33</first>
 			<second>
-				<first>2</first>
+				<first>1</first>
 				<second>0</second>
 			</second>
 		</item>
 		<item>
 			<first>34</first>
 			<second>
-				<first>2</first>
+				<first>1</first>
 				<second>0</second>
 			</second>
 		</item>
 		<item>
 			<first>36</first>
 			<second>
-				<first>2</first>
+				<first>1</first>
 				<second>1</second>
 			</second>
 		</item>
 		<item>
 			<first>37</first>
 			<second>
-				<first>4</first>
+				<first>3</first>
 				<second>0</second>
 			</second>
 		</item>
@@ -3199,7 +3199,7 @@
 		<item>
 			<first>39</first>
 			<second>
-				<first>0</first>
+				<first>1</first>
 				<second>0</second>
 			</second>
 		</item>
@@ -3220,14 +3220,14 @@
 		<item>
 			<first>42</first>
 			<second>
-				<first>4</first>
+				<first>3</first>
 				<second>0</second>
 			</second>
 		</item>
 		<item>
 			<first>44</first>
 			<second>
-				<first>3</first>
+				<first>2</first>
 				<second>0</second>
 			</second>
 		</item>
@@ -3253,7 +3253,7 @@
 			<first>43</first>
 			<second>
 				<first>1</first>
-				<second>5</second>
+				<second>3</second>
 			</second>
 		</item>
 		<item>
@@ -3282,7 +3282,7 @@
 			<anchor_node>-1</anchor_node>
 			<region_type>8</region_type>
 			<interval>1</interval>
-			<pipe_depth>5</pipe_depth>
+			<pipe_depth>3</pipe_depth>
 			<mDBIIViolationVec class_id="34" tracking_level="0" version="0">
 				<count>0</count>
 				<item_version>0</item_version>

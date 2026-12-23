@@ -6174,7 +6174,7 @@ extern "C++" const char *basename (const char *__filename)
 
 
 __attribute__((sdx_kernel("sobel", 0))) void sobel(ap_uint<8>* image_in, ap_uint<8>* image_out) {
-#line 15 "/home/ddening1/alveo_u250_sobel_opt/run/sobel_optimized/run_hls.tcl"
+#line 16 "/home/ddening1/alveo_u250_sobel_opt/run/sobel_optimized/run_hls.tcl"
 #pragma HLSDIRECTIVE TOP name=sobel
 # 9 "sobel.cpp"
 

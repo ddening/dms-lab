@@ -13,7 +13,7 @@ set hasInterrupt 0
 set DLRegFirstOffset 0
 set DLRegItemOffset 0
 set svuvm_can_support 1
-set cdfgNum 10
+set cdfgNum 8
 set C_modelName {sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2}
 set C_modelType { void 0 }
 set ap_memory_interface_dict [dict create]
@@ -245,7 +245,7 @@ set RtlHierarchyInfo {[
 		"ControlExist" : "1", "ap_start" : "1", "ap_ready" : "1", "ap_done" : "1", "ap_continue" : "0", "ap_idle" : "1", "real_start" : "0",
 		"Pipeline" : "None", "UnalignedPipeline" : "0", "RewindPipeline" : "0", "ProcessNetwork" : "0",
 		"II" : "0",
-		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "1551", "EstimateLatencyMax" : "1551",
+		"VariableLatency" : "1", "ExactLatency" : "-1", "EstimateLatencyMin" : "1550", "EstimateLatencyMax" : "1550",
 		"Combinational" : "0",
 		"Datapath" : "0",
 		"ClockEnable" : "0",
@@ -269,31 +269,31 @@ set RtlHierarchyInfo {[
 			{"Name" : "linebuffer", "Type" : "Memory", "Direction" : "O"}],
 		"Loop" : [
 			{"Name" : "VITIS_LOOP_32_1_VITIS_LOOP_33_2", "PipelineType" : "UPC",
-				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter14", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter14", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
-	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.urem_10ns_3ns_2_14_1_U1", "Parent" : "0"},
-	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mul_10ns_12ns_21_1_1_U2", "Parent" : "0"},
+				"LoopDec" : {"FSMBitwidth" : "1", "FirstState" : "ap_ST_fsm_pp0_stage0", "FirstStateIter" : "ap_enable_reg_pp0_iter0", "FirstStateBlock" : "ap_block_pp0_stage0_subdone", "LastState" : "ap_ST_fsm_pp0_stage0", "LastStateIter" : "ap_enable_reg_pp0_iter13", "LastStateBlock" : "ap_block_pp0_stage0_subdone", "QuitState" : "ap_ST_fsm_pp0_stage0", "QuitStateIter" : "ap_enable_reg_pp0_iter13", "QuitStateBlock" : "ap_block_pp0_stage0_subdone", "OneDepthLoop" : "0", "has_ap_ctrl" : "1", "has_continue" : "0"}}]},
+	{"ID" : "1", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.mul_10ns_12ns_21_1_1_U1", "Parent" : "0"},
+	{"ID" : "2", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.urem_10ns_3ns_2_14_1_U2", "Parent" : "0"},
 	{"ID" : "3", "Level" : "1", "Path" : "`AUTOTB_DUT_INST.flow_control_loop_pipe_sequential_init_U", "Parent" : "0"}]}
 
 
 set ArgLastReadFirstWriteLatency {
 	sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2 {
-		gmem0 {Type I LastRead 13 FirstWrite -1}
+		gmem0 {Type I LastRead 12 FirstWrite -1}
 		image_in {Type I LastRead 0 FirstWrite -1}
-		linebuffer_8 {Type O LastRead -1 FirstWrite 14}
-		linebuffer_7 {Type O LastRead -1 FirstWrite 14}
-		linebuffer_6 {Type O LastRead -1 FirstWrite 14}
-		linebuffer_5 {Type O LastRead -1 FirstWrite 14}
-		linebuffer_4 {Type O LastRead -1 FirstWrite 14}
-		linebuffer_3 {Type O LastRead -1 FirstWrite 14}
-		linebuffer_2 {Type O LastRead -1 FirstWrite 14}
-		linebuffer_1 {Type O LastRead -1 FirstWrite 14}
-		linebuffer {Type O LastRead -1 FirstWrite 14}}}
+		linebuffer_8 {Type O LastRead -1 FirstWrite 13}
+		linebuffer_7 {Type O LastRead -1 FirstWrite 13}
+		linebuffer_6 {Type O LastRead -1 FirstWrite 13}
+		linebuffer_5 {Type O LastRead -1 FirstWrite 13}
+		linebuffer_4 {Type O LastRead -1 FirstWrite 13}
+		linebuffer_3 {Type O LastRead -1 FirstWrite 13}
+		linebuffer_2 {Type O LastRead -1 FirstWrite 13}
+		linebuffer_1 {Type O LastRead -1 FirstWrite 13}
+		linebuffer {Type O LastRead -1 FirstWrite 13}}}
 
 set hasDtUnsupportedChannel 0
 
 set PerformanceInfo {[
-	{"Name" : "Latency", "Min" : "1551", "Max" : "1551"}
-	, {"Name" : "Interval", "Min" : "1551", "Max" : "1551"}
+	{"Name" : "Latency", "Min" : "1550", "Max" : "1550"}
+	, {"Name" : "Interval", "Min" : "1550", "Max" : "1550"}
 ]}
 
 set PipelineEnableSignalInfo {[

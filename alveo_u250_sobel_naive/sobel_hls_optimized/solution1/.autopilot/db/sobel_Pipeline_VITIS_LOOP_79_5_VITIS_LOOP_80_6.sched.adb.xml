@@ -3,25 +3,19 @@
 
 <trans_list>
 
-<trans id="61" from="1" to="2">
+<trans id="45" from="1" to="2">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="56" from="2" to="3">
+<trans id="55" from="2" to="3">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
 </trans>
 
-<trans id="57" from="3" to="4">
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-</trans>
-
-<trans id="58" from="4" to="5">
+<trans id="52" from="3" to="4">
 <condition id="-1">
 <or_exp><and_exp></and_exp></or_exp>
 </condition>
@@ -32,9 +26,9 @@
 
 <state_list>
 
-<state id="1" st_id="2">
+<state id="1" st_id="1">
 
-<operation id="8" st_id="1" stage="1" lat="1">
+<operation id="6" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -49,7 +43,7 @@ newFuncRoot:0 %x = alloca i32 1
 <StgValue><ssdm name="x"/></StgValue>
 </operation>
 
-<operation id="9" st_id="1" stage="1" lat="1">
+<operation id="7" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -64,7 +58,7 @@ newFuncRoot:1 %y = alloca i32 1
 <StgValue><ssdm name="y"/></StgValue>
 </operation>
 
-<operation id="10" st_id="1" stage="1" lat="1">
+<operation id="8" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -79,7 +73,7 @@ newFuncRoot:2 %indvar_flatten13 = alloca i32 1
 <StgValue><ssdm name="indvar_flatten13"/></StgValue>
 </operation>
 
-<operation id="11" st_id="1" stage="1" lat="1">
+<operation id="9" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -94,7 +88,7 @@ newFuncRoot:3 %specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i
 <StgValue><ssdm name="specinterface_ln0"/></StgValue>
 </operation>
 
-<operation id="12" st_id="1" stage="1" lat="1">
+<operation id="10" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -109,7 +103,7 @@ newFuncRoot:4 %image_out_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %image_
 <StgValue><ssdm name="image_out_read"/></StgValue>
 </operation>
 
-<operation id="13" st_id="1" stage="1" lat="1">
+<operation id="11" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -124,7 +118,7 @@ newFuncRoot:5 %store_ln0 = store i19 0, i19 %indvar_flatten13
 <StgValue><ssdm name="store_ln0"/></StgValue>
 </operation>
 
-<operation id="14" st_id="1" stage="1" lat="1">
+<operation id="12" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -139,7 +133,7 @@ newFuncRoot:6 %store_ln79 = store i10 0, i10 %y
 <StgValue><ssdm name="store_ln79"/></StgValue>
 </operation>
 
-<operation id="15" st_id="1" stage="1" lat="1">
+<operation id="13" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -154,7 +148,7 @@ newFuncRoot:7 %store_ln80 = store i10 0, i10 %x
 <StgValue><ssdm name="store_ln80"/></StgValue>
 </operation>
 
-<operation id="16" st_id="1" stage="1" lat="1">
+<operation id="14" st_id="1" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -168,8 +162,11 @@ newFuncRoot:8 %br_ln0 = br void %for.inc166
 ]]></Node>
 <StgValue><ssdm name="br_ln0"/></StgValue>
 </operation>
+</state>
 
-<operation id="17" st_id="1" stage="1" lat="1">
+<state id="2" st_id="2">
+
+<operation id="15" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -184,7 +181,7 @@ for.inc166:0 %indvar_flatten13_load = load i19 %indvar_flatten13
 <StgValue><ssdm name="indvar_flatten13_load"/></StgValue>
 </operation>
 
-<operation id="18" st_id="1" stage="1" lat="1">
+<operation id="16" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -199,7 +196,7 @@ for.inc166:1 %specbitsmap_ln0 = specbitsmap void @_ssdm_op_SpecBitsMap, i8 %gmem
 <StgValue><ssdm name="specbitsmap_ln0"/></StgValue>
 </operation>
 
-<operation id="19" st_id="1" stage="1" lat="1">
+<operation id="17" st_id="2" stage="1" lat="1">
 <core>Cmp</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -214,7 +211,7 @@ for.inc166:2 %icmp_ln79 = icmp_eq  i19 %indvar_flatten13_load, i19 262144
 <StgValue><ssdm name="icmp_ln79"/></StgValue>
 </operation>
 
-<operation id="20" st_id="1" stage="1" lat="1">
+<operation id="18" st_id="2" stage="1" lat="1">
 <core>Adder</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -229,7 +226,7 @@ for.inc166:3 %add_ln79_1 = add i19 %indvar_flatten13_load, i19 1
 <StgValue><ssdm name="add_ln79_1"/></StgValue>
 </operation>
 
-<operation id="21" st_id="1" stage="1" lat="1">
+<operation id="19" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -244,7 +241,39 @@ for.inc166:4 %br_ln79 = br i1 %icmp_ln79, void %for.inc169, void %for.end171.exi
 <StgValue><ssdm name="br_ln79"/></StgValue>
 </operation>
 
-<operation id="22" st_id="1" stage="1" lat="1">
+<operation id="20" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="20" bw="10" op_0_bw="10" op_1_bw="0">
+<![CDATA[
+for.inc169:0 %x_load = load i10 %x
+
+]]></Node>
+<StgValue><ssdm name="x_load"/></StgValue>
+</operation>
+
+<operation id="21" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="21" bw="10" op_0_bw="10" op_1_bw="0">
+<![CDATA[
+for.inc169:1 %y_load = load i10 %y
+
+]]></Node>
+<StgValue><ssdm name="y_load"/></StgValue>
+</operation>
+
+<operation id="22" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -260,60 +289,12 @@ for.inc169:2 %gmem1_addr = getelementptr i8 %gmem1, i64 %image_out_read
 <StgValue><ssdm name="gmem1_addr"/></StgValue>
 </operation>
 
-<operation id="23" st_id="1" stage="1" lat="1">
-<core>NULL</core>
+<operation id="23" st_id="2" stage="1" lat="1">
+<core>Adder</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
 <or_exp><and_exp><literal name="icmp_ln79" val="0"/>
 </and_exp></or_exp>
-</condition>
-
-<Node id="39" bw="0" op_0_bw="19" op_1_bw="19" op_2_bw="0" op_3_bw="0">
-<![CDATA[
-for.inc169:19 %store_ln79 = store i19 %add_ln79_1, i19 %indvar_flatten13
-
-]]></Node>
-<StgValue><ssdm name="store_ln79"/></StgValue>
-</operation>
-</state>
-
-<state id="2" st_id="3">
-
-<operation id="24" st_id="2" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="20" bw="10" op_0_bw="10" op_1_bw="0">
-<![CDATA[
-for.inc169:0 %x_load = load i10 %x
-
-]]></Node>
-<StgValue><ssdm name="x_load"/></StgValue>
-</operation>
-
-<operation id="25" st_id="2" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="21" bw="10" op_0_bw="10" op_1_bw="0">
-<![CDATA[
-for.inc169:1 %y_load = load i10 %y
-
-]]></Node>
-<StgValue><ssdm name="y_load"/></StgValue>
-</operation>
-
-<operation id="26" st_id="2" stage="1" lat="1">
-<core>Adder</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
 </condition>
 
 <Node id="23" bw="10" op_0_bw="10" op_1_bw="10">
@@ -324,11 +305,12 @@ for.inc169:3 %add_ln79 = add i10 %y_load, i10 1
 <StgValue><ssdm name="add_ln79"/></StgValue>
 </operation>
 
-<operation id="27" st_id="2" stage="1" lat="1">
+<operation id="24" st_id="2" stage="1" lat="1">
 <core>Cmp</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="26" bw="1" op_0_bw="10" op_1_bw="10">
@@ -339,11 +321,12 @@ for.inc169:6 %icmp_ln80 = icmp_eq  i10 %x_load, i10 512
 <StgValue><ssdm name="icmp_ln80"/></StgValue>
 </operation>
 
-<operation id="28" st_id="2" stage="1" lat="1">
+<operation id="25" st_id="2" stage="1" lat="1">
 <core>Sel</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="27" bw="10" op_0_bw="1" op_1_bw="10" op_2_bw="10">
@@ -354,11 +337,12 @@ for.inc169:7 %select_ln79 = select i1 %icmp_ln80, i10 0, i10 %x_load
 <StgValue><ssdm name="select_ln79"/></StgValue>
 </operation>
 
-<operation id="29" st_id="2" stage="1" lat="1">
+<operation id="26" st_id="2" stage="1" lat="1">
 <core>Sel</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="28" bw="10" op_0_bw="1" op_1_bw="10" op_2_bw="10">
@@ -369,11 +353,12 @@ for.inc169:8 %select_ln79_1 = select i1 %icmp_ln80, i10 %add_ln79, i10 %y_load
 <StgValue><ssdm name="select_ln79_1"/></StgValue>
 </operation>
 
-<operation id="30" st_id="2" stage="1" lat="1">
+<operation id="27" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="29" bw="9" op_0_bw="10">
@@ -384,11 +369,12 @@ for.inc169:9 %trunc_ln84 = trunc i10 %select_ln79_1
 <StgValue><ssdm name="trunc_ln84"/></StgValue>
 </operation>
 
-<operation id="31" st_id="2" stage="1" lat="1">
+<operation id="28" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="30" bw="18" op_0_bw="18" op_1_bw="9" op_2_bw="9">
@@ -399,11 +385,12 @@ for.inc169:10 %tmp_s = bitconcatenate i18 @_ssdm_op_BitConcatenate.i18.i9.i9, i9
 <StgValue><ssdm name="tmp_s"/></StgValue>
 </operation>
 
-<operation id="32" st_id="2" stage="1" lat="1">
+<operation id="29" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="31" bw="18" op_0_bw="10">
@@ -414,11 +401,12 @@ for.inc169:11 %zext_ln84 = zext i10 %select_ln79
 <StgValue><ssdm name="zext_ln84"/></StgValue>
 </operation>
 
-<operation id="33" st_id="2" stage="1" lat="1">
+<operation id="30" st_id="2" stage="1" lat="1">
 <core>Adder</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="32" bw="18" op_0_bw="18" op_1_bw="18">
@@ -429,11 +417,60 @@ for.inc169:12 %add_ln84 = add i18 %tmp_s, i18 %zext_ln84
 <StgValue><ssdm name="add_ln84"/></StgValue>
 </operation>
 
+<operation id="31" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="33" bw="64" op_0_bw="18">
+<![CDATA[
+for.inc169:13 %zext_ln84_1 = zext i18 %add_ln84
+
+]]></Node>
+<StgValue><ssdm name="zext_ln84_1"/></StgValue>
+</operation>
+
+<operation id="32" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="34" bw="18" op_0_bw="8" op_1_bw="64" op_2_bw="64">
+<![CDATA[
+for.inc169:14 %local_out_addr = getelementptr i8 %local_out, i64 0, i64 %zext_ln84_1
+
+]]></Node>
+<StgValue><ssdm name="local_out_addr"/></StgValue>
+</operation>
+
+<operation id="33" st_id="2" stage="2" lat="2">
+<core>RAM</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="36" bw="8" op_0_bw="18">
+<![CDATA[
+for.inc169:16 %local_out_load = load i18 %local_out_addr
+
+]]></Node>
+<StgValue><ssdm name="local_out_load"/></StgValue>
+</operation>
+
 <operation id="34" st_id="2" stage="1" lat="1">
 <core>Adder</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="38" bw="10" op_0_bw="10" op_1_bw="10">
@@ -448,7 +485,24 @@ for.inc169:18 %add_ln80 = add i10 %select_ln79, i10 1
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
+</condition>
+
+<Node id="39" bw="0" op_0_bw="19" op_1_bw="19" op_2_bw="0" op_3_bw="0">
+<![CDATA[
+for.inc169:19 %store_ln79 = store i19 %add_ln79_1, i19 %indvar_flatten13
+
+]]></Node>
+<StgValue><ssdm name="store_ln79"/></StgValue>
+</operation>
+
+<operation id="36" st_id="2" stage="1" lat="1">
+<core>NULL</core>
+<MemPortIdVec></MemPortIdVec>
+<condition id="-1">
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="40" bw="0" op_0_bw="10" op_1_bw="10" op_2_bw="0" op_3_bw="0">
@@ -459,11 +513,12 @@ for.inc169:20 %store_ln79 = store i10 %select_ln79_1, i10 %y
 <StgValue><ssdm name="store_ln79"/></StgValue>
 </operation>
 
-<operation id="36" st_id="2" stage="1" lat="1">
+<operation id="37" st_id="2" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
+<or_exp><and_exp><literal name="icmp_ln79" val="0"/>
+</and_exp></or_exp>
 </condition>
 
 <Node id="41" bw="0" op_0_bw="10" op_1_bw="10" op_2_bw="0" op_3_bw="0">
@@ -475,57 +530,9 @@ for.inc169:21 %store_ln80 = store i10 %add_ln80, i10 %x
 </operation>
 </state>
 
-<state id="3" st_id="4">
+<state id="3" st_id="3">
 
-<operation id="37" st_id="3" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="33" bw="64" op_0_bw="18">
-<![CDATA[
-for.inc169:13 %zext_ln84_1 = zext i18 %add_ln84
-
-]]></Node>
-<StgValue><ssdm name="zext_ln84_1"/></StgValue>
-</operation>
-
-<operation id="38" st_id="3" stage="1" lat="1">
-<core>NULL</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="34" bw="18" op_0_bw="8" op_1_bw="64" op_2_bw="64">
-<![CDATA[
-for.inc169:14 %local_out_addr = getelementptr i8 %local_out, i64 0, i64 %zext_ln84_1
-
-]]></Node>
-<StgValue><ssdm name="local_out_addr"/></StgValue>
-</operation>
-
-<operation id="39" st_id="3" stage="2" lat="2">
-<core>RAM</core>
-<MemPortIdVec></MemPortIdVec>
-<condition id="-1">
-<or_exp><and_exp></and_exp></or_exp>
-</condition>
-
-<Node id="36" bw="8" op_0_bw="18">
-<![CDATA[
-for.inc169:16 %local_out_load = load i18 %local_out_addr
-
-]]></Node>
-<StgValue><ssdm name="local_out_load"/></StgValue>
-</operation>
-</state>
-
-<state id="4" st_id="5">
-
-<operation id="40" st_id="4" stage="1" lat="2">
+<operation id="38" st_id="3" stage="1" lat="2">
 <core>RAM</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -540,7 +547,7 @@ for.inc169:16 %local_out_load = load i18 %local_out_addr
 <StgValue><ssdm name="local_out_load"/></StgValue>
 </operation>
 
-<operation id="46" st_id="4" stage="1" lat="1">
+<operation id="44" st_id="3" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -557,9 +564,9 @@ for.end171.exitStub:0 %ret_ln0 = ret
 </operation>
 </state>
 
-<state id="5" st_id="6">
+<state id="4" st_id="4">
 
-<operation id="41" st_id="5" stage="1" lat="1">
+<operation id="39" st_id="4" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -574,7 +581,7 @@ for.inc169:4 %specloopname_ln0 = specloopname void @_ssdm_op_SpecLoopName, void 
 <StgValue><ssdm name="specloopname_ln0"/></StgValue>
 </operation>
 
-<operation id="42" st_id="5" stage="1" lat="1">
+<operation id="40" st_id="4" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -589,7 +596,7 @@ for.inc169:5 %speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopT
 <StgValue><ssdm name="speclooptripcount_ln0"/></StgValue>
 </operation>
 
-<operation id="43" st_id="5" stage="1" lat="1">
+<operation id="41" st_id="4" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -604,7 +611,7 @@ for.inc169:15 %specpipeline_ln82 = specpipeline void @_ssdm_op_SpecPipeline, i32
 <StgValue><ssdm name="specpipeline_ln82"/></StgValue>
 </operation>
 
-<operation id="44" st_id="5" stage="1" lat="1">
+<operation id="42" st_id="4" stage="1" lat="1">
 <core>m_axi</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">
@@ -619,7 +626,7 @@ for.inc169:17 %write_ln84 = write void @_ssdm_op_Write.m_axi.p1i8, i8 %gmem1_add
 <StgValue><ssdm name="write_ln84"/></StgValue>
 </operation>
 
-<operation id="45" st_id="5" stage="1" lat="1">
+<operation id="43" st_id="4" stage="1" lat="1">
 <core>NULL</core>
 <MemPortIdVec></MemPortIdVec>
 <condition id="-1">

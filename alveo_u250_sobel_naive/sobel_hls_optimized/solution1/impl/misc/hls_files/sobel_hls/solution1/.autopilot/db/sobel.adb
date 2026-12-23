@@ -260,7 +260,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item class_id="11" tracking_level="0" version="0">
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second class_id="12" tracking_level="0" version="0">
                     <count>1</count>
                     <item_version>0</item_version>
@@ -316,7 +316,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -372,7 +372,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -428,7 +428,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -484,7 +484,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -540,7 +540,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -596,7 +596,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -652,7 +652,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -708,7 +708,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -764,7 +764,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -820,7 +820,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -877,7 +877,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -916,7 +916,7 @@
           <m_isOnCriticalPath>0</m_isOnCriticalPath>
           <m_isLCDNode>0</m_isLCDNode>
           <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>2.43</m_delay>
+          <m_delay>7.30</m_delay>
           <m_topoIndex>14</m_topoIndex>
           <m_clusterGroupNumber>-1</m_clusterGroupNumber>
         </item>
@@ -1043,7 +1043,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -1100,7 +1100,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -1139,7 +1139,7 @@
           <m_isOnCriticalPath>0</m_isOnCriticalPath>
           <m_isLCDNode>0</m_isLCDNode>
           <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>2.43</m_delay>
+          <m_delay>7.30</m_delay>
           <m_topoIndex>18</m_topoIndex>
           <m_clusterGroupNumber>-1</m_clusterGroupNumber>
         </item>
@@ -1206,7 +1206,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -1245,7 +1245,7 @@
           <m_isOnCriticalPath>0</m_isOnCriticalPath>
           <m_isLCDNode>0</m_isLCDNode>
           <m_isStartOfPath>0</m_isStartOfPath>
-          <m_delay>2.43</m_delay>
+          <m_delay>7.30</m_delay>
           <m_topoIndex>20</m_topoIndex>
           <m_clusterGroupNumber>-1</m_clusterGroupNumber>
         </item>
@@ -1264,7 +1264,7 @@
                 <count>1</count>
                 <item_version>0</item_version>
                 <item>
-                  <first>/home/ddening1/sobel_naive/sobel_optimized</first>
+                  <first>/home/ddening1/alveo_u250_sobel_naive/run/sobel_optimized</first>
                   <second>
                     <count>1</count>
                     <item_version>0</item_version>
@@ -1930,8 +1930,8 @@
         <mDepth>-1</mDepth>
         <mMinTripCount>-1</mMinTripCount>
         <mMaxTripCount>-1</mMaxTripCount>
-        <mMinLatency>786493</mMinLatency>
-        <mMaxLatency>786493</mMaxLatency>
+        <mMinLatency>786485</mMinLatency>
+        <mMaxLatency>786485</mMaxLatency>
         <mIsDfPipe>0</mIsDfPipe>
         <mDfPipe class_id="-1"/>
       </item>
@@ -2725,11 +2725,11 @@
             </item>
             <item>
               <first>FF</first>
-              <second>827</second>
+              <second>736</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>656</second>
+              <second>622</second>
             </item>
           </second>
         </item>
@@ -2744,11 +2744,11 @@
             </item>
             <item>
               <first>FF</first>
-              <second>2630</second>
+              <second>1342</second>
             </item>
             <item>
               <first>LUT</first>
-              <second>2724</second>
+              <second>2260</second>
             </item>
           </second>
         </item>
@@ -2759,7 +2759,7 @@
             <item_version>0</item_version>
             <item>
               <first>FF</first>
-              <second>74</second>
+              <second>53</second>
             </item>
             <item>
               <first>LUT</first>

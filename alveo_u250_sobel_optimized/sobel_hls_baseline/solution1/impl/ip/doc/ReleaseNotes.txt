@@ -3,4 +3,4 @@ Family       : virtexuplus
 Device       : xcu250
 Package      : -figd2104
 Speed Grade  : -2L-e
-Clock Period : 3.33
+Clock Period : 10

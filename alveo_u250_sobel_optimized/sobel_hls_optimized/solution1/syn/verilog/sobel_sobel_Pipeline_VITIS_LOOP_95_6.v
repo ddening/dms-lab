@@ -220,7 +220,7 @@ sobel_mul_9ns_11ns_19_1_1 #(
     .din0_WIDTH( 9 ),
     .din1_WIDTH( 11 ),
     .dout_WIDTH( 19 ))
-mul_9ns_11ns_19_1_1_U62(
+mul_9ns_11ns_19_1_1_U46(
     .din0(mul_ln95_fu_166_p0),
     .din1(mul_ln95_fu_166_p1),
     .dout(mul_ln95_fu_166_p2)

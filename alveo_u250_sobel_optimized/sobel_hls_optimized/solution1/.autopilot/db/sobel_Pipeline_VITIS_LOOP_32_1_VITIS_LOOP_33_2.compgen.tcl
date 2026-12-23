@@ -1,14 +1,14 @@
 # This script segment is generated automatically by AutoPilot
 
-set name sobel_urem_10ns_3ns_2_14_1
-if {${::AESL::PGuard_rtl_comp_handler}} {
-	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {urem} IMPL {auto} LATENCY 13 ALLOW_PRAGMA 1
-}
-
-
 set name sobel_mul_10ns_12ns_21_1_1
 if {${::AESL::PGuard_rtl_comp_handler}} {
 	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {mul} IMPL {auto} LATENCY 0 ALLOW_PRAGMA 1
+}
+
+
+set name sobel_urem_10ns_3ns_2_14_1
+if {${::AESL::PGuard_rtl_comp_handler}} {
+	::AP::rtl_comp_handler $name BINDTYPE {op} TYPE {urem} IMPL {auto} LATENCY 13 ALLOW_PRAGMA 1
 }
 
 

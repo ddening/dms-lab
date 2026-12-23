@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'sobel_Pipeline_VITIS_LOOP_108_7'
 ================================================================
-* Date:           Thu Dec 17 22:52:17 2026
+* Date:           Wed Dec 23 12:10:46 2026
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        sobel_hls
@@ -17,11 +17,11 @@
 ================================================================
 + Timing: 
     * Summary: 
-    +--------+---------+----------+------------+
-    |  Clock |  Target | Estimated| Uncertainty|
-    +--------+---------+----------+------------+
-    |ap_clk  |  3.33 ns|  2.431 ns|     0.90 ns|
-    +--------+---------+----------+------------+
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
 
 + Latency: 
     * Summary: 
@@ -29,7 +29,7 @@
     |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
     |   min   |   max   |    min   |    max   | min | max |                      Type                      |
     +---------+---------+----------+----------+-----+-----+------------------------------------------------+
-    |      514|      514|  1.712 us|  1.712 us|  513|  513|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    |      514|      514|  5.140 us|  5.140 us|  513|  513|  loop auto-rewind stp (delay=0 clock cycles(s))|
     +---------+---------+----------+----------+-----+-----+------------------------------------------------+
 
     + Detail: 
@@ -241,11 +241,11 @@ ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%gmem1_addr = getelementptr i8 %gme
 ST_1 : Operation 16 [1/1] (0.38ns)   --->   "%store_ln108 = store i10 %add_ln108_1, i10 %x_2" [sobel.cpp:108]   --->   Operation 16 'store' 'store_ln108' <Predicate = (!icmp_ln108)> <Delay = 0.38>
 ST_1 : Operation 22 [1/1] (0.38ns)   --->   "%ret_ln0 = ret"   --->   Operation 22 'ret' 'ret_ln0' <Predicate = (icmp_ln108)> <Delay = 0.38>
 
-State 2 <SV = 1> <Delay = 2.43>
+State 2 <SV = 1> <Delay = 7.30>
 ST_2 : Operation 17 [1/1] (0.00ns)   --->   "%specpipeline_ln111 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_1" [sobel.cpp:111]   --->   Operation 17 'specpipeline' 'specpipeline_ln111' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 18 [1/1] (0.00ns)   --->   "%speclooptripcount_ln108 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 512, i64 512, i64 512" [sobel.cpp:108]   --->   Operation 18 'speclooptripcount' 'speclooptripcount_ln108' <Predicate = true> <Delay = 0.00>
 ST_2 : Operation 19 [1/1] (0.00ns)   --->   "%specloopname_ln108 = specloopname void @_ssdm_op_SpecLoopName, void @empty_8" [sobel.cpp:108]   --->   Operation 19 'specloopname' 'specloopname_ln108' <Predicate = true> <Delay = 0.00>
-ST_2 : Operation 20 [1/1] (2.43ns)   --->   "%write_ln114 = write void @_ssdm_op_Write.m_axi.p1i8, i64 %gmem1_addr, i8 0, i1 1" [sobel.cpp:114]   --->   Operation 20 'write' 'write_ln114' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 5> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_2 : Operation 20 [1/1] (7.30ns)   --->   "%write_ln114 = write void @_ssdm_op_Write.m_axi.p1i8, i64 %gmem1_addr, i8 0, i1 1" [sobel.cpp:114]   --->   Operation 20 'write' 'write_ln114' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 5> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 ST_2 : Operation 21 [1/1] (0.00ns)   --->   "%br_ln108 = br void %for.inc170" [sobel.cpp:108]   --->   Operation 21 'br' 'br_ln108' <Predicate = true> <Delay = 0.00>
 
 

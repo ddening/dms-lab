@@ -1492,7 +1492,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>746e2e84</spirit:value>
+            <spirit:value>078342c2</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1508,7 +1508,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>51e3698f</spirit:value>
+            <spirit:value>b20b0a18</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1524,7 +1524,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>42600e19</spirit:value>
+            <spirit:value>34726cae</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1540,7 +1540,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>viewChecksum</spirit:name>
-            <spirit:value>128f533e</spirit:value>
+            <spirit:value>4cbc5193</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -3738,6 +3738,14 @@
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/verilog/sobel_sobel_Outline_VITIS_LOOP_32_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/sobel_sobel_Outline_VITIS_LOOP_44_3.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/verilog/sobel_sobel_Pipeline_4.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
@@ -3822,6 +3830,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/verilog/sobel_mul_64ns_66ns_129_5_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/sobel_sobel_Outline_VITIS_LOOP_32_1.v</spirit:name>
+        <spirit:fileType>verilogSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/verilog/sobel_sobel_Outline_VITIS_LOOP_44_3.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -3920,6 +3938,14 @@
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
       <spirit:file>
+        <spirit:name>hdl/vhdl/sobel_sobel_Outline_VITIS_LOOP_32_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/sobel_sobel_Outline_VITIS_LOOP_44_3.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+      </spirit:file>
+      <spirit:file>
         <spirit:name>hdl/vhdl/sobel_sobel_Pipeline_4.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
       </spirit:file>
@@ -4005,6 +4031,16 @@
       </spirit:file>
       <spirit:file>
         <spirit:name>hdl/vhdl/sobel_mul_64ns_66ns_129_5_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/sobel_sobel_Outline_VITIS_LOOP_32_1.vhd</spirit:name>
+        <spirit:fileType>vhdlSource</spirit:fileType>
+        <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
+      </spirit:file>
+      <spirit:file>
+        <spirit:name>hdl/vhdl/sobel_sobel_Outline_VITIS_LOOP_44_3.vhd</spirit:name>
         <spirit:fileType>vhdlSource</spirit:fileType>
         <spirit:userFileType>USED_IN_ipstatic</spirit:userFileType>
       </spirit:file>
@@ -4360,7 +4396,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>clk_period</spirit:name>
-      <spirit:value spirit:id="PARAM_VALUE.clk_period" spirit:order="25">3.33</spirit:value>
+      <spirit:value spirit:id="PARAM_VALUE.clk_period" spirit:order="25">10</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>machine</spirit:name>
@@ -4372,11 +4408,11 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>latency</spirit:name>
-      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="28">273412</spirit:value>
+      <spirit:value spirit:id="PARAM_VALUE.latency" spirit:order="28">2358303</spirit:value>
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>II</spirit:name>
-      <spirit:value spirit:id="PARAM_VALUE.II" spirit:order="29">273413 ~ 1063913</spirit:value>
+      <spirit:value spirit:id="PARAM_VALUE.II" spirit:order="29">2358304 ~ 4709404</spirit:value>
     </spirit:parameter>
   </spirit:parameters>
   <spirit:vendorExtensions>
@@ -4389,8 +4425,8 @@
       </xilinx:taxonomies>
       <xilinx:displayName>Sobel</xilinx:displayName>
       <xilinx:definitionSource>HLS</xilinx:definitionSource>
-      <xilinx:coreRevision>2114921570</xilinx:coreRevision>
-      <xilinx:coreCreationDateTime>2026-12-17T21:50:52Z</xilinx:coreCreationDateTime>
+      <xilinx:coreRevision>2114929570</xilinx:coreRevision>
+      <xilinx:coreCreationDateTime>2026-12-23T11:10:59Z</xilinx:coreCreationDateTime>
       <xilinx:sdxKernelAttributes>
         <xilinx:sdx_kernel>true</xilinx:sdx_kernel>
         <xilinx:sdx_kernel_type>hls</xilinx:sdx_kernel_type>
@@ -4401,10 +4437,10 @@
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="c3ea8e64"/>
       <xilinx:checksum xilinx:scope="addressSpaces" xilinx:value="9a83c657"/>
       <xilinx:checksum xilinx:scope="memoryMaps" xilinx:value="041a4b11"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="81d14ad6"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="1c449534"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="213a480b"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="b133635b"/>
-      <xilinx:checksum xilinx:scope="parameters" xilinx:value="eee95458"/>
+      <xilinx:checksum xilinx:scope="parameters" xilinx:value="1124c1bc"/>
     </xilinx:packagingInfo>
   </spirit:vendorExtensions>
 </spirit:component>

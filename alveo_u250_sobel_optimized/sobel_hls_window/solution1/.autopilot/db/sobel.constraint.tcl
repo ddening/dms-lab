@@ -2,8 +2,8 @@ set clock_constraint { \
     name clk \
     module sobel \
     port ap_clk \
-    period 3.33 \
-    uncertainty 0.8991 \
+    period 10 \
+    uncertainty 2.7 \
 }
 
 set all_path {}

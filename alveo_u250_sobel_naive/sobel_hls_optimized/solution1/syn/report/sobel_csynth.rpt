@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'sobel'
 ================================================================
-* Date:           Thu Dec 17 15:00:11 2026
+* Date:           Wed Dec 23 12:09:44 2026
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        sobel_hls
@@ -17,11 +17,11 @@
 ================================================================
 + Timing: 
     * Summary: 
-    +--------+---------+----------+------------+
-    |  Clock |  Target | Estimated| Uncertainty|
-    +--------+---------+----------+------------+
-    |ap_clk  |  3.33 ns|  2.431 ns|     0.90 ns|
-    +--------+---------+----------+------------+
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
 
 + Latency: 
     * Summary: 
@@ -29,7 +29,7 @@
     |  Latency (cycles) |  Latency (absolute) |     Interval    | Pipeline|
     |   min   |   max   |    min   |    max   |   min  |   max  |   Type  |
     +---------+---------+----------+----------+--------+--------+---------+
-    |   786493|   786493|  2.619 ms|  2.619 ms|  786494|  786494|       no|
+    |   786485|   786485|  7.865 ms|  7.865 ms|  786486|  786486|       no|
     +---------+---------+----------+----------+--------+--------+---------+
 
     + Detail: 
@@ -38,9 +38,9 @@
         |                                                           |                                                |  Latency (cycles) |  Latency (absolute) |     Interval    |                    Pipeline                    |
         |                          Instance                         |                     Module                     |   min   |   max   |    min   |    max   |   min  |   max  |                      Type                      |
         +-----------------------------------------------------------+------------------------------------------------+---------+---------+----------+----------+--------+--------+------------------------------------------------+
-        |grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139  |sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2  |   262160|   262160|  0.873 ms|  0.873 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
-        |grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155  |sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4  |   262165|   262165|  0.873 ms|  0.873 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
-        |grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169  |sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6  |   262149|   262149|  0.873 ms|  0.873 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139  |sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2  |   262158|   262158|  2.622 ms|  2.622 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155  |sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4  |   262161|   262161|  2.622 ms|  2.622 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        |grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169  |sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6  |   262147|   262147|  2.621 ms|  2.621 ms|  262145|  262145|  loop auto-rewind stp (delay=0 clock cycles(s))|
         +-----------------------------------------------------------+------------------------------------------------+---------+---------+----------+----------+--------+--------+------------------------------------------------+
 
         * Loop: 
@@ -58,12 +58,12 @@
 |DSP                  |        -|      -|        -|        -|     -|
 |Expression           |        -|      -|        -|        -|     -|
 |FIFO                 |        -|      -|        -|        -|     -|
-|Instance             |        2|     40|     4936|     5403|     0|
+|Instance             |        2|     40|     3536|     4905|     0|
 |Memory               |       40|      -|        0|        0|     0|
 |Multiplexer          |        -|      -|        0|      615|     -|
 |Register             |        -|      -|      151|        -|     -|
 +---------------------+---------+-------+---------+---------+------+
-|Total                |       42|     40|     5087|     6018|     0|
+|Total                |       42|     40|     3687|     5520|     0|
 +---------------------+---------+-------+---------+---------+------+
 |Available SLR        |     1344|   3072|   864000|   432000|   320|
 +---------------------+---------+-------+---------+---------+------+
@@ -82,11 +82,11 @@
     |control_s_axi_U                                            |control_s_axi                                   |        0|   0|   176|   296|    0|
     |gmem0_m_axi_U                                              |gmem0_m_axi                                     |        1|   0|   640|   770|    0|
     |gmem1_m_axi_U                                              |gmem1_m_axi                                     |        1|   0|   589|   740|    0|
-    |grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139  |sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2  |        0|   3|   827|   656|    0|
-    |grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155  |sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4  |        0|  37|  2630|  2724|    0|
-    |grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169  |sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6  |        0|   0|    74|   217|    0|
+    |grp_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2_fu_139  |sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2  |        0|   3|   736|   622|    0|
+    |grp_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4_fu_155  |sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4  |        0|  37|  1342|  2260|    0|
+    |grp_sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6_fu_169  |sobel_Pipeline_VITIS_LOOP_79_5_VITIS_LOOP_80_6  |        0|   0|    53|   217|    0|
     +-----------------------------------------------------------+------------------------------------------------+---------+----+------+------+-----+
-    |Total                                                      |                                                |        2|  40|  4936|  5403|    0|
+    |Total                                                      |                                                |        2|  40|  3536|  4905|    0|
     +-----------------------------------------------------------+------------------------------------------------+---------+----+------+------+-----+
 
     * DSP: 

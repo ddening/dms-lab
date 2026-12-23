@@ -1,5 +1,7 @@
 <pragmas>
-<pragma file="/data/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="ssdm_int<8, false>::ssdm_int(unsigned char)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::ap_int_base(unsigned char)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<8>::ap_uint(unsigned char)" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::operator unsigned long long() const" off="0" region="0" recursive="0"/>
 <pragma file="sobel.cpp" line="82" pragmaType="pipeline" parentfunction="sobel" off="0" ii="1" rewind="0" style=""/>
 <pragma file="sobel.cpp" line="45" pragmaType="pipeline" parentfunction="sobel" off="0" ii="1" rewind="0" style=""/>
 <pragma file="sobel.cpp" line="35" pragmaType="pipeline" parentfunction="sobel" off="0" ii="1" rewind="0" style=""/>
@@ -11,8 +13,6 @@
 <pragma file="sobel.cpp" line="23" pragmaType="bind_storage" parentfunction="sobel" op="666" impl="18" latency="-1" variable="local_in"/>
 <pragma file="sobel.cpp" line="27" pragmaType="array_partition" parentfunction="sobel" dim="1" factor="3" mode="cyclic" dynamic="0" variable="local_in"/>
 <pragma file="sobel.cpp" line="28" pragmaType="array_partition" parentfunction="sobel" dim="2" factor="3" mode="cyclic" dynamic="0" variable="local_in"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::ap_int_base(unsigned char)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_uint<8>::ap_uint(unsigned char)" off="0" region="0" recursive="0"/>
-<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, false>::operator unsigned long long() const" off="0" region="0" recursive="0"/>
+<pragma file="/data/Xilinx/Vitis/2024.2/common/technology/autopilot/etc/ap_common.h" line="523" pragmaType="inline" parentfunction="ssdm_int<8, false>::ssdm_int(unsigned char)" off="0" region="0" recursive="0"/>
 <pragma file="" line="0" pragmaType="inline" parentfunction="checkOverflowBaseC" off="0" region="0" recursive="0"/>
 </pragmas>

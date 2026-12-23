@@ -3,7 +3,7 @@
 ================================================================
 == Vitis HLS Report for 'sobel_Pipeline_VITIS_LOOP_95_6'
 ================================================================
-* Date:           Thu Dec 17 22:52:16 2026
+* Date:           Wed Dec 23 12:10:46 2026
 
 * Version:        2024.2 (Build 5238294 on Nov  8 2024)
 * Project:        sobel_hls
@@ -17,11 +17,11 @@
 ================================================================
 + Timing: 
     * Summary: 
-    +--------+---------+----------+------------+
-    |  Clock |  Target | Estimated| Uncertainty|
-    +--------+---------+----------+------------+
-    |ap_clk  |  3.33 ns|  2.431 ns|     0.90 ns|
-    +--------+---------+----------+------------+
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
 
 + Latency: 
     * Summary: 
@@ -29,7 +29,7 @@
     |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
     |   min   |   max   |    min   |    max   | min | max |                      Type                      |
     +---------+---------+----------+----------+-----+-----+------------------------------------------------+
-    |      515|      515|  1.715 us|  1.715 us|  513|  513|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    |      515|      515|  5.150 us|  5.150 us|  513|  513|  loop auto-rewind stp (delay=0 clock cycles(s))|
     +---------+---------+----------+----------+-----+-----+------------------------------------------------+
 
     + Detail: 
@@ -113,8 +113,8 @@ ST_1 : Operation 29 [1/1] (0.38ns)   --->   "%store_ln95 = store i10 %add_ln95, 
 ST_1 : Operation 30 [1/1] (0.38ns)   --->   "%store_ln95 = store i10 %select_ln95, i10 %phi_urem25" [sobel.cpp:95]   --->   Operation 30 'store' 'store_ln95' <Predicate = (!icmp_ln95)> <Delay = 0.38>
 ST_1 : Operation 31 [1/1] (0.00ns)   --->   "%br_ln95 = br void %for.inc154" [sobel.cpp:95]   --->   Operation 31 'br' 'br_ln95' <Predicate = (!icmp_ln95)> <Delay = 0.00>
 
-State 2 <SV = 1> <Delay = 2.43>
-ST_2 : Operation 32 [1/1] (2.43ns)   --->   "%gmem0_addr_read = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [sobel.cpp:102]   --->   Operation 32 'read' 'gmem0_addr_read' <Predicate = true> <Delay = 2.43> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+State 2 <SV = 1> <Delay = 7.30>
+ST_2 : Operation 32 [1/1] (7.30ns)   --->   "%gmem0_addr_read = read i8 @_ssdm_op_Read.m_axi.p1i8, i8 %gmem0_addr" [sobel.cpp:102]   --->   Operation 32 'read' 'gmem0_addr_read' <Predicate = true> <Delay = 7.30> <CoreInst = "m_axi">   --->   Core 119 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
 ST_2 : Operation 46 [1/1] (0.38ns)   --->   "%ret_ln0 = ret"   --->   Operation 46 'ret' 'ret_ln0' <Predicate = (icmp_ln95)> <Delay = 0.38>
 
 State 3 <SV = 2> <Delay = 0.62>

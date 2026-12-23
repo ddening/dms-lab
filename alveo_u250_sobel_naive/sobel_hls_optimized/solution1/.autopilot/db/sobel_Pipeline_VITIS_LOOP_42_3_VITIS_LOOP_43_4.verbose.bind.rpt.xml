@@ -1,7 +1,7 @@
 <profile>
 
 <section name = "Vitis HLS Report for 'sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4'" level="0">
-<item name = "Date">Thu Dec 17 15:00:11 2026
+<item name = "Date">Wed Dec 23 12:09:43 2026
 </item>
 <item name = "Version">2024.2 (Build 5238294 on Nov  8 2024)</item>
 <item name = "Project">sobel_hls</item>
@@ -15,7 +15,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="4">Clock, Target, Estimated, Uncertainty</keys>
-<column name="ap_clk">3.33 ns, 2.279 ns, 0.90 ns</column>
+<column name="ap_clk">10.00 ns, 7.269 ns, 2.70 ns</column>
 </table>
 </item>
 </section>
@@ -24,7 +24,7 @@
 <section name = "" level="1">
 <item name = "Summary"><table name="" hasTotal="0">
 <keys size="8">, min, max, min, max, min, max, Type</keys>
-<column name="">262165, 262165, 0.873 ms, 0.873 ms, 262145, 262145, loop auto-rewind stp (delay=0 clock cycles(s))</column>
+<column name="">262161, 262161, 2.622 ms, 2.622 ms, 262145, 262145, loop auto-rewind stp (delay=0 clock cycles(s))</column>
 </table>
 </item>
 <item name = "Detail">
@@ -35,7 +35,7 @@
 </item>
 <item name = "Loop"><table name="" hasTotal="0">
 <keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
-<column name="- VITIS_LOOP_42_3_VITIS_LOOP_43_4">262163, 262163, 21, 1, 1, 262144, yes</column>
+<column name="- VITIS_LOOP_42_3_VITIS_LOOP_43_4">262159, 262159, 17, 1, 1, 262144, yes</column>
 </table>
 </item>
 </section>

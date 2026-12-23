@@ -1,15 +1,15 @@
 set SynModuleInfo {
   {SRCNAME sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2 MODELNAME sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2 RTLNAME sobel_sobel_Pipeline_VITIS_LOOP_32_1_VITIS_LOOP_33_2
     SUBMODULES {
-      {MODELNAME sobel_urem_10ns_3ns_2_14_1 RTLNAME sobel_urem_10ns_3ns_2_14_1 BINDTYPE op TYPE urem IMPL auto LATENCY 13 ALLOW_PRAGMA 1}
       {MODELNAME sobel_mul_10ns_12ns_21_1_1 RTLNAME sobel_mul_10ns_12ns_21_1_1 BINDTYPE op TYPE mul IMPL auto LATENCY 0 ALLOW_PRAGMA 1}
+      {MODELNAME sobel_urem_10ns_3ns_2_14_1 RTLNAME sobel_urem_10ns_3ns_2_14_1 BINDTYPE op TYPE urem IMPL auto LATENCY 13 ALLOW_PRAGMA 1}
       {MODELNAME sobel_mac_muladd_9ns_8ns_9ns_15_4_1 RTLNAME sobel_mac_muladd_9ns_8ns_9ns_15_4_1 BINDTYPE op TYPE all IMPL dsp_slice LATENCY 3}
       {MODELNAME sobel_flow_control_loop_pipe_sequential_init RTLNAME sobel_flow_control_loop_pipe_sequential_init BINDTYPE interface TYPE internal_upc_flow_control INSTNAME sobel_flow_control_loop_pipe_sequential_init_U}
     }
   }
   {SRCNAME sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4 MODELNAME sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4 RTLNAME sobel_sobel_Pipeline_VITIS_LOOP_42_3_VITIS_LOOP_43_4
     SUBMODULES {
-      {MODELNAME sobel_mul_64ns_66ns_129_5_1 RTLNAME sobel_mul_64ns_66ns_129_5_1 BINDTYPE op TYPE mul IMPL auto LATENCY 4 ALLOW_PRAGMA 1}
+      {MODELNAME sobel_mul_64ns_66ns_129_1_1 RTLNAME sobel_mul_64ns_66ns_129_1_1 BINDTYPE op TYPE mul IMPL auto LATENCY 0 ALLOW_PRAGMA 1}
       {MODELNAME sobel_sparsemux_7_2_8_1_1 RTLNAME sobel_sparsemux_7_2_8_1_1 BINDTYPE op TYPE sparsemux IMPL onehotencoding_realdef}
       {MODELNAME sobel_mul_9ns_9ns_15_1_1 RTLNAME sobel_mul_9ns_9ns_15_1_1 BINDTYPE op TYPE mul IMPL auto LATENCY 0 ALLOW_PRAGMA 1}
       {MODELNAME sobel_mul_15s_9ns_15_1_1 RTLNAME sobel_mul_15s_9ns_15_1_1 BINDTYPE op TYPE mul IMPL auto LATENCY 0 ALLOW_PRAGMA 1}
