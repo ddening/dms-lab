@@ -56,10 +56,13 @@ It processes data with fewer cycles and fewer BRAM resources than the naive desi
         Naive, default\textsuperscript{*} & 1024 & 0 & 694 & 1461 & - \\
         Naive & 256 & 0 & 394 & 952 & 47.184 \\
         Naive, pragmas  & 272 & 21 & 1572 & 2763 & 72.129 \\
+        LB1, pragmas  & 15 & 11 & 2056 & 3134 & 5.604 \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
+\noindent\textit{Legend:} LB1 denotes the initial line-buffer implementation.
+The suffix \emph{pragmas} indicates that HLS pragma optimization was applied.
 \noindent\textsuperscript{*}\,Default Vitis settings:
 in \emph{Solution settings} $>$ \emph{General} $>$ \texttt{config\_compile},
 \texttt{pipeline\_loops} is set to 64.
@@ -73,9 +76,9 @@ The other PYNQ results set \texttt{pipeline\_loops} to 0. Due to the BRAM size i
                 ybar,
                 width=0.47\columnwidth,
                 height=45mm,
-                ymax=65,
+                ymax=550,
                 ylabel={Speedup ($\times$)},
-                symbolic x coords={Software,Naive,Pragmas},
+                symbolic x coords={Software,Naive,Pragmas,LB1-P},
                 xtick=data,
                 xticklabel style={font=\scriptsize,rotate=35,anchor=east},
                 yticklabel style={font=\scriptsize},
@@ -85,7 +88,7 @@ The other PYNQ results set \texttt{pipeline\_loops} to 0. Due to the BRAM size i
                 %nodes near coords style={font=\tiny,rotate=90,anchor=west},
                 enlarge x limits=0.22,
             ]
-                \addplot coordinates {(Software,1) (Naive,58.42) (Pragmas,38.22)};
+                \addplot coordinates {(Software,1) (Naive,58.42) (Pragmas,38.22) (LB1-P, 491.88)};
             \end{axis}
         \end{tikzpicture}
     }\hfill
@@ -96,7 +99,7 @@ The other PYNQ results set \texttt{pipeline\_loops} to 0. Due to the BRAM size i
                 width=0.47\columnwidth,
                 height=45mm,
                 ylabel={BRAM},
-                symbolic x coords={Default,Naive,Pragmas},
+                symbolic x coords={Default,Naive,Pragmas,LB1-P},
                 xtick=data,
                 xticklabel style={font=\scriptsize,rotate=35,anchor=east},
                 yticklabel style={font=\scriptsize},
@@ -106,7 +109,7 @@ The other PYNQ results set \texttt{pipeline\_loops} to 0. Due to the BRAM size i
                 %nodes near coords style={font=\tiny,rotate=90,anchor=west},
                 enlarge x limits=0.22,
             ]
-                \addplot coordinates {(Default,1024) (Naive,256) (Pragmas,272)};
+                \addplot coordinates {(Default,1024) (Naive,256) (Pragmas,272) (LB1-P, 15)};
             \end{axis}
         \end{tikzpicture}
     }
@@ -231,7 +234,7 @@ For example, the PYNQ default-settings configuration is reported as requiring 10
 \nopagebreak[3]
 \noindent\textbf{Answer.}
 The improvement is BRAM usage.
-The reported execution time on the Xilinx Alveo U250 also improves from 3.291\,ms for the pragma-optimized naive design to 2.083\,ms for the pragma-optimized sliding-window design, a reduction of 36.7\% (Table~\ref{tab:alveo-naive}).
+The reported execution time on the Xilinx Alveo U250 also improves from 3.291\,ms for the pragma-optimized naive design to 2.083\,ms for the pragma-optimized sliding-window design, a reduction of 36.7\% (Table~\ref{tab:alveo-naive}). On the PYNQ board the execution time improves from 47.182\,ms for the naive design to 5.604\,ms for the linebuffer design, a reduction of 88.1\% \label{tab:pynq-comparison}.
 
 \noindent\textbf{Question:} \enquote{Why is the design more efficient than the naive approach?}\par
 \nopagebreak[3]
