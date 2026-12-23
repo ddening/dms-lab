@@ -41,7 +41,7 @@ This three-phase architecture is simple but scales poorly with image size.
 
 \subsubsection{Optimized Architecture}
 The optimized PYNQ design uses loop pipelining and array partitioning or line buffers.
-It processes data with fewer cycles and substantially fewer BRAM resources than the naive design.
+It processes data with fewer cycles and fewer BRAM resources than the naive design.
 
 \begin{table}[H]
     \centering
@@ -116,7 +116,7 @@ The other PYNQ results set \texttt{pipeline\_loops} to 0. Due to the BRAM size i
 
 \subsection{Xilinx Alveo U250 Implementations}
 The U250 kernels expose \texttt{image\_in} and \texttt{image\_out} as AXI memory-mapped ports and use \texttt{s\_axilite} control registers.
-HLS synthesis targets the \texttt{xcu250-figd2104-2L-e} device with a 3.33 ns clock.
+HLS synthesis targets the \texttt{xcu250-figd2104-2L-e} device with a 10 ns clock.
 
 \subsubsection{Naive Architecture}
 The naive U250 kernel stores the complete $512\times512$ image in local buffers.
@@ -138,12 +138,12 @@ This changes the memory requirement from the full image size to a three-row buff
         \toprule
         Architecture & BRAM & DSP & FF & LUT & Execution time / ms  \\
         \midrule
-        Software & - & - & - & - & 2355.344 \\
-        Naive & 42 & 40 & 5243 & 6234 & 2.679 \\
-        Naive, pragmas  & 42 & 40 & 5087 & 6018 & 2.688   \\
-        LB1 & 2 & 22 & 3653 & 5766 & 31.234 \\
-        LB1, pragmas & 2 & 22 & 3653 & 5766 & 31.222 \\
-        SW-LB, pragmas & 5 & 0 & 2720 & 4093 & 2.092 \\
+        Software & - & - & - & - & 2337.979 \\
+        Naive & 10 & 0 & 2025 & 2992 & 3.429 \\
+        Naive, pragmas  & 42 & 40 & 3687 & 5520 & 3.291   \\
+        LB1 & 4 & 0 & 2122 & 3542 & 31.232 \\
+        LB1, pragmas & 2 & 22 & 2674 & 5244 & 31.227 \\
+        SW-LB, pragmas & 5 & 0 & 2456 & 4029 & 2.083 \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -151,6 +151,7 @@ This changes the memory requirement from the full image size to a three-row buff
 \noindent\textit{Legend:} LB1 denotes the initial line-buffer implementation.
 SW-LB denotes the sliding-window implementation with line buffers.
 The suffix \emph{pragmas} indicates that HLS pragma optimization was applied.
+Entries without \emph{pragmas} were run with \texttt{config\_compile -pipeline\_loops 0}.
 
 \begin{figure}[H]
     \centering
@@ -171,7 +172,7 @@ The suffix \emph{pragmas} indicates that HLS pragma optimization was applied.
             %nodes near coords style={font=\tiny,rotate=90,anchor=west},
             enlarge x limits=0.12,
         ]
-            \addplot coordinates {(Software,1) (Naive,879.19) (Naive-P,876.24) (LB1,75.41) (LB1-P,75.41) (SW-LB,1125.88)};
+            \addplot coordinates {(Software,1) (Naive,681.82) (Naive-P,710.41) (LB1,74.86) (LB1-P,74.87) (SW-LB,1122.41)};
         \end{axis}
     \end{tikzpicture}
     \caption{Alveo U250 speedup relative to the software reference (1$\times$).}
@@ -201,13 +202,13 @@ The suffix \emph{pragmas} indicates that HLS pragma optimization was applied.
             enlarge x limits=0.12,
         ]
         \nextgroupplot[title={BRAM}]
-            \addplot coordinates {(Naive,42) (Naive-P,42) (LB1,2) (LB1-P,2) (SW-LB,5)};
+            \addplot coordinates {(Naive,10) (Naive-P,42) (LB1,4) (LB1-P,2) (SW-LB,5)};
         \nextgroupplot[title={DSP}]
-            \addplot coordinates {(Naive,40) (Naive-P,40) (LB1,22) (LB1-P,22) (SW-LB,0)};
+            \addplot coordinates {(Naive,0) (Naive-P,40) (LB1,0) (LB1-P,22) (SW-LB,0)};
         \nextgroupplot[title={FF}]
-            \addplot coordinates {(Naive,5243) (Naive-P,5087) (LB1,3653) (LB1-P,3653) (SW-LB,2720)};
+            \addplot coordinates {(Naive,2025) (Naive-P,3687) (LB1,2122) (LB1-P,2674) (SW-LB,2456)};
         \nextgroupplot[title={LUT}]
-            \addplot coordinates {(Naive,6234) (Naive-P,6018) (LB1,5766) (LB1-P,5766) (SW-LB,4093)};
+            \addplot coordinates {(Naive,2992) (Naive-P,5520) (LB1,3542) (LB1-P,5244) (SW-LB,4029)};
         \end{groupplot}
     \end{tikzpicture}
     \caption{Alveo U250 synthesis resource utilization.}
@@ -225,12 +226,12 @@ The naive architecture stores the complete image in local buffers, so its storag
 Increasing both image dimensions therefore increases the storage requirement quadratically.
 For example, the PYNQ default-settings configuration is reported as requiring 1024 BRAM blocks and could not be run because of the available BRAM capacity (Table~\ref{tab:pynq-comparison}).
 
-\subsection{Bonus Task: Sliding-Window Design}
+\subsection{Sliding-Window Design}
 \noindent\textbf{Question:} \enquote{Compared to the naive approach, in what metric is this design more efficient?}\par
 \nopagebreak[3]
 \noindent\textbf{Answer.}
-The improvement is BRAM usage. This improvement applies to both experiments on the PYNQ and Xilinx U250 FPGA.
-The reported execution time improves from 2.688\,ms for the pragma-optimized naive design to 2.092\,ms for the pragma-optimized sliding-window design, a reduction of approximately 22\% (Table~\ref{tab:alveo-naive}).
+The improvement is BRAM usage.
+The reported execution time on the Xilinx Alveo U250 also improves from 3.291\,ms for the pragma-optimized naive design to 2.083\,ms for the pragma-optimized sliding-window design, a reduction of 36.7\% (Table~\ref{tab:alveo-naive}).
 
 \noindent\textbf{Question:} \enquote{Why is the design more efficient than the naive approach?}\par
 \nopagebreak[3]
